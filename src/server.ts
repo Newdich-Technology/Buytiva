@@ -46,7 +46,8 @@ try {
   gracefulShutdown.trackStartup(serverStartupPromise);
   await serverStartupPromise;
 } catch (error) {
-  logger.error({ event: 'SERVER_START_FAILURE', err: error }, 'Server startup failed');
+  const shutdownAlreadyStarted = gracefulShutdown.hasShutdownStarted();
+  if (!shutdownAlreadyStarted) logger.error({ event: 'SERVER_START_FAILURE', err: error }, 'Server startup failed');
   await gracefulShutdown.shutdown('STARTUP_FAILURE');
   process.exitCode = 1;
 }
