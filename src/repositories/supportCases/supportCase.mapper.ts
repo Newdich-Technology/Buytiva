@@ -8,6 +8,22 @@ export const supportCaseDetailsInclude = {
   followUps: { orderBy: [{ dueAt: 'asc' }, { id: 'asc' }] }
 } satisfies Prisma.SupportCaseInclude;
 
+export const supportCaseParticipantDetailsInclude = {
+  ...supportCaseDetailsInclude,
+  messages: { where: { visibility: 'CUSTOMER_VISIBLE' as const }, ...supportCaseDetailsInclude.messages },
+  history: {
+    where: { action: { notIn: ['INTERNAL_NOTE_ADDED', 'ASSIGNED', 'REASSIGNED', 'FOLLOW_UP_SCHEDULED', 'FOLLOW_UP_REMINDER_DUE'] } },
+    ...supportCaseDetailsInclude.history
+  },
+  followUps: { where: { id: { in: [] } }, ...supportCaseDetailsInclude.followUps }
+} satisfies Prisma.SupportCaseInclude;
+
+export const supportCaseStaffDetailsWithoutInternalNotesInclude = {
+  ...supportCaseDetailsInclude,
+  messages: { where: { visibility: 'CUSTOMER_VISIBLE' as const }, ...supportCaseDetailsInclude.messages },
+  history: { where: { action: { not: 'INTERNAL_NOTE_ADDED' as const } }, ...supportCaseDetailsInclude.history }
+} satisfies Prisma.SupportCaseInclude;
+
 export const supportCaseSummaryInclude = {
   assignedAdmin: { select: { id: true, displayName: true } }
 } satisfies Prisma.SupportCaseInclude;

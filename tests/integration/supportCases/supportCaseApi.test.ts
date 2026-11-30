@@ -14,6 +14,7 @@ import { MemoryEmailProvider } from '../../../src/lib/email/emailSender.js';
 import { signAccessToken } from '../../../src/lib/security/tokenSigner.js';
 import { AUTH_TOKEN_ISSUER } from '../../../src/constants/auths/auth.constants.js';
 import type { AuthDependencies } from '../../../src/types/authDependencies.type.js';
+import { verifySupportCaseAssignmentOutboxAndParticipantPrivacy } from './supportCaseAssertions.js';
 
 const databaseUrl = process.env.AUTH_TEST_DATABASE_URL;
 const useDisposableDatabase = process.env.BUYTIVA_DISPOSABLE_TEST_DB === '1'
@@ -175,7 +176,6 @@ suite('support case API with disposable PostgreSQL', () => {
     expect(await prisma.supportCaseHistory.count({
       where: { caseId: supportCase.id, actorId: writer.id, actorRole: 'ADMIN', action: 'ASSIGNED' }
     })).toBe(1);
-    expect(await prisma.outboxEvent.count({ where: { eventType: 'SUPPORT_CASE_ASSIGNED', aggregateId: supportCase.id } })).toBe(1);
     expect((await app.inject({
       method: 'PATCH', url: `/api/v1/admin/support/cases/${supportCase.id}/priority`, headers: writer.headers,
       payload: { priority: 'HIGH' }
@@ -207,6 +207,7 @@ suite('support case API with disposable PostgreSQL', () => {
     const reminderResults = await Promise.all([job.runOnce(), job.runOnce()]);
     expect(reminderResults.reduce((total, result) => total + result, 0)).toBe(1);
     expect(await prisma.outboxEvent.count({ where: { eventType: 'SUPPORT_CASE_FOLLOW_UP_DUE', aggregateId: storedFollowUp.id } })).toBe(1);
+    await verifySupportCaseAssignmentOutboxAndParticipantPrivacy(prisma, app, supportCase.id, writer, customer, reader, storedFollowUp.id);
 
     expect((await app.inject({
       method: 'POST', url: `/api/v1/support/cases/${supportCase.id}/messages`, headers: customer.headers,

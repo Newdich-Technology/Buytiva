@@ -17,6 +17,8 @@ import {
   mapSupportCaseSummary,
   mapSupportCaseView,
   supportCaseDetailsInclude,
+  supportCaseParticipantDetailsInclude,
+  supportCaseStaffDetailsWithoutInternalNotesInclude,
   supportCaseSummaryInclude
 } from './supportCase.mapper.js';
 import { enqueueSupportCaseOutboxEvent } from './supportCaseOutbox.repository.js';
@@ -27,14 +29,6 @@ type CaseScope = Prisma.SupportCaseWhereInput;
 
 function ownerScope(actorId: string, role: SupportCaseParticipantRole): CaseScope {
   return role === 'CUSTOMER' ? { customerId: actorId } : { procurerId: actorId };
-}
-
-function detailsForParticipants() {
-  return {
-    ...supportCaseDetailsInclude,
-    messages: { where: { visibility: 'CUSTOMER_VISIBLE' as const }, ...supportCaseDetailsInclude.messages },
-    history: { where: { action: { not: 'INTERNAL_NOTE_ADDED' as const } }, ...supportCaseDetailsInclude.history }
-  };
 }
 
 export class PrismaSupportCaseRepository implements SupportCaseRepository {
@@ -83,7 +77,7 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
   async getOwned(actorId: string, actorRole: SupportCaseParticipantRole, caseId: string): Promise<SupportCaseView | null> {
     const row = await this.prisma.supportCase.findFirst({
       where: { id: caseId, ...ownerScope(actorId, actorRole) },
-      include: detailsForParticipants()
+      include: supportCaseParticipantDetailsInclude
     });
     return row ? mapSupportCaseView(row) : null;
   }
@@ -99,7 +93,7 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
   }
 
   async getForStaff(caseId: string, includeInternalNotes: boolean): Promise<SupportCaseView | null> {
-    const include = includeInternalNotes ? supportCaseDetailsInclude : detailsForParticipants();
+    const include = includeInternalNotes ? supportCaseDetailsInclude : supportCaseStaffDetailsWithoutInternalNotesInclude;
     const row = await this.prisma.supportCase.findUnique({ where: { id: caseId }, include });
     return row ? mapSupportCaseView(row) : null;
   }
@@ -132,7 +126,8 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
         const recipientRole = participantReply ? 'ADMIN' : current.customerId ? 'CUSTOMER' : 'PROCURER';
         await enqueueSupportCaseOutboxEvent(tx, 'SUPPORT_CASE_REPLY', caseId, message.id, { recipientId, recipientRole });
       }
-      return this.getDetails(tx, caseId, internal);
+      const access = internal ? 'STAFF_WITH_NOTES' : actorRole === 'CUSTOMER' || actorRole === 'PROCURER' ? 'PARTICIPANT' : 'STAFF';
+      return this.getDetails(tx, caseId, access);
     });
   }
 
@@ -159,19 +154,19 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
           data: { cancelledAt: new Date() }
         });
       }
-      await tx.supportCaseHistory.create({
+      const history = await tx.supportCaseHistory.create({
         data: {
           caseId, actorId, actorRole, action: 'STATUS_CHANGED', fromStatus: current.status, toStatus: target,
           details: target === 'RESOLVED' ? { resolutionDetails } : undefined
         }
       });
       if (target === 'ESCALATED') {
-        await enqueueSupportCaseOutboxEvent(tx, 'SUPPORT_CASE_ESCALATED', caseId, current.id, {
+        await enqueueSupportCaseOutboxEvent(tx, 'SUPPORT_CASE_ESCALATED', caseId, history.id, {
           recipientId: current.assignedAdminId,
           recipientRole: 'ADMIN'
         });
       }
-      return this.getDetails(tx, caseId);
+      return this.getDetails(tx, caseId, actorRole === 'CUSTOMER' || actorRole === 'PROCURER' ? 'PARTICIPANT' : 'STAFF');
     });
   }
 
@@ -199,7 +194,7 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
         data: { assignedAdminId: adminUserId, status: targetStatus }
       });
       if (updated.count !== 1) throw supportCaseConflictError('Support case changed concurrently; retry the assignment.');
-      await tx.supportCaseHistory.create({
+      const history = await tx.supportCaseHistory.create({
         data: {
           caseId, actorId, actorRole,
           action: current.assignedAdminId ? 'REASSIGNED' : 'ASSIGNED',
@@ -208,8 +203,8 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
           details: { previousAdminId: current.assignedAdminId, newAdminId: adminUserId }
         }
       });
-      await enqueueSupportCaseOutboxEvent(tx, 'SUPPORT_CASE_ASSIGNED', caseId, current.id, { recipientId: adminUserId, actorId });
-      return this.getDetails(tx, caseId);
+      await enqueueSupportCaseOutboxEvent(tx, 'SUPPORT_CASE_ASSIGNED', caseId, history.id, { recipientId: adminUserId, actorId });
+      return this.getDetails(tx, caseId, 'STAFF');
     });
   }
 
@@ -218,7 +213,7 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
       const current = await tx.supportCase.findUnique({ where: { id: caseId } });
       if (!current) return null;
       if (current.status === 'CLOSED') throw supportCaseConflictError('Closed support cases cannot change priority.');
-      if (current.priority === priority) return this.getDetails(tx, caseId);
+      if (current.priority === priority) return this.getDetails(tx, caseId, 'STAFF');
       const updated = await tx.supportCase.updateMany({
         where: { id: caseId, status: current.status, priority: current.priority },
         data: { priority }
@@ -227,7 +222,7 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
       await tx.supportCaseHistory.create({
         data: { caseId, actorId, actorRole, action: 'PRIORITY_CHANGED', details: { from: current.priority, to: priority } }
       });
-      return this.getDetails(tx, caseId);
+      return this.getDetails(tx, caseId, 'STAFF');
     });
   }
 
@@ -235,8 +230,16 @@ export class PrismaSupportCaseRepository implements SupportCaseRepository {
     return this.followUpRepository.schedule(actorId, actorRole, caseId, dueAt);
   }
 
-  private async getDetails(tx: Tx, caseId: string, includeInternalNotes = false): Promise<SupportCaseView> {
-    const include = includeInternalNotes ? supportCaseDetailsInclude : detailsForParticipants();
+  private async getDetails(
+    tx: Tx,
+    caseId: string,
+    access: 'PARTICIPANT' | 'STAFF' | 'STAFF_WITH_NOTES' = 'PARTICIPANT'
+  ): Promise<SupportCaseView> {
+    const include = access === 'STAFF_WITH_NOTES'
+      ? supportCaseDetailsInclude
+      : access === 'STAFF'
+        ? supportCaseStaffDetailsWithoutInternalNotesInclude
+        : supportCaseParticipantDetailsInclude;
     return mapSupportCaseView(await tx.supportCase.findUniqueOrThrow({ where: { id: caseId }, include }));
   }
 

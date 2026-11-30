@@ -1,11 +1,10 @@
-import { randomUUID } from 'node:crypto';
 import { type Prisma } from '../../generated/prisma/client.js';
 
 export async function enqueueSupportCaseOutboxEvent(
   tx: Prisma.TransactionClient,
   eventType: string,
   caseId: string,
-  eventKey: string,
+  eventId: string,
   payload: Prisma.InputJsonValue
 ): Promise<void> {
   await tx.outboxEvent.create({
@@ -13,7 +12,7 @@ export async function enqueueSupportCaseOutboxEvent(
       eventType,
       aggregateType: 'support_case',
       aggregateId: caseId,
-      dedupeKey: `support-case:${caseId}:${eventType}:${eventKey}:${randomUUID()}`,
+      dedupeKey: `support-case:${caseId}:${eventType}:${eventId}`,
       payload
     }
   });
