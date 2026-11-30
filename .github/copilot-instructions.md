@@ -29,6 +29,7 @@ Run the narrowest relevant checks, then report exact commands and results. Root 
 - `pnpm --filter @buytiva/web check`
 - `pnpm --filter @buytiva/web build`
 - In `apps/mobile/`: `flutter analyze` and `flutter test`
+- Roadmap metadata: `python3 scripts/ci/checkRoadmap.py`
 
 Database-backed tests require a dedicated disposable PostgreSQL database. Never point test cleanup or schema synchronization at production or a shared database. Do not report skipped or unavailable checks as passing.
 
