@@ -24,7 +24,7 @@ The repository's Ansofra modular-monolith remains authoritative: Fastify/TypeScr
 | WP-01 | P0 | Backend foundation and database safety | Partial; readiness and deployment gates remain |
 | WP-02 | P0 | Authentication and identity completion | Partial; lifecycle and recovery coverage remains |
 | WP-03 | P1 | Procurer applications and account activation | Partial; end-to-end activation needs verification |
-| WP-04 | P1 | Customer addresses and procurer coverage | Partial; customer address web slice tested in isolation, procurer coverage consumer remains |
+| WP-04 | P1 | Customer addresses and procurer coverage | Partial; customer address web slice is in stacked PR #26; procurer coverage consumer remains |
 | WP-05 | P1 | Pricing engine and procurer discovery | Partial; policy decision and clients remain |
 | WP-06 | P1 | Complete shopping-list experience | Partial; both platform workflows incomplete |
 | WP-07 | P0 | Quotations and order management | Partial; integrated clients and payment gate remain |
@@ -38,7 +38,7 @@ The repository's Ansofra modular-monolith remains authoritative: Fastify/TypeScr
 | WP-15 | P2 | Global SvelteKit design system | Partial; shared system and QA remain |
 | WP-16 | P2 | Immersive Buytiva marketing website | Partial; original storytelling and visual verification remain |
 | WP-17 | P1 | Web authentication and onboarding | Partial; real end-to-end flow and security coverage remain |
-| WP-18 | P1 | Customer and procurer web applications | Partial; customer address web slice tested in isolation, broader workflows remain |
+| WP-18 | P1 | Customer and procurer web applications | Partial; customer address web slice is in stacked PR #26; broader workflows remain |
 | WP-19 | P1 | Complete Flutter application | Partial; business screens and live API flows remain |
 | WP-20 | P1 | Accessibility, design QA, and performance | Not assessed end-to-end |
 | WP-21 | P0 | Automated testing, CI, and security verification | Partial; current CI passes selected suites, full matrix remains |

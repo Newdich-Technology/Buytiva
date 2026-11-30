@@ -50,7 +50,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Tests and security:** Cross-customer object access, invalid locations, preferred-address consistency, disabled/unsupported zones, and fee changes.
 - **Acceptance:** Customers manage only their own addresses, and discovery excludes procurers who do not serve the selected destination.
 - **Status / evidence:** Partial. PR #3 contains the authenticated address API and Flutter screens. This branch adds a server-rendered SvelteKit customer address workflow using that API contract, with browser coverage for create/edit/prefer/delete, validation, API failure, and role redirection against a local mock API. The Svelte check passed with zero errors and one pre-existing CSS warning; the production build passed. `CI=true pnpm --dir apps/web exec playwright test --repeat-each=2 --workers=4` passed 20/20 after allowing streamed address data to settle and narrowing an existing animated-SVG test locator. These tests use a local mock API; real backend/device integration remains unverified.
-- **PR / blockers:** Depends on WP-02 and procurer approval. This web slice is stacked on PR #3; procurer service-zone management and coverage-based discovery remain unimplemented.
+- **PR / blockers:** Depends on WP-02 and procurer approval. The web slice is in [PR #26](https://github.com/Newdich-Technology/Buytiva/pull/26), stacked on PR #3; procurer service-zone management and coverage-based discovery remain unimplemented.
 
 ## WP-05 — Pricing engine and procurer discovery · [#8](https://github.com/Newdich-Technology/Buytiva/issues/8)
 
@@ -190,7 +190,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Tests and security:** Browser workflows, owner/staff access boundaries, validation, stale state, API errors, no fabricated balances or payments.
 - **Acceptance:** Every visible supported action persists through a real backend contract and reports loading, success, failure, and authorization states accurately.
 - **Status / evidence:** Partial. This branch adds the customer address screen and dashboard entry point; browser tests use the local API mock and cover the supported address lifecycle, error, and customer-role paths. `pnpm --dir apps/web check`, `pnpm --dir apps/web build`, and the 20-test repeated parallel browser run passed. It does not complete the broader customer/procurer web workflows or establish live API integration.
-- **PR / blockers:** Depends on the API prerequisites listed above; policy-dependent financial/reputation screens remain gated.
+- **PR / blockers:** The address slice is in [PR #26](https://github.com/Newdich-Technology/Buytiva/pull/26), stacked on PR #3. Other capabilities depend on the API prerequisites listed above; policy-dependent financial/reputation screens remain gated.
 
 ## WP-19 — Complete Flutter application · [#22](https://github.com/Newdich-Technology/Buytiva/issues/22)
 
