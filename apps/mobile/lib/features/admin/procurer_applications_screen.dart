@@ -63,8 +63,8 @@ class _ProcurerApplicationsScreenState
       _applications = await _repository.listApplications(_token!);
     } on ApiError catch (error) {
       _error = error.message;
-    } catch (error) {
-      _error = error.toString();
+    } catch (_) {
+      _error = 'Unable to load procurer applications. Please try again.';
     }
     if (mounted) setState(() => _busy = false);
   }

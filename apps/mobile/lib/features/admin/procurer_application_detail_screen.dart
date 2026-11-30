@@ -58,8 +58,8 @@ class _ProcurerApplicationDetailScreenState
       );
     } on ApiError catch (error) {
       _error = error.message;
-    } catch (error) {
-      _error = error.toString();
+    } catch (_) {
+      _error = 'Unable to load application details. Please try again.';
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -162,10 +162,11 @@ class _ProcurerApplicationDetailScreenState
           _busy = false;
         });
       }
-    } catch (error) {
+    } catch (_) {
       if (mounted) {
         setState(() {
-          _error = error.toString();
+          _error =
+              'The review action could not be completed. Please try again.';
           _busy = false;
         });
       }
