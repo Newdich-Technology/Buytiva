@@ -1,0 +1,71 @@
+List<String> supportCaseAvailableStatusChanges(String currentStatus) =>
+    _statusTargets[currentStatus] ?? const [];
+
+const Map<String, List<String>> _statusTargets = {
+  'OPEN': [
+    'ASSIGNED',
+    'IN_PROGRESS',
+    'INVESTIGATING',
+    'WAITING_FOR_CUSTOMER',
+    'WAITING_FOR_PROCURER',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+  'ASSIGNED': [
+    'OPEN',
+    'IN_PROGRESS',
+    'INVESTIGATING',
+    'WAITING_FOR_CUSTOMER',
+    'WAITING_FOR_PROCURER',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+  'IN_PROGRESS': [
+    'ASSIGNED',
+    'INVESTIGATING',
+    'WAITING_FOR_CUSTOMER',
+    'WAITING_FOR_PROCURER',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+  'WAITING_FOR_CUSTOMER': [
+    'ASSIGNED',
+    'IN_PROGRESS',
+    'INVESTIGATING',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+  'WAITING_FOR_PROCURER': [
+    'ASSIGNED',
+    'IN_PROGRESS',
+    'INVESTIGATING',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+  'ESCALATED': [
+    'ASSIGNED',
+    'IN_PROGRESS',
+    'INVESTIGATING',
+    'WAITING_FOR_CUSTOMER',
+    'WAITING_FOR_PROCURER',
+    'RESOLVED',
+  ],
+  'RESOLVED': ['CLOSED', 'REOPENED'],
+  'REOPENED': [
+    'ASSIGNED',
+    'IN_PROGRESS',
+    'INVESTIGATING',
+    'WAITING_FOR_CUSTOMER',
+    'WAITING_FOR_PROCURER',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+  'INVESTIGATING': [
+    'ASSIGNED',
+    'IN_PROGRESS',
+    'WAITING_FOR_CUSTOMER',
+    'WAITING_FOR_PROCURER',
+    'ESCALATED',
+    'RESOLVED',
+  ],
+};
