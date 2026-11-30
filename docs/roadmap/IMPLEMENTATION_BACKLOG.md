@@ -6,7 +6,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 
 - **Priority / dependencies:** P0 / none.
 - **Scope:** Repository guidance, architecture alignment, complete WP-00–22 roadmap, machine-readable checklist, feature/API parity matrix, dependency and release gates, PR/issue templates, and backlog tracking.
-- **Implementation checklist:** Add `.github/copilot-instructions.md`; align it with the Buytiva architecture agent; add `docs/roadmap/{MASTER_ROADMAP,IMPLEMENTATION_BACKLOG,DEPENDENCY_MATRIX,RELEASE_GATES,FRONTEND_BACKEND_MATRIX}.md`; add `feature-checklist.json`; make templates actionable.
+- **Implementation checklist:** Add `.github/copilot-instructions.md`; align it with the Buytiva architecture agent; add `docs/roadmap/{MASTER_ROADMAP,IMPLEMENTATION_BACKLOG,DEPENDENCY_MATRIX,RELEASE_GATES,FRONTEND_BACKEND_MATRIX}.md`; add `feature-checklist.json`; make templates actionable; validate roadmap metadata and backlog links in CI.
 - **Tests and security:** Validate JSON/YAML syntax, links/paths, stable IDs, dependency references, statuses, and template headings. Instructions must retain financial, permission, privacy, migration, and deployment safeguards.
 - **Acceptance:** All work packages are actionable and traceable; no existing work or architecture is overwritten; current PR state and unverified evidence are explicit.
 - **Status / evidence:** In progress on this branch. Existing PR #3 is open, its latest visible CI and CodeQL checks passed, and its own description lists substantial remaining release gaps.
@@ -219,7 +219,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Implementation checklist:** Map tests to acceptance criteria; test authorization and financial boundaries; maintain separate backend/web/mobile/security checks; report omissions.
 - **Tests and security:** BOLA, privilege escalation, OTP/session replay, CSRF/XSS, payment replay/double spending, unsafe uploads, review manipulation and message access.
 - **Acceptance:** Applicable CI passes with credible coverage for changed behavior; skipped/unavailable checks and external dependencies are explicitly disclosed.
-- **Status / evidence:** Partial. PR #3 latest visible CI and CodeQL checks pass selected suites, but its own reports call out incomplete security/lifecycle/integration matrices.
+- **Status / evidence:** Partial. PR #3 latest visible CI and CodeQL checks pass selected suites, but its own reports call out incomplete security/lifecycle/integration matrices. One inline CodeQL review annotation points to an older test commit; the current test handler returns a constant and the latest CodeQL check passes. The PR review decision remains unset for human triage.
 - **PR / blockers:** Runs alongside all packages; PostgreSQL, browser, Flutter, or CodeQL availability may constrain local validation.
 
 ## WP-22 — Deployment and operational preparation · [#25](https://github.com/Newdich-Technology/Buytiva/issues/25)

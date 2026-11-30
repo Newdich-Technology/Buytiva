@@ -55,6 +55,7 @@ jobs:
       - run: python3 scripts/ci/checkErrorCatalogs.py
       - run: pnpm check:file-length
       - run: python3 scripts/ci/checkImplementationChecklist.py
+      - run: python3 scripts/ci/checkRoadmap.py
       - run: pnpm db:validate
       - run: pnpm audit --audit-level high
 
