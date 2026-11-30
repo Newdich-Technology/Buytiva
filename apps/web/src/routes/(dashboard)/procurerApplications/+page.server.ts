@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { IDENTITY_API_PATHS } from '../../../lib/constants/auth.js';
 import { getAuthSession, requestAuthApi } from '../../../lib/auth/server.js';
+import { buildApplicationReasonBody, buildIdentityCheckRequestBody } from '../../../lib/auth/procurerApplicationReview.js';
 
 export const load: PageServerLoad = async ({ cookies, fetch, url }) => {
 	const session = getAuthSession(cookies);
@@ -17,18 +18,16 @@ export const load: PageServerLoad = async ({ cookies, fetch, url }) => {
 };
 
 export const actions: Actions = {
-	checks: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.recordChecks(String(form.get('applicationId') ?? '')), (form) => ({
-		identityEvidenceReference: String(form.get('identityEvidenceReference') ?? ''), complianceEvidenceReference: String(form.get('complianceEvidenceReference') ?? '')
-	})),
-	requestInformation: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.requestInformation(String(form.get('applicationId') ?? ''))),
-	approve: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.approve(String(form.get('applicationId') ?? ''))),
-	reject: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.reject(String(form.get('applicationId') ?? '')))
+	checks: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.recordChecks(String(form.get('applicationId') ?? '')), buildIdentityCheckRequestBody),
+	requestInformation: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.requestInformation(String(form.get('applicationId') ?? '')), buildApplicationReasonBody),
+	approve: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.approve(String(form.get('applicationId') ?? '')), buildApplicationReasonBody),
+	reject: async ({ request, cookies, fetch }) => sendReviewAction(request, cookies, fetch, (form) => IDENTITY_API_PATHS.reject(String(form.get('applicationId') ?? '')), buildApplicationReasonBody)
 };
 
-async function sendReviewAction(request: Request, cookies: Parameters<PageServerLoad>[0]['cookies'], fetch: typeof globalThis.fetch, pathFor: (form: FormData) => string, extraFor: (form: FormData) => Record<string, string> = () => ({})) {
+async function sendReviewAction(request: Request, cookies: Parameters<PageServerLoad>[0]['cookies'], fetch: typeof globalThis.fetch, pathFor: (form: FormData) => string, bodyFor: (form: FormData) => Record<string, string>) {
 	const session = getAuthSession(cookies);
 	if (!session) throw redirect(303, '/login');
 	const form = await request.formData();
-	const result = await requestAuthApi(fetch, pathFor(form), 'POST', { ...extraFor(form), reason: String(form.get('reason') ?? '') }, session.accessToken);
+	const result = await requestAuthApi(fetch, pathFor(form), 'POST', bodyFor(form), session.accessToken);
 	return result.ok ? { updated: true, message: result.data.status ?? 'Application updated.' } : fail(result.status, { error: result.data.message ?? 'Application review could not be saved.' });
 }
