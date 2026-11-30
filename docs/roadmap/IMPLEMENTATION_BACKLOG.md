@@ -19,8 +19,8 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Implementation checklist:** Verify each boot/health/error path; validate environment and secret requirements; document migration/rollback and job recovery; add non-destructive database checks.
 - **Tests and security:** Startup/shutdown and signal tests, missing config, DB outage, liveness/readiness distinction, invalid requests, migrations and file-length checks; no sensitive values in logs.
 - **Acceptance:** Backend fails safely on invalid configuration, reports dependency health accurately, and has a reviewed migration/rollback path.
-- **Status / evidence:** Partial. The current README describes health-only verified behavior; PR #3 checklist records foundation items partial and calls out readiness, shutdown, environment, migrations, and operations gaps.
-- **PR / blockers:** Separate issue/PR. Requires disposable PostgreSQL for integration validation; deployment evidence unavailable.
+- **Status / evidence:** Partial. The startup/configuration slice is under review in [PR #27](https://github.com/Newdich-Technology/Buytiva/pull/27): validated `HOST`, `PORT`, and `NODE_ENV`, plus idempotent signal shutdown that waits for in-flight database connection or server listen before closing Fastify and Prisma. Focused tests (16), typecheck, build, file-length, and PR CI passed. Readiness, full secrets validation, migrations, and operational controls remain.
+- **PR / blockers:** PR #27 is stacked on PR #3. A dedicated disposable PostgreSQL database is still required for database-backed integration validation; deployment evidence is unavailable.
 
 ## WP-02 — Authentication and identity completion · [#5](https://github.com/Newdich-Technology/Buytiva/issues/5)
 
