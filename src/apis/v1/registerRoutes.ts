@@ -21,6 +21,8 @@ import { shoppingListRoute } from '../../routes/shoppingLists/shoppingList.route
 import type { PaymentRepository } from '../../interfaces/payments/paymentRepository.interface.js';
 import type { PaymentGateway } from '../../interfaces/payments/paymentGateway.interface.js';
 import { paymentRoute } from '../../routes/payments/payment.route.js';
+import type { SupportCaseRepository } from '../../interfaces/supportCases/supportCaseRepository.interface.js';
+import { supportCaseRoute } from '../../routes/supportCases/supportCase.route.js';
 
 export interface VersionedApiOptions {
   readonly authDependencies?: AuthDependencies;
@@ -33,6 +35,7 @@ export interface VersionedApiOptions {
   readonly procurerServicesRepository?: ProcurerServicesRepository;
   readonly paymentRepository?: PaymentRepository;
   readonly paymentGateway?: PaymentGateway;
+  readonly supportCaseRepository?: SupportCaseRepository;
 }
 
 export const registerRoutes: FastifyPluginAsync<VersionedApiOptions> = async (app, options) => {
@@ -52,6 +55,9 @@ export const registerRoutes: FastifyPluginAsync<VersionedApiOptions> = async (ap
     if (options.procurerServicesRepository) await app.register(procurerServicesRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, procurerServicesRepository: options.procurerServicesRepository });
     if (options.shoppingListRepository) {
       await app.register(shoppingListRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, shoppingListRepository: options.shoppingListRepository });
+    }
+    if (options.supportCaseRepository) {
+      await app.register(supportCaseRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, supportCaseRepository: options.supportCaseRepository });
     }
   }
 };

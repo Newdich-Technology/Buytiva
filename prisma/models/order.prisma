@@ -20,6 +20,7 @@ model ProcurementOrder {
   paymentAttempts PaymentAttempt[]
   review      OrderReview?
   history     ProcurementOrderHistory[]
+  supportCases SupportCase[]
 
   @@index([status, createdAt])
   @@map("procurement_orders")

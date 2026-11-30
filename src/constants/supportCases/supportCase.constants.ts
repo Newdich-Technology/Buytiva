@@ -1,0 +1,2 @@
+export const SUPPORT_FOLLOW_UP_POLL_MS = 60_000;
+export const SUPPORT_FOLLOW_UP_BATCH_SIZE = 100;

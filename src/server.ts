@@ -10,6 +10,10 @@ import { PrismaQuotationRepository } from './repositories/quotations/quotation.r
 import { PrismaShoppingRequestRepository } from './repositories/shoppingRequests/shoppingRequest.repository.js';
 import { PrismaAddressRepository } from './repositories/addresses/address.repository.js';
 import { PrismaShoppingListRepository } from './repositories/shoppingLists/shoppingList.repository.js';
+import { PrismaSupportCaseRepository } from './repositories/supportCases/supportCase.repository.js';
+import { PrismaSupportFollowUpRepository } from './repositories/supportCases/supportFollowUp.repository.js';
+import { CreateDueSupportFollowUpRemindersJob } from './jobs/workers/createDueSupportFollowUpReminders.job.js';
+import { startSupportFollowUpReminderPolling } from './jobs/schedulers/scheduleSupportFollowUpReminders.js';
 import { createAuthRuntime, startAuthEmailOutboxPolling } from './loaders/auth.loader.js';
 import { getPaystackConfig } from './configs/payments.config.js';
 import { PaystackPaymentGateway } from './lib/payments/paymentGateway.js';
@@ -28,12 +32,34 @@ try {
   const paymentRepository = new PrismaPaymentRepository(prismaClient);
   await prismaClient.$connect();
   const runtime = createAuthRuntime(prismaClient, logger);
-  app = createBuytivaFastifyApplication({ authDependencies: runtime.dependencies, orderRepository: new PrismaOrderRepository(prismaClient), reviewRepository: new PrismaReviewRepository(prismaClient), quotationRepository: new PrismaQuotationRepository(prismaClient), shoppingRequestRepository: new PrismaShoppingRequestRepository(prismaClient), addressRepository: new PrismaAddressRepository(prismaClient), shoppingListRepository: new PrismaShoppingListRepository(prismaClient), procurerServicesRepository: new PrismaProcurerServicesRepository(prismaClient), paymentRepository, paymentGateway, paystackSecretKey: paystackConfig?.secretKey, paystackWebhookSecret: paystackConfig?.webhookSecret });
+  const supportFollowUpRepository = new PrismaSupportFollowUpRepository(prismaClient);
+  const supportCaseRepository = new PrismaSupportCaseRepository(prismaClient, supportFollowUpRepository);
+  app = createBuytivaFastifyApplication({
+    authDependencies: runtime.dependencies,
+    orderRepository: new PrismaOrderRepository(prismaClient),
+    reviewRepository: new PrismaReviewRepository(prismaClient),
+    quotationRepository: new PrismaQuotationRepository(prismaClient),
+    shoppingRequestRepository: new PrismaShoppingRequestRepository(prismaClient),
+    addressRepository: new PrismaAddressRepository(prismaClient),
+    shoppingListRepository: new PrismaShoppingListRepository(prismaClient),
+    procurerServicesRepository: new PrismaProcurerServicesRepository(prismaClient),
+    paymentRepository,
+    paymentGateway,
+    paystackSecretKey: paystackConfig?.secretKey,
+    paystackWebhookSecret: paystackConfig?.webhookSecret,
+    supportCaseRepository
+  });
   const emailPollingTimer = startAuthEmailOutboxPolling(runtime.emailOutboxJob, logger);
   const paymentWebhookPollingTimer = paymentGateway.isAvailable()
     ? schedulePaystackWebhookProcessing(new ProcessPaystackWebhookJob(paymentRepository, paymentGateway, logger), logger)
     : null;
-  app.addHook('onClose', async () => { clearInterval(emailPollingTimer); if (paymentWebhookPollingTimer) clearInterval(paymentWebhookPollingTimer); await prismaClient.$disconnect(); });
+  const supportFollowUpTimer = startSupportFollowUpReminderPolling(new CreateDueSupportFollowUpRemindersJob(supportFollowUpRepository), logger);
+  app.addHook('onClose', async () => {
+    clearInterval(emailPollingTimer);
+    if (paymentWebhookPollingTimer) clearInterval(paymentWebhookPollingTimer);
+    clearInterval(supportFollowUpTimer);
+    await prismaClient.$disconnect();
+  });
   const shutdown = () => { void app?.close().catch(() => { logger.error({ event: 'SERVER_SHUTDOWN_FAILURE' }); process.exitCode = 1; }); };
   process.once('SIGTERM', shutdown);
   process.once('SIGINT', shutdown);
