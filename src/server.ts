@@ -1,7 +1,6 @@
 import 'dotenv/config';
 import pino from 'pino';
 import { createBuytivaFastifyApplication } from './app.js';
-import { prismaClient } from './databases/prismaClient.js';
 import { PrismaProcurerServicesRepository } from './repositories/procurerServices/procurerServices.repository.js';
 import { PrismaReviewRepository } from './repositories/reviews/review.repository.js';
 import { PrismaOrderRepository } from './repositories/orders/order.repository.js';
@@ -17,32 +16,37 @@ import {
 } from './loaders/gracefulShutdown.loader.js';
 
 const logger = pino();
+type PrismaClientInstance = typeof import('./databases/prismaClient.js').prismaClient;
+let prismaClient: PrismaClientInstance | undefined;
 let app: ReturnType<typeof createBuytivaFastifyApplication> | undefined;
 let emailPollingTimer: NodeJS.Timeout | undefined;
-let serverStartupPromise: Promise<void> | undefined;
 const gracefulShutdown = registerGracefulShutdown(
   async () => {
     if (app) await app.close();
   },
   async () => {
     if (emailPollingTimer) clearInterval(emailPollingTimer);
-    await prismaClient.$disconnect();
+    if (prismaClient) await prismaClient.$disconnect();
   },
   logger
 );
 
 try {
   const { server } = getEnvironmentConfig();
-  serverStartupPromise = connectDependenciesBeforeStartingServer(
-    () => prismaClient.$connect(),
-    async () => {
-      const runtime = createAuthRuntime(prismaClient, logger);
-      app = createBuytivaFastifyApplication({ authDependencies: runtime.dependencies, orderRepository: new PrismaOrderRepository(prismaClient), reviewRepository: new PrismaReviewRepository(prismaClient), quotationRepository: new PrismaQuotationRepository(prismaClient), shoppingRequestRepository: new PrismaShoppingRequestRepository(prismaClient), addressRepository: new PrismaAddressRepository(prismaClient), shoppingListRepository: new PrismaShoppingListRepository(prismaClient), procurerServicesRepository: new PrismaProcurerServicesRepository(prismaClient) });
-      emailPollingTimer = startAuthEmailOutboxPolling(runtime.emailOutboxJob, logger);
-      await app.listen(server);
-    },
-    gracefulShutdown.hasShutdownStarted
-  );
+  const serverStartupPromise = (async () => {
+    const database = await import('./databases/prismaClient.js');
+    prismaClient = database.prismaClient;
+    await connectDependenciesBeforeStartingServer(
+      () => database.prismaClient.$connect(),
+      async () => {
+        const runtime = createAuthRuntime(database.prismaClient, logger);
+        app = createBuytivaFastifyApplication({ authDependencies: runtime.dependencies, orderRepository: new PrismaOrderRepository(database.prismaClient), reviewRepository: new PrismaReviewRepository(database.prismaClient), quotationRepository: new PrismaQuotationRepository(database.prismaClient), shoppingRequestRepository: new PrismaShoppingRequestRepository(database.prismaClient), addressRepository: new PrismaAddressRepository(database.prismaClient), shoppingListRepository: new PrismaShoppingListRepository(database.prismaClient), procurerServicesRepository: new PrismaProcurerServicesRepository(database.prismaClient) });
+        emailPollingTimer = startAuthEmailOutboxPolling(runtime.emailOutboxJob, logger);
+        await app.listen(server);
+      },
+      gracefulShutdown.hasShutdownStarted
+    );
+  })();
   gracefulShutdown.trackStartup(serverStartupPromise);
   await serverStartupPromise;
 } catch (error) {

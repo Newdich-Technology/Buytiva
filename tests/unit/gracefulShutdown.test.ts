@@ -22,6 +22,21 @@ function createSignalManager(): ShutdownSignalManager & { handlers: Map<Shutdown
 }
 
 describe('graceful shutdown', () => {
+  it('does not connect dependencies after shutdown has started', async () => {
+    const signals = createSignalManager();
+    const closeServer = vi.fn(async () => {});
+    const cleanupResources = vi.fn(async () => {});
+    const shutdown = registerGracefulShutdown(closeServer, cleanupResources, { error: vi.fn() }, signals);
+    await shutdown.shutdown('SIGTERM');
+    const connectDependencies = vi.fn(async () => {});
+    const startServer = vi.fn(async () => {});
+
+    await connectDependenciesBeforeStartingServer(connectDependencies, startServer, shutdown.hasShutdownStarted);
+
+    expect(connectDependencies).not.toHaveBeenCalled();
+    expect(startServer).not.toHaveBeenCalled();
+  });
+
   it('closes the server and cleans up once after a signal', async () => {
     const signals = createSignalManager();
     const closeServer = vi.fn(async () => {});

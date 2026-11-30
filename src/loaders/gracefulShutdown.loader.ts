@@ -87,6 +87,7 @@ export async function connectDependenciesBeforeStartingServer(
   startServer: () => Promise<void>,
   hasShutdownStarted: () => boolean
 ): Promise<void> {
+  if (hasShutdownStarted()) return;
   await connectDependencies();
   if (!hasShutdownStarted()) await startServer();
 }
