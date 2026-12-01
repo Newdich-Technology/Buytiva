@@ -15,7 +15,7 @@ export function createAuthenticateMiddleware(dependencies: AuthDependencies): pr
     const authorization = request.headers.authorization;
     if (!authorization?.startsWith('Bearer ')) throw authenticationRequiredError();
     const claims = verifyAccessToken(authorization.slice('Bearer '.length), dependencies.config.tokenSecret, AUTH_TOKEN_ISSUER);
-    if (!claims) throw authenticationRequiredError();
+    if (!claims || claims.purpose === 'socket') throw authenticationRequiredError();
     const principal = await dependencies.repository.getAccessPrincipal(claims.sid, claims.sub, new Date());
     if (!principal || principal.userStatus !== 'ACTIVE' || !principal.emailVerifiedAt) throw authenticationRequiredError();
     if (principal.mustChangePassword && !isPasswordChangeAllowedPath(request.url)) {

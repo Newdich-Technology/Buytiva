@@ -1,0 +1,15 @@
+model MessageAttachment {
+  id          String   @id @default(uuid()) @db.Uuid
+  messageId   String   @db.Uuid
+  message     Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  storageKey  String   @unique @db.VarChar(96)
+  mediaType   String   @db.VarChar(32)
+  fileName    String   @db.VarChar(180)
+  byteSize    Int
+  expiresAt   DateTime
+  mediaDeletedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([expiresAt, id])
+  @@map("message_attachments")
+}

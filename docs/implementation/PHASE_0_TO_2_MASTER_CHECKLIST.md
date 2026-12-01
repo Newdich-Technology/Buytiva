@@ -371,8 +371,8 @@ Generated from `checklist.json` by `scripts/ci/checkImplementationChecklist.py`.
 - **Test:** `tests/integration/shoppingLists/shoppingListApi.test.ts`
 - **Result/evidence:** CI 45641130413 passed
 - **Security:** Ownership, immutable submitted state
-- **Frontend:** Flutter shopping-list repository added, mock contract tests awaiting CI; screens and web integration missing
-- **Remaining/limitations:** Units, item timestamps and idempotent repeated writes missing; release requirement needs independent verification; client repository exists but UI screens and live frontend-backend tests remain missing
+- **Frontend:** Customer CRUD screens on SvelteKit and Flutter call authenticated APIs; Flutter keeps a secure local copy; web Playwright covers customer access, persistence and narrow-screen layout
+- **Remaining/limitations:** Live API/device verification; procurer selection, payment and fulfillment remain outside this workflow; release requirement needs independent verification
 
 ## [ ] Phase 2A: Shopping item operations work
 
@@ -384,8 +384,8 @@ Generated from `checklist.json` by `scripts/ci/checkImplementationChecklist.py`.
 - **Test:** `tests/integration/shoppingLists/shoppingListApi.test.ts`
 - **Result/evidence:** CI 45641130413 passed
 - **Security:** Ownership, immutable submitted state
-- **Frontend:** Flutter shopping-list repository added, mock contract tests awaiting CI; screens and web integration missing
-- **Remaining/limitations:** Units, item timestamps and idempotent repeated writes missing; release requirement needs independent verification; client repository exists but UI screens and live frontend-backend tests remain missing
+- **Frontend:** Web and Flutter support item create, update and remove with quantity, NGN unit price and optional notes; Flutter caches lists securely; Playwright covers CRUD and submission
+- **Remaining/limitations:** Live API/device verification; no procurer selection, payment or fulfillment behavior; release requirement needs independent verification
 
 ## [ ] Phase 2A: Procurer discovery works
 

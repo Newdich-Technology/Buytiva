@@ -17,7 +17,8 @@ export function verifyAccessToken(token: string, secret: string, issuer: string)
     const claims = JSON.parse(Buffer.from(payloadPart, 'base64url').toString('utf8')) as AccessTokenClaims;
     const now = Math.floor(Date.now() / 1000);
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    if (header.alg !== 'HS256' || claims.iss !== issuer || !Number.isSafeInteger(claims.exp) || !Number.isSafeInteger(claims.iat) ||
+    if (header.alg !== 'HS256' || claims.iss !== issuer || (claims.purpose !== undefined && claims.purpose !== 'socket') ||
+        !Number.isSafeInteger(claims.exp) || !Number.isSafeInteger(claims.iat) ||
         !Number.isSafeInteger(claims.auth_time) || claims.exp <= now || claims.iat > now || claims.auth_time > now || claims.exp <= claims.iat) return null;
     if (typeof claims.sub !== 'string' || !uuid.test(claims.sub) || typeof claims.sid !== 'string' || !uuid.test(claims.sid) ||
         !Array.isArray(claims.amr) || !claims.amr.every((method) => typeof method === 'string')) return null;

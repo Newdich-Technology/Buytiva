@@ -34,14 +34,15 @@ These routes are guarded by `(dashboard)/+layout.server.ts`; route data and acti
 | Route | Entry file | Notes | Visual check in this pass |
 |---|---|---|---|
 | `/overview` | `(dashboard)/overview/+page.svelte` | Role-specific overview | Not individually rendered with an authenticated session |
+| `/shoppingLists` | `(dashboard)/shoppingLists/+page.server.ts` + `+page.svelte` | Customer-only authenticated list/item CRUD and draft submission using `/shopping-lists`; procurer discovery and payments remain out of scope | Browser tests cover unauthenticated access and input boundaries; no live API identity was configured |
 | `/application` | `(dashboard)/application/+page.svelte` | Procurer application status | Not individually rendered with an authenticated session |
 | `/procurerApplications` | `(dashboard)/procurerApplications/+page.svelte` | Permission-gated staff review | Not individually rendered with an authorized staff session |
 | `/administrators` | `(dashboard)/administrators/+page.svelte` | Super Admin staff management | Not individually rendered with an authorized session |
 | `/auditLogs` | `(dashboard)/auditLogs/+page.svelte` | Super Admin audit history | Not individually rendered with an authorized session; current page is a placeholder |
 | `/customers` | `(dashboard)/customers/+page.svelte` | Current page is a placeholder | Not individually rendered |
 | `/deliveryZones` | `(dashboard)/deliveryZones/+page.svelte` | Current page is a placeholder | Not individually rendered |
-| `/messages` | `(dashboard)/messages/+page.svelte` | Current page is a placeholder; no active realtime backend route is listed in `endpointInventory.md` | Not individually rendered |
-| `/messages/[id]` | `(dashboard)/messages/[id]/+page.svelte` | Current page is a placeholder; no active realtime backend route is listed in `endpointInventory.md` | Not individually rendered |
+| `/messages` | `(dashboard)/messages/+page.server.ts` + `+page.svelte` | Authenticated customer/procurer conversations and entry points from existing shopping requests | Type-checked; live API identity not configured |
+| `/messages/[id]` | `(dashboard)/messages/[id]/+page.server.ts` + `+page.svelte` | Authenticated messages, replies, timestamps, 30-second localStorage cache, socket-ticket refresh/reconnect and image upload/view | Type-checked; live API/device not run |
 | `/orders` | `(dashboard)/orders/+page.svelte` | Current page is a placeholder | Not individually rendered |
 | `/orders/[id]` | `(dashboard)/orders/[id]/+page.svelte` | Current page is a placeholder | Not individually rendered |
 | `/pricing` | `(dashboard)/pricing/+page.svelte` | Current page is a placeholder | Not individually rendered |
@@ -53,8 +54,8 @@ These routes are guarded by `(dashboard)/+layout.server.ts`; route data and acti
 
 - Build and Svelte diagnostics cover all discovered route modules, but they do not establish visual quality for every route.
 - Authenticated screenshots require valid test identities for each role and permission profile. None were configured for this visual pass.
-- The current placeholder pages listed above need backend-contract review before being designed as operational screens. They should not imply working actions or real data.
-- `flutter` and `dart` are unavailable in the environment. No Flutter runtime screenshot was used; the public hero uses original illustration artwork.
+- Other placeholder pages listed above need backend-contract review before being designed as operational screens. They should not imply working actions or real data.
+- Flutter static analysis and shopping-list unit tests were run. No Flutter runtime screenshot or live API/device test was used; the public hero uses original illustration artwork.
 - Browser screenshots in `screenshots/` are local production-preview captures. They do not prove behavior on a deployed domain or connected production APIs.
 - The homepage was captured in light mode at the required width matrix and in dark mode at desktop and 390px mobile. Automated viewport checks found no horizontal document overflow.
 - `/how-it-works` and `/for-procurers` were captured as full-page production screenshots on desktop and 390px mobile in light mode, plus desktop dark mode. Shared footer behavior was visible in these full-page captures.

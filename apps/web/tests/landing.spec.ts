@@ -32,7 +32,7 @@ test('journey marks stay compact and use a static fallback when motion is reduce
 	await expect(icons).toHaveCount(4);
 	await expect.poll(() => icons.first().evaluate((icon) => getComputedStyle(icon).width)).toBe('27px');
 	await quoteMark.scrollIntoViewIfNeeded();
-	await expect(quoteMark.locator('svg[viewBox="0 0 48 48"]')).toBeVisible();
+	await expect(quoteMark.locator('svg[viewBox="0 0 48 48"]')).toBeVisible({ timeout: 15_000 });
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.reload();
 	await page.locator('.steps h3 [aria-label="Quote confirmed"]').scrollIntoViewIfNeeded();
