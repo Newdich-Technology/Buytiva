@@ -57,6 +57,7 @@ These routes are guarded by `(dashboard)/+layout.server.ts`; route data and acti
 - `flutter` and `dart` are unavailable in the environment. No Flutter runtime screenshot was used; the public hero uses original illustration artwork.
 - Browser screenshots in `screenshots/` are local production-preview captures. They do not prove behavior on a deployed domain or connected production APIs.
 - The homepage was captured in light mode at the required width matrix and in dark mode at desktop and 390px mobile. Automated viewport checks found no horizontal document overflow.
+- Automated mobile navigation coverage verifies that resizing an open menu to desktop closes the mobile backdrop and restores document scrolling.
 - `/how-it-works` and `/for-procurers` were captured as full-page production screenshots on desktop and 390px mobile in light mode, plus desktop dark mode. Shared footer behavior was visible in these full-page captures.
 - Public content now distinguishes active registration, verification, application and status flows from planned shopping, order, messaging, coverage and checkout capabilities. Legal pages list pending review topics without presenting them as approved policy.
 - The web error catalog has 15+ state-specific treatments and 16 original SVG scene symbols. Tests check every current backend `ErrorCode` maps to a frontend catalog state, every referenced scene exists, and an injected Fastify error uses the same stable-code resolver. This is a contract test, not a database-backed authentication integration test.
