@@ -32,11 +32,19 @@ class ShoppingListDetailsContent extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          if (busy) const LinearProgressIndicator(),
+          if (busy)
+            Semantics(
+              label: 'Loading or updating shopping list',
+              liveRegion: true,
+              child: LinearProgressIndicator(),
+            ),
           if (error != null) ...[
-            Text(
-              error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
             TextButton(
               onPressed: busy ? null : onRetry,

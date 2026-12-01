@@ -68,6 +68,7 @@ void main() {
   testWidgets(
     'customer list loads authenticated data and reports API failures',
     (tester) async {
+      final semantics = tester.ensureSemantics();
       final repo = FakeShoppingLists(
         initial: [
           {
@@ -105,7 +106,17 @@ void main() {
         find.textContaining('Shopping lists are unavailable'),
         findsOneWidget,
       );
+      final error = find.textContaining('Shopping lists are unavailable');
+      expect(
+        tester
+            .getSemantics(error)
+            .getSemanticsData()
+            .flagsCollection
+            .isLiveRegion,
+        isTrue,
+      );
       expect(find.text('Try again'), findsOneWidget);
+      semantics.dispose();
     },
   );
 

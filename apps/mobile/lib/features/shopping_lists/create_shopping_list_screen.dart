@@ -100,9 +100,12 @@ class _CreateShoppingListScreenState extends State<CreateShoppingListScreen> {
           ),
         ),
         if (_error != null) ...[
-          Text(
-            _error!,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ),
           TextButton(
             onPressed: _saving ? null : _create,
@@ -113,7 +116,11 @@ class _CreateShoppingListScreenState extends State<CreateShoppingListScreen> {
         FilledButton(
           onPressed: _saving ? null : _create,
           child: _saving
-              ? const CircularProgressIndicator()
+              ? Semantics(
+                  label: 'Creating shopping list',
+                  liveRegion: true,
+                  child: CircularProgressIndicator(),
+                )
               : const Text('Create list'),
         ),
       ],

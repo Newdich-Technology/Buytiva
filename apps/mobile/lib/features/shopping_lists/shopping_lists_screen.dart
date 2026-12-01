@@ -83,11 +83,19 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 96),
         children: [
-          if (_busy) const LinearProgressIndicator(),
+          if (_busy)
+            Semantics(
+              label: 'Loading shopping lists',
+              liveRegion: true,
+              child: LinearProgressIndicator(),
+            ),
           if (_error != null) ...[
-            Text(
-              _error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
             TextButton(
               onPressed: _busy ? null : _load,
@@ -99,7 +107,9 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
               padding: EdgeInsets.symmetric(vertical: 40),
               child: Column(
                 children: [
-                  Icon(Icons.shopping_basket_outlined, size: 48),
+                  ExcludeSemantics(
+                    child: Icon(Icons.shopping_basket_outlined, size: 48),
+                  ),
                   SizedBox(height: 12),
                   Text('No shopping lists yet'),
                   Text('Create a list to start planning your shopping.'),
