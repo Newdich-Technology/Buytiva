@@ -30,7 +30,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Tests and security:** OTP/reset replay and enumeration, token/session fixation, concurrent refresh/password/MFA operations, suspended accounts, authorization boundaries, device revocation, and HTTP-level regressions.
 - **Acceptance:** Full supported customer/staff lifecycle works over real APIs; stale or replayed credentials cannot regain access; privileged actions are authorized and audited.
 - **Status / evidence:** Partial. PR #3 reports selected OTP, session, password, MFA, and concurrency fixes. This change serializes staff invitation issuance and retries transaction conflicts so overlapping invitations cannot leave multiple usable tokens for the same email and role. `pnpm typecheck`, `pnpm check:file-length`, and `git diff --check` passed. `pnpm exec vitest run tests/integration/security/staffConcurrency.test.ts` discovered but skipped both database-backed tests because `AUTH_TEST_DATABASE_URL` is unset; no database integration result is claimed. MFA recovery, bootstrap, full lifecycle, and deployed-provider validation remain outstanding.
-- **PR / blockers:** Depends on WP-01; no live email/provider evidence.
+- **PR / blockers:** Depends on WP-01; this focused staff invitation concurrency follow-up is in [PR #36](https://github.com/Newdich-Technology/Buytiva/pull/36), stacked on PR #3. Disposable PostgreSQL and live email/provider evidence remain outstanding.
 
 ## WP-03 — Procurer applications and account activation · [#6](https://github.com/Newdich-Technology/Buytiva/issues/6)
 
