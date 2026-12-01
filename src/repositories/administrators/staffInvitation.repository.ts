@@ -143,5 +143,13 @@ function isInvitationRaceError(error: unknown): boolean {
 }
 
 function isSerializableTransactionConflict(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2034';
+  if (typeof error !== 'object' || error === null) return false;
+  if ('code' in error && error.code === 'P2034') return true;
+  return 'name' in error && error.name === 'DriverAdapterError'
+    && 'cause' in error && isPostgresTransactionWriteConflict(error.cause);
+}
+
+function isPostgresTransactionWriteConflict(cause: unknown): boolean {
+  if (typeof cause !== 'object' || cause === null || !('kind' in cause) || cause.kind !== 'TransactionWriteConflict') return false;
+  return !('originalCode' in cause) || cause.originalCode === '40001' || cause.originalCode === '40P01';
 }
