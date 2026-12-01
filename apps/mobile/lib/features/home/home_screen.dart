@@ -40,9 +40,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final user = _session?['user'] as Map<String, dynamic>? ?? {};
     final roles = (user['roles'] as List<dynamic>? ?? []).cast<String>();
+    final permissions =
+        (user['permissions'] as List<dynamic>? ?? []).cast<String>();
     final currentRole =
         user['currentRole'] as String? ??
         (roles.isEmpty ? 'CUSTOMER' : roles.first);
+    final canReviewApplications =
+        roles.contains('SUPER_ADMIN') ||
+        permissions.contains('procurerApplication.review');
+    final canReadApplications =
+        canReviewApplications ||
+        permissions.contains('procurerApplication.read');
     return Scaffold(
       appBar: AppBar(
         title: const Text('Buytiva'),
@@ -89,11 +97,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 'Manage shopping lists, delivery addresses, and account security.',
               ),
             ),
-          if (currentRole == 'ADMIN')
+          if (currentRole == 'ADMIN' && canReadApplications)
+            FilledButton(
+              onPressed: () => Navigator.pushNamed(
+                context,
+                '/admin/procurer-applications',
+              ),
+              child: const Text('Review procurer applications'),
+            ),
+          if (currentRole == 'ADMIN' && !canReadApplications)
             const ListTile(
               title: Text('Administration workspace'),
               subtitle: Text(
-                'The backend does not currently expose an administrator application-review screen in this mobile app.',
+                'Your account does not have permission to view procurer applications.',
               ),
             ),
           if (currentRole == 'SUPER_ADMIN')
@@ -103,12 +119,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 'Staff invitations and access controls are available. Mobile permission editing and audit-log views are not implemented.',
               ),
             ),
+          if (currentRole == 'SUPER_ADMIN' && canReviewApplications)
+            FilledButton(
+              onPressed: () => Navigator.pushNamed(
+                context,
+                '/admin/procurer-applications',
+              ),
+              child: const Text('Review procurer applications'),
+            ),
           if (currentRole == 'SUPER_ADMIN')
             FilledButton(
               onPressed: () => Navigator.pushNamed(context, '/admin/staff'),
               child: const Text('Manage staff'),
             ),
-          if (currentRole == 'CUSTOMER')
+          if (roles.contains('CUSTOMER'))
             OutlinedButton(
               onPressed: () => Navigator.pushNamed(context, '/addresses'),
               child: const Text('Delivery addresses'),

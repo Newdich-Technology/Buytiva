@@ -11,6 +11,7 @@ import '../features/addresses/addresses_screen.dart';
 import '../features/auth/auth_landing_screen.dart';
 import '../features/auth/security_settings_screen.dart';
 import '../features/admin/admin_administrators_screen.dart';
+import '../features/admin/procurer_applications_screen.dart';
 import '../features/shopping_lists/create_shopping_list_screen.dart';
 import '../features/shopping_lists/shopping_list_details_screen.dart';
 import '../features/shopping_lists/shopping_lists_screen.dart';
@@ -29,6 +30,7 @@ class BuytivaAppRouter {
     '/password-recovery': (_) => const PasswordRecoveryScreen(),
     '/change-password': (_) => const ChangePasswordScreen(),
     '/admin/staff': (_) => const AdminAdministratorsScreen(),
+    '/admin/procurer-applications': (_) => const ProcurerApplicationsScreen(),
     '/security': (_) => const SecuritySettingsScreen(),
     '/shopping-lists': (_) => const ShoppingListsScreen(),
     '/shopping-lists/create': (_) => const CreateShoppingListScreen(),
