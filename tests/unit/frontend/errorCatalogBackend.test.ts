@@ -27,6 +27,12 @@ describe('frontend error contract', () => {
 		expect(resolveBuytivaError('RATE_LIMITED', 429).id).toBe('rate_limited');
 	});
 
+	it('maps payment failures to specific recovery states', () => {
+		expect(resolveBuytivaError('PAYMENT_UNAVAILABLE', 503).id).toBe('service_unavailable');
+		expect(resolveBuytivaError('PAYMENT_PROVIDER_FAILURE', 502).id).toBe('bad_gateway');
+		expect(resolveBuytivaError('PAYMENT_AMOUNT_MISMATCH', 409).id).toBe('payment_failed');
+	});
+
 	it('renders the backend serialized error with the matching frontend state', async () => {
 		const app = createBuytivaFastifyApplication();
 		app.get('/api/v1/frontend-error-contract', () => {

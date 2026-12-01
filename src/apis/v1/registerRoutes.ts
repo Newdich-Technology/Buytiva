@@ -18,6 +18,9 @@ import type { ShoppingListRepository } from '../../interfaces/shoppingLists/shop
 import type { ProcurerServicesRepository } from '../../interfaces/procurerServices/procurerServicesRepository.interface.js';
 import { procurerServicesRoute } from '../../routes/procurerServices/procurerServices.route.js';
 import { shoppingListRoute } from '../../routes/shoppingLists/shoppingList.route.js';
+import type { PaymentRepository } from '../../interfaces/payments/paymentRepository.interface.js';
+import type { PaymentGateway } from '../../interfaces/payments/paymentGateway.interface.js';
+import { paymentRoute } from '../../routes/payments/payment.route.js';
 
 export interface VersionedApiOptions {
   readonly authDependencies?: AuthDependencies;
@@ -28,6 +31,8 @@ export interface VersionedApiOptions {
   readonly addressRepository?: AddressRepository;
   readonly shoppingListRepository?: ShoppingListRepository;
   readonly procurerServicesRepository?: ProcurerServicesRepository;
+  readonly paymentRepository?: PaymentRepository;
+  readonly paymentGateway?: PaymentGateway;
 }
 
 export const registerRoutes: FastifyPluginAsync<VersionedApiOptions> = async (app, options) => {
@@ -39,6 +44,7 @@ export const registerRoutes: FastifyPluginAsync<VersionedApiOptions> = async (ap
     });
     if (options.reviewRepository) await app.register(reviewRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, reviewRepository: options.reviewRepository });
     if (options.orderRepository) await app.register(orderRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, orderRepository: options.orderRepository });
+    if (options.paymentRepository && options.paymentGateway) await app.register(paymentRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, paymentRepository: options.paymentRepository, paymentGateway: options.paymentGateway });
     if (options.quotationRepository) await app.register(quotationRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, quotationRepository: options.quotationRepository });
     if (options.shoppingRequestRepository) await app.register(shoppingRequestRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, shoppingRequestRepository: options.shoppingRequestRepository });
     if (options.addressRepository && options.procurerServicesRepository && options.shoppingListRepository) await app.register(pricingPreviewRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, addressRepository: options.addressRepository, procurerServicesRepository: options.procurerServicesRepository, shoppingListRepository: options.shoppingListRepository });
