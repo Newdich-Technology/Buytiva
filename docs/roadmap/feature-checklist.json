@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-11-30",
+  "sourceOfTruth": "docs/roadmap/IMPLEMENTATION_BACKLOG.md",
+  "statusValues": [
+    "Missing",
+    "In progress",
+    "Implemented but untested",
+    "Tested in isolation",
+    "Integrated and verified",
+    "Externally blocked"
+  ],
+  "workPackages": [
+    { "id": "WP-00", "title": "Repository instructions and master delivery system", "priority": "P0", "status": "In progress", "dependsOn": [], "issue": null, "acceptance": "All 22 implementation packages have traceable scope, dependencies, tests, security requirements, acceptance criteria, status, evidence, and blockers." },
+    { "id": "WP-01", "title": "Backend foundation and database safety", "priority": "P0", "status": "In progress", "dependsOn": [], "issue": 4, "acceptance": "Validated configuration, safe startup/shutdown and readiness, tested failure behavior, and reviewed migration/rollback procedures." },
+    { "id": "WP-02", "title": "Authentication and identity completion", "priority": "P0", "status": "In progress", "dependsOn": ["WP-01"], "issue": 5, "acceptance": "Customer and privileged identity lifecycles are real, replay-resistant, permission-checked, audited, and tested." },
+    { "id": "WP-03", "title": "Procurer applications and account activation", "priority": "P1", "status": "In progress", "dependsOn": ["WP-01", "WP-02"], "issue": 6, "acceptance": "Only authorized review activates a procurer; invitations are one-time, expiring, and audited." },
+    { "id": "WP-04", "title": "Customer addresses and procurer coverage", "priority": "P1", "status": "In progress", "dependsOn": ["WP-01", "WP-02", "WP-03"], "issue": 7, "acceptance": "Customer-owned addresses and procurer coverage determine valid discovery eligibility." },
+    { "id": "WP-05", "title": "Pricing engine and procurer discovery", "priority": "P1", "status": "In progress", "dependsOn": ["WP-03", "WP-04"], "issue": 8, "acceptance": "Server-calculated, policy-approved prices are reproducible and discovery returns eligible procurers only." },
+    { "id": "WP-06", "title": "Complete shopping-list experience", "priority": "P1", "status": "In progress", "dependsOn": ["WP-02", "WP-04"], "issue": 9, "acceptance": "Customers create, edit, submit, and revisit persisted shopping lists on web and Flutter." },
+    { "id": "WP-07", "title": "Quotations and order management", "priority": "P0", "status": "In progress", "dependsOn": ["WP-02", "WP-03", "WP-04", "WP-05", "WP-06"], "issue": 10, "acceptance": "Quotation/order transitions are authorized and transaction-safe; payment-gated transitions require verified payment." },
+    { "id": "WP-08", "title": "Verified customer reviews and reputation", "priority": "P1", "status": "In progress", "dependsOn": ["WP-07", "WP-10"], "issue": 11, "acceptance": "Reviews are tied to eligible orders; public reputation remains disabled until reversal policy and approval are safe." },
+    { "id": "WP-09", "title": "Paystack sandbox and financial ledger", "priority": "P0", "status": "Missing", "dependsOn": ["WP-01", "WP-07"], "issue": 12, "acceptance": "Sandbox payments are provider-verified, idempotent, reconciled, and ledger-balanced; live operation remains disabled." },
+    { "id": "WP-10", "title": "Refunds, disputes and cancellations", "priority": "P0", "status": "Externally blocked", "dependsOn": ["WP-07", "WP-09"], "issue": 13, "acceptance": "Approved refund/dispute decisions reconcile order, payment, ledger, and reputation without double credit." },
+    { "id": "WP-11", "title": "Procurer earnings and payouts", "priority": "P0", "status": "Externally blocked", "dependsOn": ["WP-07", "WP-09", "WP-10"], "issue": 14, "acceptance": "Only eligible reconciled earnings can be withdrawn; live transfers remain disabled until approvals." },
+    { "id": "WP-12", "title": "Customer-procurer messaging", "priority": "P1", "status": "In progress", "dependsOn": ["WP-02", "WP-03", "WP-07"], "issue": 15, "acceptance": "Only authorized participants can exchange safely rendered, persisted messages." },
+    { "id": "WP-13", "title": "Notifications and email system", "priority": "P1", "status": "In progress", "dependsOn": ["WP-01", "WP-02", "WP-03", "WP-07", "WP-12"], "issue": 16, "acceptance": "Required events deliver to correct recipients with safe retries, preferences, and deduplication." },
+    { "id": "WP-14", "title": "Admin and Super Admin operations", "priority": "P1", "status": "In progress", "dependsOn": ["WP-02", "WP-03", "WP-07", "WP-09", "WP-10", "WP-11", "WP-13"], "issue": 17, "acceptance": "Privileged actions require server-side permission and audit; dashboards show persisted operational data." },
+    { "id": "WP-15", "title": "Global SvelteKit design system", "priority": "P2", "status": "In progress", "dependsOn": [], "issue": 18, "acceptance": "Supported routes use consistent accessible components while preserving Buytiva's visual direction." },
+    { "id": "WP-16", "title": "Immersive Buytiva marketing website", "priority": "P2", "status": "In progress", "dependsOn": ["WP-15"], "issue": 19, "acceptance": "Original, responsive marketing storytelling works with accessible motion, consent, navigation, and SEO." },
+    { "id": "WP-17", "title": "Web authentication and onboarding", "priority": "P1", "status": "In progress", "dependsOn": ["WP-02", "WP-03"], "issue": 20, "acceptance": "Supported browser identity and onboarding journeys use real APIs and server-enforced authorization." },
+    { "id": "WP-18", "title": "Customer and procurer web applications", "priority": "P1", "status": "In progress", "dependsOn": ["WP-04", "WP-05", "WP-06", "WP-07", "WP-12", "WP-13"], "issue": 21, "acceptance": "Every supported visible action uses real persisted API data and handles loading, failure, and authorization." },
+    { "id": "WP-19", "title": "Complete Flutter application", "priority": "P1", "status": "In progress", "dependsOn": ["WP-02", "WP-03", "WP-04", "WP-05", "WP-06", "WP-07", "WP-09", "WP-12", "WP-13"], "issue": 22, "acceptance": "Supported customer/procurer workflows run against real APIs with secure storage and honest state." },
+    { "id": "WP-20", "title": "Accessibility, design QA, and performance", "priority": "P1", "status": "Missing", "dependsOn": ["WP-15", "WP-16", "WP-17", "WP-18", "WP-19"], "issue": 23, "acceptance": "Critical defects are fixed with measured responsive, accessibility, and performance evidence." },
+    { "id": "WP-21", "title": "Automated testing, CI, and security verification", "priority": "P0", "status": "In progress", "dependsOn": [], "issue": 24, "acceptance": "Applicable CI passes meaningful auth, ownership, financial, platform, and regression tests; gaps are disclosed." },
+    { "id": "WP-22", "title": "Deployment and operational preparation", "priority": "P0", "status": "Missing", "dependsOn": ["WP-01", "WP-09", "WP-10", "WP-11", "WP-12", "WP-13", "WP-14", "WP-21"], "issue": 25, "acceptance": "Staging and operational runbooks are reproducible; production remains untouched without explicit authorization." }
+  ]
+}

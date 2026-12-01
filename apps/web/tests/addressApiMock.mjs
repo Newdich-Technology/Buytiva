@@ -1,0 +1,103 @@
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+
+/** @typedef {{ id: string, createdAt: string, updatedAt: string, [key: string]: any }} AddressRecord */
+
+/** @type {AddressRecord[]} */
+let addresses = [];
+/** @type {string | null} */
+let preferredAddressId = null;
+let currentRole = 'CUSTOMER';
+let failAddressList = false;
+
+/**
+ * @param {import('node:http').ServerResponse} response
+ * @param {number} status
+ * @param {unknown} body
+ */
+function sendJson(response, status, body) {
+	response.writeHead(status, { 'content-type': 'application/json' });
+	response.end(JSON.stringify(body));
+}
+
+/** @param {import('node:http').IncomingMessage} request */
+async function readRequestBody(request) {
+	let rawBody = '';
+	for await (const chunk of request) rawBody += chunk;
+	return rawBody ? JSON.parse(rawBody) : {};
+}
+
+/** @param {string | null} addressId */
+function findAddress(addressId) {
+	return addresses.find((address) => address.id === addressId);
+}
+
+/**
+ * @param {import('node:http').IncomingMessage} request
+ * @param {import('node:http').ServerResponse} response
+ */
+async function handleAddressApiRequest(request, response) {
+	const requestUrl = new URL(request.url ?? '/', 'http://127.0.0.1');
+	if (requestUrl.pathname === '/__test/health') return sendJson(response, 200, { ready: true });
+	if (requestUrl.pathname === '/__test/reset' && request.method === 'POST') {
+		const settings = await readRequestBody(request);
+		addresses = [];
+		preferredAddressId = null;
+		currentRole = settings.role ?? 'CUSTOMER';
+		failAddressList = settings.failAddressList ?? false;
+		return sendJson(response, 200, { reset: true });
+	}
+	if (requestUrl.pathname === '/api/v1/me') {
+		return sendJson(response, 200, {
+			id: 'customer-test-user',
+			email: 'customer@example.test',
+			displayName: 'Test Customer',
+			roles: [currentRole],
+			currentRole
+		});
+	}
+	if (request.headers.authorization !== 'Bearer customer-test-token' || currentRole !== 'CUSTOMER') {
+		return sendJson(response, 403, { message: 'A customer account is required.' });
+	}
+	if (requestUrl.pathname === '/api/v1/addresses' && request.method === 'GET') {
+		if (failAddressList) return sendJson(response, 503, { message: 'Address service is unavailable.' });
+		const offset = Number(requestUrl.searchParams.get('offset') ?? 0);
+		const limit = Number(requestUrl.searchParams.get('limit') ?? 20);
+		return sendJson(response, 200, addresses.slice(offset, offset + limit));
+	}
+	if (requestUrl.pathname === '/api/v1/addresses' && request.method === 'POST') {
+		const address = { ...await readRequestBody(request), id: randomUUID(), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+		addresses.push(address);
+		return sendJson(response, 201, address);
+	}
+	if (requestUrl.pathname === '/api/v1/addresses/preferred' && request.method === 'GET') {
+		return sendJson(response, 200, findAddress(preferredAddressId) ?? null);
+	}
+	const addressRouteMatch = requestUrl.pathname.match(/^\/api\/v1\/addresses\/([^/]+)(?:\/preferred)?$/);
+	if (!addressRouteMatch) return sendJson(response, 404, { message: 'Route not found.' });
+	const addressId = decodeURIComponent(addressRouteMatch[1]);
+	if (requestUrl.pathname.endsWith('/preferred') && request.method === 'PUT') {
+		const address = findAddress(addressId);
+		if (!address) return sendJson(response, 404, { message: 'Address not found.' });
+		preferredAddressId = addressId;
+		return sendJson(response, 200, address);
+	}
+	if (request.method === 'PUT') {
+		const existingAddress = findAddress(addressId);
+		if (!existingAddress) return sendJson(response, 404, { message: 'Address not found.' });
+		Object.assign(existingAddress, await readRequestBody(request), { updatedAt: new Date().toISOString() });
+		return sendJson(response, 200, existingAddress);
+	}
+	if (request.method === 'DELETE') {
+		const oldAddressCount = addresses.length;
+		addresses = addresses.filter((address) => address.id !== addressId);
+		if (addresses.length === oldAddressCount) return sendJson(response, 404, { message: 'Address not found.' });
+		if (preferredAddressId === addressId) preferredAddressId = null;
+		return sendJson(response, 200, { deleted: true });
+	}
+	return sendJson(response, 404, { message: 'Route not found.' });
+}
+
+createServer((request, response) => {
+	handleAddressApiRequest(request, response).catch(() => sendJson(response, 500, { message: 'Mock API failure.' }));
+}).listen(4174, '127.0.0.1');

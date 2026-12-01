@@ -1,1 +1,59 @@
-# Restored from the Ansofra file map; configuration for feature_request is pending.
+name: Feature or roadmap task
+description: Propose a scoped implementation task with acceptance evidence.
+title: "[Task] "
+labels:
+  - enhancement
+body:
+  - type: input
+    id: roadmap_id
+    attributes:
+      label: Roadmap work package
+      description: Use the stable ID from docs/roadmap/IMPLEMENTATION_BACKLOG.md.
+      placeholder: "WP-04 — Customer addresses and procurer coverage"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 — Security, correctness, or release gate
+        - P1 — Required workflow
+        - P2 — User experience or optimization
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link prerequisite issues or write "None".
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and implementation checklist
+      description: State the concrete work and what is explicitly out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test and security requirements
+      description: Include focused tests, integration needs, authorization, and data-safety checks.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Define observable behavior and evidence required to mark this done.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Current status, evidence, and blockers
+      description: Separate verified behavior from partial work, assumptions, and external blockers.
+    validations:
+      required: true
