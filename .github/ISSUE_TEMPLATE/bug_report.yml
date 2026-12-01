@@ -1,1 +1,52 @@
-# Restored from the Ansofra file map; configuration for bug_report is pending.
+name: Bug report
+description: Report a reproducible defect or security-relevant regression.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What happened? Include the exact error or response where safe.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest repeatable sequence and affected route or workflow.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: App/platform version, OS, and relevant environment (local, CI, or staging).
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - Blocks a core workflow
+        - Data integrity or financial correctness
+        - Security or privacy
+        - Accessibility or usability
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and logs
+      description: Attach sanitized logs, screenshots, or a failing test. Never include secrets or personal data.
+    validations:
+      required: false

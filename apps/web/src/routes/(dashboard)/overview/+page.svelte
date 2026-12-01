@@ -16,6 +16,7 @@
   <h1 id="overview-title">{content.title}</h1>
   <p class="intro">{content.description}</p>
   <div class="cards">{#each content.cards as card, index}<article><span class="count">0{index + 1}</span><h2>{card}</h2><p>Available when the related service is enabled for your account.</p></article>{/each}</div>
+  {#if currentRole === 'CUSTOMER'}<a class="primary" href="/addresses">Manage delivery addresses</a>{/if}
   {#if currentRole === 'PROCURER'}<a class="primary" href="/application">View my application</a>{/if}
   {#if currentRole === 'ADMIN' && data.user?.permissions?.includes('procurerApplication.read')}<a class="primary" href="/procurerApplications">Review applications</a>{/if}
   {#if currentRole === 'SUPER_ADMIN'}<a class="primary" href="/administrators">Manage staff</a>{/if}
