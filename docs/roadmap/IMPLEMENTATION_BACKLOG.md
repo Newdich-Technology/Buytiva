@@ -80,7 +80,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Tests and security:** Quote expiry/staleness, duplicate submission, owner/assignee checks, concurrent acceptance/completion, cancellations, unverified payment and disputes.
 - **Acceptance:** The lifecycle is transaction-safe; procurers cannot unilaterally confirm final completion; no order proceeds on unverified payment.
 - **Status / evidence:** Partial. PR #3 reports selected quotation/order APIs and PostgreSQL journey tests. This branch adds an authenticated, role-specific, read-only web order list using the customer/procurer list contracts; `CI=true npm exec --yes --package=pnpm@11.24.0 -- pnpm --dir apps/web exec playwright test tests/orders.spec.ts tests/customerAddresses.spec.ts --workers=1` passed 13/13 against the local API mock. Payment, transition, detail/timeline actions, and real-backend integration are not included or verified.
-- **PR / blockers:** This web list is in a focused PR stacked on PR #3. Depends on WP-03 through WP-06 and WP-09 before payment-gated transitions.
+- **PR / blockers:** This web list is in focused [PR #39](https://github.com/Newdich-Technology/Buytiva/pull/39), stacked on [PR #3](https://github.com/Newdich-Technology/Buytiva/pull/3). Depends on WP-03 through WP-06 and WP-09 before payment-gated transitions.
 
 ## WP-08 — Verified customer reviews and reputation · [#11](https://github.com/Newdich-Technology/Buytiva/issues/11)
 
@@ -190,7 +190,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Tests and security:** Browser workflows, owner/staff access boundaries, validation, stale state, API errors, no fabricated balances or payments.
 - **Acceptance:** Every visible supported action persists through a real backend contract and reports loading, success, failure, and authorization states accurately.
 - **Status / evidence:** Partial. The customer address screen remains in [PR #26](https://github.com/Newdich-Technology/Buytiva/pull/26). This branch adds the authenticated read-only customer/procurer order list at `/dashboard/orders`, with `/orders` redirecting to it; `CI=true npm exec --yes --package=pnpm@11.24.0 -- pnpm --dir apps/web exec playwright test tests/orders.spec.ts tests/customerAddresses.spec.ts --workers=1` passed 13/13 against the local API mock. `npm exec --yes --package=pnpm@11.24.0 -- pnpm --dir apps/web check` passed with zero errors and one existing CSS warning; the web production build passed. Broader workflows and real API integration remain unverified.
-- **PR / blockers:** The order-list slice is in a focused PR stacked on PR #3. Other capabilities depend on API prerequisites listed above; policy-dependent financial/reputation screens remain gated.
+- **PR / blockers:** The order-list slice is in focused [PR #39](https://github.com/Newdich-Technology/Buytiva/pull/39), stacked on [PR #3](https://github.com/Newdich-Technology/Buytiva/pull/3). Other capabilities depend on API prerequisites listed above; policy-dependent financial/reputation screens remain gated.
 
 ## WP-19 — Complete Flutter application · [#22](https://github.com/Newdich-Technology/Buytiva/issues/22)
 

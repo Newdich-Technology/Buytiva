@@ -27,7 +27,7 @@ The repository's Ansofra modular-monolith remains authoritative: Fastify/TypeScr
 | WP-04 | P1 | Customer addresses and procurer coverage | Partial; customer address web slice is in stacked PR #26; procurer coverage consumer remains |
 | WP-05 | P1 | Pricing engine and procurer discovery | Partial; policy decision and clients remain |
 | WP-06 | P1 | Complete shopping-list experience | Partial; both platform workflows incomplete |
-| WP-07 | P0 | Quotations and order management | Partial; read-only authenticated web order list is in this stack; payment gate and broader lifecycle remain |
+| WP-07 | P0 | Quotations and order management | Partial; read-only authenticated web order list is in [stacked PR #39](https://github.com/Newdich-Technology/Buytiva/pull/39); payment gate and broader lifecycle remain |
 | WP-08 | P1 | Verified customer reviews and reputation | Partial; public visibility blocked by policy |
 | WP-09 | P0 | Paystack sandbox and financial ledger | Not ready; sandbox integration and ledger evidence needed |
 | WP-10 | P0 | Refunds, disputes, and cancellations | Blocked by policy and payment/reversal safeguards |
@@ -38,7 +38,7 @@ The repository's Ansofra modular-monolith remains authoritative: Fastify/TypeScr
 | WP-15 | P2 | Global SvelteKit design system | Partial; shared system and QA remain |
 | WP-16 | P2 | Immersive Buytiva marketing website | Partial; original storytelling and visual verification remain |
 | WP-17 | P1 | Web authentication and onboarding | Partial; real end-to-end flow and security coverage remain |
-| WP-18 | P1 | Customer and procurer web applications | Partial; customer address slice is in stacked PR #26 and read-only web order list is in this stack; broader workflows remain |
+| WP-18 | P1 | Customer and procurer web applications | Partial; customer address slice is in stacked PR #26 and read-only web order list is in [stacked PR #39](https://github.com/Newdich-Technology/Buytiva/pull/39); broader workflows remain |
 | WP-19 | P1 | Complete Flutter application | Partial; business screens and live API flows remain |
 | WP-20 | P1 | Accessibility, design QA, and performance | Not assessed end-to-end |
 | WP-21 | P0 | Automated testing, CI, and security verification | Partial; current CI passes selected suites, full matrix remains |
