@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:buytiva_mobile/features/shopping_lists/create_shopping_list_screen.dart';
 import 'package:buytiva_mobile/features/shopping_lists/shopping_list_details_screen.dart';
 import 'package:buytiva_mobile/features/shopping_lists/shopping_list_repository.dart';
@@ -13,6 +15,7 @@ class FakeShoppingLists extends ShoppingListRepository {
   String? token;
   ShoppingItemInput? savedItem;
   String? createdTitle;
+  Completer<void>? createGate;
   bool failList = false;
 
   @override
@@ -34,6 +37,8 @@ class FakeShoppingLists extends ShoppingListRepository {
   }) async {
     this.token = token;
     createdTitle = title;
+    final gate = createGate;
+    if (gate != null) await gate.future;
     return {'id': 'new-list', 'title': title, 'notes': notes};
   }
 
@@ -140,6 +145,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.createdTitle, 'Weekend groceries');
     expect(repo.token, 'customer-token');
+  });
+
+  testWidgets('announces shopping list creation progress to screen readers', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final repo = FakeShoppingLists()..createGate = Completer<void>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CreateShoppingListScreen(
+          repository: repo,
+          tokenLoader: () async => 'customer-token',
+        ),
+      ),
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'List name'),
+      'Weekend groceries',
+    );
+    await tester.tap(find.text('Create list'));
+    await tester.pump();
+    await tester.pump();
+
+    final progress = find.bySemanticsLabel('Creating shopping list');
+    expect(progress, findsOneWidget);
+    expect(
+      tester
+          .getSemantics(progress)
+          .getSemanticsData()
+          .flagsCollection
+          .isLiveRegion,
+      isTrue,
+    );
+
+    repo.createGate!.complete();
+    await tester.pumpAndSettle();
+    semantics.dispose();
   });
 
   testWidgets(
