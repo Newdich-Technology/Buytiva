@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
       Text('Active role: $currentRole'),
       if (currentRole == 'PROCURER') const ListTile(title: Text('Procurer workspace'), subtitle: Text('Application and invitation flows are connected. Profile, service-area and order screens are not yet connected; payouts are disabled.')),
       if (currentRole == 'CUSTOMER') const ListTile(title: Text('Customer workspace'), subtitle: Text('Account security and delivery addresses are available. Other shopping workflows are not yet connected in the app.')),
-      if (currentRole == 'ADMIN') const ListTile(title: Text('Administration workspace'), subtitle: Text('The backend does not currently expose an administrator application-review screen in this mobile app.')),
+      if (roles.contains('ADMIN') || roles.contains('SUPER_ADMIN')) FilledButton.icon(onPressed: () => Navigator.pushNamed(context, '/admin/support-cases'), icon: const Icon(Icons.support_agent), label: const Text('Support cases')),
       if (currentRole == 'SUPER_ADMIN') const ListTile(title: Text('Super Administrator'), subtitle: Text('Staff invitations and access controls are available. Mobile permission editing and audit-log views are not implemented.')),
       if (currentRole == 'SUPER_ADMIN') FilledButton(onPressed: () => Navigator.pushNamed(context, '/admin/staff'), child: const Text('Manage staff')),
       if (roles.contains('CUSTOMER')) OutlinedButton(onPressed: () => Navigator.pushNamed(context, '/addresses'), child: const Text('Delivery addresses')),
