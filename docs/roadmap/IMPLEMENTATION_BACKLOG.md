@@ -149,7 +149,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Implementation checklist:** Implement exact server-side permissions and recent MFA where required; connect screens to actual records; audit every privileged change.
 - **Tests and security:** Role/permission matrix, privilege escalation, staff suspension, cross-tenant/object access, MFA freshness, audit completeness and concurrent decisions.
 - **Acceptance:** Every privileged action is server-authorized, appropriately audited, and backed by real persisted data.
-- **Status / evidence:** Partial. Existing administration routes/screens are present; PR #3 reports selected review controls and outstanding broader admin/security integration.
+- **Status / evidence:** Partial. The Super Admin audit log now has a server-loaded, role-gated web view that displays only action/resource/actor identifiers and timestamps; recent-MFA/API failures remain explicit. Broader admin/security integration and the full role, MFA, audit-completeness, and concurrency matrices remain unverified.
 - **PR / blockers:** Depends on identity, procurement, financial, and notification workflows; product policies remain blockers for some decisions.
 
 ## WP-15 — Global SvelteKit design system · [#18](https://github.com/Newdich-Technology/Buytiva/issues/18)
