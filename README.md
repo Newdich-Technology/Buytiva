@@ -23,7 +23,7 @@ See the migration plan at docs/architecture/marketplaceMigration.md for the comp
 
 - Node.js 22.17 or newer and pnpm 11.24.0
 - PostgreSQL for database-backed features
-- Flutter 3.38.9 (Dart 3.10) or newer for mobile analysis and tests
+- Flutter 3.50.1 (Dart 3.14) or newer for mobile analysis, tests, and Android builds
 
 ## Start the backend
 
