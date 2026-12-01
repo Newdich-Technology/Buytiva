@@ -9,6 +9,18 @@ let addresses = [];
 let preferredAddressId = null;
 let currentRole = 'CUSTOMER';
 let failAddressList = false;
+/** @type {Record<string, unknown>[]} */
+let orders = [];
+let failOrderList = false;
+let orderListDelayMs = 0;
+
+/** @param {import('node:http').IncomingMessage} request */
+function getRequestRole(request) {
+	if (request.headers.authorization === 'Bearer procurer-order-test-token') return 'PROCURER';
+	if (request.headers.authorization === 'Bearer customer-order-test-token') return 'CUSTOMER';
+	if (request.headers.authorization === 'Bearer admin-order-test-token') return 'ADMIN';
+	return currentRole;
+}
 
 /**
  * @param {import('node:http').ServerResponse} response
@@ -43,20 +55,45 @@ async function handleAddressApiRequest(request, response) {
 		const settings = await readRequestBody(request);
 		addresses = [];
 		preferredAddressId = null;
-		currentRole = settings.role ?? 'CUSTOMER';
+		if ('role' in settings) currentRole = settings.role;
 		failAddressList = settings.failAddressList ?? false;
+		orders = settings.orders ?? [];
+		failOrderList = settings.failOrderList ?? false;
+		orderListDelayMs = settings.orderListDelayMs ?? 0;
 		return sendJson(response, 200, { reset: true });
 	}
 	if (requestUrl.pathname === '/api/v1/me') {
+		const role = getRequestRole(request);
 		return sendJson(response, 200, {
 			id: 'customer-test-user',
 			email: 'customer@example.test',
 			displayName: 'Test Customer',
-			roles: [currentRole],
-			currentRole
+			roles: [role],
+			currentRole: role
 		});
 	}
-	if (request.headers.authorization !== 'Bearer customer-test-token' || currentRole !== 'CUSTOMER') {
+	const authorization = request.headers.authorization;
+	const requestRole = getRequestRole(request);
+	if (!['Bearer customer-test-token', 'Bearer customer-order-test-token', 'Bearer procurer-order-test-token', 'Bearer admin-order-test-token'].includes(authorization ?? '')) {
+		return sendJson(response, 403, { message: 'An authenticated account is required.' });
+	}
+	if (requestUrl.pathname === '/api/v1/orders' && request.method === 'GET') {
+		if (requestRole !== 'CUSTOMER') return sendJson(response, 403, { message: 'A customer account is required.' });
+		if (failOrderList) return sendJson(response, 503, { message: 'Order service is unavailable.' });
+		if (orderListDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, orderListDelayMs));
+		const offset = Number(requestUrl.searchParams.get('offset') ?? 0);
+		const limit = Number(requestUrl.searchParams.get('limit') ?? 20);
+		return sendJson(response, 200, orders.slice(offset, offset + limit));
+	}
+	if (requestUrl.pathname === '/api/v1/procurer-services/me/orders' && request.method === 'GET') {
+		if (requestRole !== 'PROCURER') return sendJson(response, 403, { message: 'A procurer account is required.' });
+		if (failOrderList) return sendJson(response, 503, { message: 'Order service is unavailable.' });
+		if (orderListDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, orderListDelayMs));
+		const offset = Number(requestUrl.searchParams.get('offset') ?? 0);
+		const limit = Number(requestUrl.searchParams.get('limit') ?? 20);
+		return sendJson(response, 200, orders.slice(offset, offset + limit));
+	}
+	if (requestRole !== 'CUSTOMER') {
 		return sendJson(response, 403, { message: 'A customer account is required.' });
 	}
 	if (requestUrl.pathname === '/api/v1/addresses' && request.method === 'GET') {

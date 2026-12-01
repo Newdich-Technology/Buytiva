@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.describe.configure({ mode: 'serial' });
 
 test.beforeEach(async ({ request }) => {
-	await request.post('http://127.0.0.1:4174/__test/reset', { data: {} });
+	await request.post('http://127.0.0.1:4174/__test/reset', { data: { role: 'CUSTOMER' } });
 });
 
 async function addCustomerSession(page: Page) {
