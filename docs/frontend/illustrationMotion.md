@@ -8,7 +8,7 @@ The Flutter onboarding painter in `apps/mobile/lib/features/onboarding/onboardin
 
 The procurer application artwork in `apps/mobile/lib/features/auth/procurer_application_illustration.dart` and the SvelteKit application and tracking pages use form, email verification and status visuals. Application approval appears only when the tracked API response returns `APPROVED`. Submitted applications show email verification, not approval.
 
-Error illustration symbols are grouped by concept using `apps/web/src/lib/constants/errorIllustrations.ts` and `apps/web/static/illustrations/errors/error_scenes.svg`. The Flutter error painter uses the same semantic grouping. Concepts include paper lists, access keys, location routes, clocks, documents, messages, payments, parcels and Buytiva ribbons.
+Error states retain semantic illustration identifiers in `apps/web/src/lib/constants/errorCatalog.data.json`, mirrored to Flutter's `apps/mobile/assets/config/error_catalog.json`. The Flutter error painter draws these using shared semantic categories. The web error card currently uses the neighborhood list illustration for all states; the former per-error SVG symbol mapper and asset were removed as unused.
 
 ## Motion and accessibility
 
