@@ -19,6 +19,7 @@ model ShoppingRequest {
   quotationRevision Int                  @default(0)
   quotations       Quotation[]
   order            ProcurementOrder?
+  conversation     Conversation?
   createdAt        DateTime              @default(now())
   updatedAt        DateTime              @updatedAt
 

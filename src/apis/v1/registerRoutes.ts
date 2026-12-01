@@ -18,6 +18,12 @@ import type { ShoppingListRepository } from '../../interfaces/shoppingLists/shop
 import type { ProcurerServicesRepository } from '../../interfaces/procurerServices/procurerServicesRepository.interface.js';
 import { procurerServicesRoute } from '../../routes/procurerServices/procurerServices.route.js';
 import { shoppingListRoute } from '../../routes/shoppingLists/shoppingList.route.js';
+import type { ConversationRepository } from '../../interfaces/conversations/conversationRepository.interface.js';
+import type { MessageRepository } from '../../interfaces/conversations/messageRepository.interface.js';
+import type { MessageMediaStore } from '../../interfaces/conversations/messageMediaStore.interface.js';
+import type { SocketPublisher } from '../../interfaces/conversations/socketPublisher.interface.js';
+import { conversationRoute } from '../../routes/conversations/conversation.route.js';
+import { messageRoute } from '../../routes/conversations/message.route.js';
 
 export interface VersionedApiOptions {
   readonly authDependencies?: AuthDependencies;
@@ -28,6 +34,10 @@ export interface VersionedApiOptions {
   readonly addressRepository?: AddressRepository;
   readonly shoppingListRepository?: ShoppingListRepository;
   readonly procurerServicesRepository?: ProcurerServicesRepository;
+  readonly conversationRepository?: ConversationRepository;
+  readonly messageRepository?: MessageRepository;
+  readonly messageMediaStore?: MessageMediaStore;
+  readonly socketPublisher?: SocketPublisher;
 }
 
 export const registerRoutes: FastifyPluginAsync<VersionedApiOptions> = async (app, options) => {
@@ -46,6 +56,10 @@ export const registerRoutes: FastifyPluginAsync<VersionedApiOptions> = async (ap
     if (options.procurerServicesRepository) await app.register(procurerServicesRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, procurerServicesRepository: options.procurerServicesRepository });
     if (options.shoppingListRepository) {
       await app.register(shoppingListRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, shoppingListRepository: options.shoppingListRepository });
+    }
+    if (options.conversationRepository && options.messageRepository && options.messageMediaStore && options.socketPublisher) {
+      await app.register(conversationRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, conversationRepository: options.conversationRepository });
+      await app.register(messageRoute, { prefix: API_VERSION_PREFIX, authDependencies: options.authDependencies, messageRepository: options.messageRepository, mediaStore: options.messageMediaStore, socketPublisher: options.socketPublisher });
     }
   }
 };

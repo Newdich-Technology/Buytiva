@@ -389,8 +389,8 @@
       "tests": "tests/integration/shoppingLists/shoppingListApi.test.ts",
       "result": "CI 45641130413 passed",
       "security": "Ownership, immutable submitted state",
-      "frontend": "Flutter shopping-list repository added, mock contract tests awaiting CI; screens and web integration missing",
-      "remaining": "Units, item timestamps and idempotent repeated writes missing; release requirement needs independent verification; client repository exists but UI screens and live frontend-backend tests remain missing",
+      "frontend": "Customer CRUD screens on SvelteKit and Flutter call authenticated APIs; Flutter keeps a secure local copy; web Playwright covers customer access, persistence and narrow-screen layout",
+      "remaining": "Live API/device verification; procurer selection, payment and fulfillment remain outside this workflow; release requirement needs independent verification",
       "requirement": "Shopping lists work"
     },
     {
@@ -403,8 +403,8 @@
       "tests": "tests/integration/shoppingLists/shoppingListApi.test.ts",
       "result": "CI 45641130413 passed",
       "security": "Ownership, immutable submitted state",
-      "frontend": "Flutter shopping-list repository added, mock contract tests awaiting CI; screens and web integration missing",
-      "remaining": "Units, item timestamps and idempotent repeated writes missing; release requirement needs independent verification; client repository exists but UI screens and live frontend-backend tests remain missing",
+      "frontend": "Web and Flutter support item create, update and remove with quantity, NGN unit price and optional notes; Flutter caches lists securely; Playwright covers CRUD and submission",
+      "remaining": "Live API/device verification; no procurer selection, payment or fulfillment behavior; release requirement needs independent verification",
       "requirement": "Shopping item operations work"
     },
     {
