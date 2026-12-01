@@ -5,7 +5,7 @@
 | Family | Route file / controller | Service/repository | Validation and coverage | Status |
 |---|---|---|---|---|
 | `/auth/*`, `/me` | `routes/auths/`; `controllers/auths/` | `services/auths/`, `repositories/auths/` | `dtos/auths/`; selected identity/auth integration tests | partial |
-| `/procurer-applications/*`, `/admin/procurer-applications/*`, `/invitations/*` | `routes/identity/procurerApplication.route.ts`; `controllers/identity/` | `services/identity/`, `repositories/identity/` | `dtos/identity/`; `tests/integration/identity/procurerApplication.test.ts` | partial |
+| `/procurer-applications/*`, `/admin/procurer-applications/*`, `/invitations/*` | `routes/identity/procurerApplication.route.ts`; `controllers/identity/` | `services/identity/`, `repositories/identity/` | `dtos/identity/`; existing integration coverage plus mobile widget/repository tests and `apps/web/tests/procurerApplications.spec.ts` | partial; mobile review flow and web identity-check payload tested in isolation, live API/device contract unverified |
 | `/super-admin/*` | `routes/administrators/staff.route.ts`; `controllers/administrators/` | `services/administrators/`, `repositories/administrators/` | `dtos/administrators/staff.dto.ts`; identity/security integration | partial |
 | `/addresses/*` | `routes/addresses/address.route.ts`; `controllers/addresses/` | `services/addresses/`, `repositories/addresses/` | `dtos/addresses/address.dto.ts`; services integration | partial |
 | `/shopping-lists/*` | `routes/shoppingLists/shoppingList.route.ts`; `controllers/shoppingLists/` | `services/shoppingLists/`, `repositories/shoppingLists/` | `dtos/shoppingLists/shoppingList.dto.ts`; shopping-list integration | partial |

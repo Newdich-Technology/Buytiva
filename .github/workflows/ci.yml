@@ -59,6 +59,7 @@ jobs:
       - run: python3 scripts/ci/checkErrorCatalogs.py
       - run: pnpm check:file-length
       - run: python3 scripts/ci/checkImplementationChecklist.py
+      - run: python3 scripts/ci/checkRoadmap.py
       - run: pnpm db:validate
       - run: pnpm audit --audit-level high
 
@@ -101,12 +102,12 @@ jobs:
             python3 -c "import pathlib; s=pathlib.Path('/tmp/flutter-test.log').read_text()[-7000:]; print('::error::'+s.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))"
             exit 1
           }
+      - name: Skip optional APK artifact without production API origin
+        if: env.API_BASE_URL == ''
+        run: echo "::notice::Skipping APK build because the repository variable API_BASE_URL is not configured."
       - name: Validate production API origin
+        if: env.API_BASE_URL != ''
         run: |
-          if [ -z "$API_BASE_URL" ]; then
-            echo "::error::Configure the repository variable API_BASE_URL with the public HTTPS API origin."
-            exit 1
-          fi
           python3 - <<'PY'
           import os
           from urllib.parse import urlsplit
@@ -116,8 +117,10 @@ jobs:
               raise SystemExit("API_BASE_URL must be an HTTPS origin without a path, query, or fragment.")
           PY
       - name: Build unsigned Android release APK
+        if: env.API_BASE_URL != ''
         run: flutter build apk --release --no-pub --dart-define="API_BASE_URL=$API_BASE_URL"
       - name: Upload Android APK artifact
+        if: env.API_BASE_URL != ''
         uses: actions/upload-artifact@v4
         with:
           name: buytiva-android-release-unsigned

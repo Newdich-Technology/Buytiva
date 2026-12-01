@@ -7,8 +7,13 @@ type List = {
 	status: 'DRAFT' | 'SUBMITTED'; createdAt: string; updatedAt: string;
 	submittedAt: string | null; items: Item[];
 };
+type Address = { id: string; createdAt: string; updatedAt: string; [key: string]: unknown };
 
 const userLists = new Map<string, List[]>();
+let addresses: Address[] = [];
+let preferredAddressId: string | null = null;
+let addressRole = 'CUSTOMER';
+let failAddressList = false;
 const now = () => new Date().toISOString();
 const server = createServer(async (request, response) => {
 	const url = new URL(request.url ?? '/', 'http://127.0.0.1');
@@ -23,9 +28,60 @@ const server = createServer(async (request, response) => {
 		response.end(JSON.stringify(body));
 	};
 	if (url.pathname === '/health') return send(200, { ok: true });
+	if (url.pathname === '/__test/health') return send(200, { ready: true });
+	if (url.pathname === '/__test/reset' && request.method === 'POST') {
+		const settings = await readJson(request);
+		addresses = [];
+		preferredAddressId = null;
+		addressRole = String(settings.role ?? 'CUSTOMER');
+		failAddressList = Boolean(settings.failAddressList);
+		return send(200, { reset: true });
+	}
 	if (!token) return send(401, { message: 'Sign in required.' });
 	const user = { id: token, email: `${token}@example.test`, displayName: 'Test customer', roles: [token.startsWith('procurer-') ? 'PROCURER' : 'CUSTOMER'], currentRole: token.startsWith('procurer-') ? 'PROCURER' : 'CUSTOMER' };
-	if (url.pathname === '/api/v1/me' && request.method === 'GET') return send(200, user);
+	if (url.pathname === '/api/v1/me' && request.method === 'GET') {
+		if (token === 'customer-test-token') return send(200, { ...user, id: 'customer-test-user', email: 'customer@example.test', displayName: 'Test Customer', roles: [addressRole], currentRole: addressRole });
+		return send(200, user);
+	}
+	if (url.pathname === '/api/v1/addresses' || url.pathname.startsWith('/api/v1/addresses/')) {
+		if (token !== 'customer-test-token' || addressRole !== 'CUSTOMER') return send(403, { message: 'A customer account is required.' });
+		if (url.pathname === '/api/v1/addresses' && request.method === 'GET') {
+			if (failAddressList) return send(503, { message: 'Address service is unavailable.' });
+			const offset = Number(url.searchParams.get('offset') ?? 0);
+			const limit = Number(url.searchParams.get('limit') ?? 20);
+			return send(200, addresses.slice(offset, offset + limit));
+		}
+		if (url.pathname === '/api/v1/addresses' && request.method === 'POST') {
+			const body = await readJson(request);
+			const address = { ...body, id: randomUUID(), createdAt: now(), updatedAt: now() } as Address;
+			addresses.push(address);
+			return send(201, address);
+		}
+		if (url.pathname === '/api/v1/addresses/preferred' && request.method === 'GET') {
+			return send(200, addresses.find((address) => address.id === preferredAddressId) ?? null);
+		}
+		const match = url.pathname.match(/^\/api\/v1\/addresses\/([^/]+)(?:\/preferred)?$/);
+		if (!match) return send(404, { message: 'Route not found.' });
+		const addressId = decodeURIComponent(match[1]!);
+		const address = addresses.find((candidate) => candidate.id === addressId);
+		if (url.pathname.endsWith('/preferred') && request.method === 'PUT') {
+			if (!address) return send(404, { message: 'Address not found.' });
+			preferredAddressId = addressId;
+			return send(200, address);
+		}
+		if (request.method === 'PUT') {
+			if (!address) return send(404, { message: 'Address not found.' });
+			Object.assign(address, await readJson(request), { updatedAt: now() });
+			return send(200, address);
+		}
+		if (request.method === 'DELETE') {
+			if (!address) return send(404, { message: 'Address not found.' });
+			addresses = addresses.filter((candidate) => candidate.id !== addressId);
+			if (preferredAddressId === addressId) preferredAddressId = null;
+			return send(200, { deleted: true });
+		}
+		return send(404, { message: 'Route not found.' });
+	}
 	if (url.pathname === '/api/v1/shopping-lists' && token.startsWith('failure-')) return send(503, { message: 'Shopping-list API is temporarily unavailable.' });
 	const lists = userLists.get(token) ?? [];
 	userLists.set(token, lists);

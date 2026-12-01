@@ -19,7 +19,9 @@ export const BACKEND_ERROR_STATE_MAP: Record<string, string> = {
 	PENDING_PASSWORD_CHANGE: 'password_change_required', ACCOUNT_SUSPENDED: 'account_locked',
 	PROCURER_PENDING_REVIEW: 'application_pending', PROCURER_PENDING_COMPLIANCE: 'application_pending',
 	RATE_LIMITED: 'rate_limited', MFA_REQUIRED: 'mfa_required', APPLICATION_CONFLICT: 'request_conflict',
-	APPLICATION_UNAVAILABLE: 'application_unavailable', INVITATION_INVALID: 'invitation_invalid'
+	APPLICATION_UNAVAILABLE: 'application_unavailable', INVITATION_INVALID: 'invitation_invalid',
+	PAYMENT_UNAVAILABLE: 'service_unavailable', PAYMENT_PROVIDER_FAILURE: 'bad_gateway',
+	PAYMENT_AMOUNT_MISMATCH: 'payment_failed'
 };
 
 export const ERROR_ACTION_LABELS: Record<string, string> = {

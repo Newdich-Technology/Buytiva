@@ -22,8 +22,28 @@ import type { ConversationRepository } from './interfaces/conversations/conversa
 import type { MessageRepository } from './interfaces/conversations/messageRepository.interface.js';
 import type { MessageMediaStore } from './interfaces/conversations/messageMediaStore.interface.js';
 import type { SocketPublisher } from './interfaces/conversations/socketPublisher.interface.js';
+import type { PaymentRepository } from './interfaces/payments/paymentRepository.interface.js';
+import type { PaymentGateway } from './interfaces/payments/paymentGateway.interface.js';
+import { registerWebhookRoutes } from './apis/webhooks/registerWebhookRoutes.js';
 
-export function createBuytivaFastifyApplication(options: { authDependencies?: AuthDependencies; orderRepository?: OrderRepository; reviewRepository?: ReviewRepository; quotationRepository?: QuotationRepository; shoppingRequestRepository?: ShoppingRequestRepository; addressRepository?: AddressRepository; shoppingListRepository?: ShoppingListRepository; procurerServicesRepository?: ProcurerServicesRepository; conversationRepository?: ConversationRepository; messageRepository?: MessageRepository; messageMediaStore?: MessageMediaStore; socketPublisher?: SocketPublisher } = {}): FastifyInstance {
+export function createBuytivaFastifyApplication(options: {
+  authDependencies?: AuthDependencies;
+  orderRepository?: OrderRepository;
+  reviewRepository?: ReviewRepository;
+  quotationRepository?: QuotationRepository;
+  shoppingRequestRepository?: ShoppingRequestRepository;
+  addressRepository?: AddressRepository;
+  shoppingListRepository?: ShoppingListRepository;
+  procurerServicesRepository?: ProcurerServicesRepository;
+  conversationRepository?: ConversationRepository;
+  messageRepository?: MessageRepository;
+  messageMediaStore?: MessageMediaStore;
+  socketPublisher?: SocketPublisher;
+  paymentRepository?: PaymentRepository;
+  paymentGateway?: PaymentGateway;
+  paystackSecretKey?: string;
+  paystackWebhookSecret?: string | null;
+} = {}): FastifyInstance {
   const app = Fastify({ logger: { serializers: { req: (request) => ({ method: request.method, url: request.url.split('?')[0] }) } }, ajv: { customOptions: { removeAdditional: false } } });
   registerErrorMapper(app);
   app.register(rateLimit, { global: true, max: AUTH_GLOBAL_RATE_LIMIT_PER_MINUTE, timeWindow: AUTH_RATE_WINDOW_MS });
@@ -32,5 +52,13 @@ export function createBuytivaFastifyApplication(options: { authDependencies?: Au
   app.register(swaggerUi, { routePrefix: OPENAPI_ROUTE_PREFIX, uiConfig: { docExpansion: 'list' } });
   registerAuthenticationRequestContext(app);
   app.register(registerRoutes, options);
+  if (options.paymentRepository && options.paystackSecretKey) {
+    app.register(registerWebhookRoutes, {
+      prefix: '/webhooks',
+      paymentRepository: options.paymentRepository,
+      secretKey: options.paystackSecretKey,
+      signingSecret: options.paystackWebhookSecret ?? null
+    });
+  }
   return app;
 }

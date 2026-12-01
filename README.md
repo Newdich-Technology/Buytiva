@@ -5,6 +5,8 @@ BUYTIVA is a procurement platform built with Flutter and Dart in apps/mobile, Sv
 
 The Ansofra structure is preserved as the complete file map. A path being present does not mean its capability is implemented. Identity, applications, staff management and an initial procurement workflow are implemented in part. Messaging is available for existing shopping requests on web and mobile. Checkout, payment collection, payouts, reviews and file moderation remain incomplete. See `docs/implementation/PHASE_0_TO_2_MASTER_CHECKLIST.md` and `docs/implementation/RELEASE_READINESS.md` for evidence and open release gates.
 
+The delivery plan is maintained in the [master roadmap](docs/roadmap/MASTER_ROADMAP.md), [implementation backlog](docs/roadmap/IMPLEMENTATION_BACKLOG.md), [dependency matrix](docs/roadmap/DEPENDENCY_MATRIX.md), [release gates](docs/roadmap/RELEASE_GATES.md), and [backend/frontend parity matrix](docs/roadmap/FRONTEND_BACKEND_MATRIX.md). The machine-readable work-package checklist is `docs/roadmap/feature-checklist.json`.
+
 ## Current verified behavior
 
 - Fastify serves GET /api/v1/health and returns a successful status response.
@@ -46,7 +48,7 @@ cd apps/mobile
 flutter pub get
 ```
 
-Pass `--dart-define=API_BASE_URL=https://<your-api-origin>` to `flutter run` or `flutter build apk`. Android CI reads the public HTTPS API origin from the repository variable `API_BASE_URL` and fails rather than producing an APK that cannot connect. The uploaded release APK is unsigned; production signing is not configured.
+Pass `--dart-define=API_BASE_URL=https://<your-api-origin>` to `flutter run` or `flutter build apk`. Android CI always runs Flutter analysis and tests. The APK artifact is optional: CI skips its build and upload when the repository variable `API_BASE_URL` is unset, and rejects it if configured with a non-HTTPS URL or a path/query/fragment. Configure the public HTTPS API origin to produce the artifact; no placeholder URL or nonfunctional APK is generated. The uploaded release APK is unsigned; production signing is not configured.
 
 ## Messaging media storage
 

@@ -13,6 +13,7 @@ import '../features/auth/security_settings_screen.dart';
 import '../features/admin/admin_administrators_screen.dart';
 import '../features/shopping_lists/shopping_lists_screen.dart';
 import '../features/chat/conversations_screen.dart';
+import '../features/admin/procurer_applications_screen.dart';
 
 class BuytivaAppRouter {
   static const String homeRoute = '/';
@@ -30,6 +31,7 @@ class BuytivaAppRouter {
     '/password-recovery': (_) => const PasswordRecoveryScreen(),
     '/change-password': (_) => const ChangePasswordScreen(),
     '/admin/staff': (_) => const AdminAdministratorsScreen(),
+    '/admin/procurer-applications': (_) => const ProcurerApplicationsScreen(),
     '/security': (_) => const SecuritySettingsScreen(),
   };
 }

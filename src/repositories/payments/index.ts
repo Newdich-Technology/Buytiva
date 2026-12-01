@@ -1,0 +1,1 @@
+export { PrismaPaymentRepository } from './payment.repository.js';

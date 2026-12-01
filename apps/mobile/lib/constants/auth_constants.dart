@@ -40,6 +40,14 @@ const identityApiPaths = {
   'previewInvitation': '$invitationApiPath/preview',
   'acceptInvitation': '$invitationApiPath/accept',
 };
+const applicationReviewApiPaths = {
+  'applications': '/admin/procurer-applications',
+  'application': '/admin/procurer-applications/{id}',
+  'recordChecks': '/admin/procurer-applications/{id}/identity-checks',
+  'requestInformation': '/admin/procurer-applications/{id}/request-information',
+  'approve': '/admin/procurer-applications/{id}/approve',
+  'reject': '/admin/procurer-applications/{id}/reject',
+};
 const staffApiPaths = {
   'inviteAdmin': '/super-admin/staff/invite-admin',
   'inviteSuperAdmin': '/super-admin/staff/invite-super-admin',
