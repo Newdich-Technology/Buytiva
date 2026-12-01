@@ -69,7 +69,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Implementation checklist:** Verify backend state transitions and ownership; build real web and Flutter list creation and editing flows.
 - **Tests and security:** Invalid quantities/prices, cross-owner access, concurrent edits, immutable submitted snapshots, retries and duplicate submission.
 - **Acceptance:** Customers can manage and submit persisted lists on web and mobile without mock success.
-- **Status / evidence:** Partial. PR #3 reports list APIs and a tested Flutter repository, but its parity report says screens are empty and web has no verified consumer.
+- **Status / evidence:** Partial. Flutter now connects customer list creation, paging, rename/delete, item add/edit/remove, and submission to the authenticated API; the full Flutter suite passes locally, including exact NGN minor-unit conversion. The SvelteKit consumer remains unverified.
 - **PR / blockers:** Depends on WP-02 and address context from WP-04.
 
 ## WP-07 — Quotations and order management · [#10](https://github.com/Newdich-Technology/Buytiva/issues/10)

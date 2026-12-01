@@ -371,8 +371,8 @@ Generated from `checklist.json` by `scripts/ci/checkImplementationChecklist.py`.
 - **Test:** `tests/integration/shoppingLists/shoppingListApi.test.ts`
 - **Result/evidence:** CI 45641130413 passed
 - **Security:** Ownership, immutable submitted state
-- **Frontend:** Flutter shopping-list repository added, mock contract tests awaiting CI; screens and web integration missing
-- **Remaining/limitations:** Units, item timestamps and idempotent repeated writes missing; release requirement needs independent verification; client repository exists but UI screens and live frontend-backend tests remain missing
+- **Frontend:** Flutter customer list, create, detail, item editing, and submit screens are connected to the repository; local widget tests pass. Web integration remains unverified.
+- **Remaining/limitations:** Units, item timestamps and idempotent repeated writes missing; web integration and live frontend-backend tests remain unverified; release requirement needs independent verification
 
 ## [ ] Phase 2A: Shopping item operations work
 
@@ -384,8 +384,8 @@ Generated from `checklist.json` by `scripts/ci/checkImplementationChecklist.py`.
 - **Test:** `tests/integration/shoppingLists/shoppingListApi.test.ts`
 - **Result/evidence:** CI 45641130413 passed
 - **Security:** Ownership, immutable submitted state
-- **Frontend:** Flutter shopping-list repository added, mock contract tests awaiting CI; screens and web integration missing
-- **Remaining/limitations:** Units, item timestamps and idempotent repeated writes missing; release requirement needs independent verification; client repository exists but UI screens and live frontend-backend tests remain missing
+- **Frontend:** Flutter customer list, create, detail, item editing, and submit screens are connected to the repository; local widget tests pass. Web integration remains unverified.
+- **Remaining/limitations:** Units, item timestamps and idempotent repeated writes missing; web integration and live frontend-backend tests remain unverified; release requirement needs independent verification
 
 ## [ ] Phase 2A: Procurer discovery works
 
