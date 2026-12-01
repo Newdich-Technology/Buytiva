@@ -48,6 +48,12 @@ model User {
   shoppingLists           ShoppingList[]
   customerAddresses       CustomerAddress[]
   staffProfile            StaffProfile?
+  customerSupportCases    SupportCase[]                      @relation("SupportCaseCustomer")
+  procurerSupportCases    SupportCase[]                      @relation("SupportCaseProcurer")
+  assignedSupportCases    SupportCase[]                      @relation("SupportCaseAssignee")
+  supportCaseMessages     SupportCaseMessage[]
+  supportCaseHistory      SupportCaseHistory[]
+  createdSupportFollowUps SupportCaseFollowUp[]
 
   @@index([status, createdAt])
   @@map("users")

@@ -20,8 +20,23 @@ import type { ShoppingListRepository } from './interfaces/shoppingLists/shopping
 import type { PaymentRepository } from './interfaces/payments/paymentRepository.interface.js';
 import type { PaymentGateway } from './interfaces/payments/paymentGateway.interface.js';
 import { registerWebhookRoutes } from './apis/webhooks/registerWebhookRoutes.js';
+import type { SupportCaseRepository } from './interfaces/supportCases/supportCaseRepository.interface.js';
 
-export function createBuytivaFastifyApplication(options: { authDependencies?: AuthDependencies; orderRepository?: OrderRepository; reviewRepository?: ReviewRepository; quotationRepository?: QuotationRepository; shoppingRequestRepository?: ShoppingRequestRepository; addressRepository?: AddressRepository; shoppingListRepository?: ShoppingListRepository; procurerServicesRepository?: ProcurerServicesRepository; paymentRepository?: PaymentRepository; paymentGateway?: PaymentGateway; paystackSecretKey?: string; paystackWebhookSecret?: string | null } = {}): FastifyInstance {
+export function createBuytivaFastifyApplication(options: {
+  authDependencies?: AuthDependencies;
+  orderRepository?: OrderRepository;
+  reviewRepository?: ReviewRepository;
+  quotationRepository?: QuotationRepository;
+  shoppingRequestRepository?: ShoppingRequestRepository;
+  addressRepository?: AddressRepository;
+  shoppingListRepository?: ShoppingListRepository;
+  procurerServicesRepository?: ProcurerServicesRepository;
+  paymentRepository?: PaymentRepository;
+  paymentGateway?: PaymentGateway;
+  paystackSecretKey?: string;
+  paystackWebhookSecret?: string | null;
+  supportCaseRepository?: SupportCaseRepository;
+} = {}): FastifyInstance {
   const app = Fastify({ logger: { serializers: { req: (request) => ({ method: request.method, url: request.url.split('?')[0] }) } }, ajv: { customOptions: { removeAdditional: false } } });
   registerErrorMapper(app);
   app.register(rateLimit, { global: true, max: AUTH_GLOBAL_RATE_LIMIT_PER_MINUTE, timeWindow: AUTH_RATE_WINDOW_MS });

@@ -1,0 +1,124 @@
+enum SupportCaseStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  WAITING_FOR_CUSTOMER
+  WAITING_FOR_PROCURER
+  ESCALATED
+  RESOLVED
+  CLOSED
+  REOPENED
+  INVESTIGATING
+}
+
+enum SupportCasePriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum SupportActorRole {
+  CUSTOMER
+  PROCURER
+  ADMIN
+  SUPER_ADMIN
+  SYSTEM
+}
+
+enum SupportCaseMessageVisibility {
+  CUSTOMER_VISIBLE
+  INTERNAL
+}
+
+enum SupportCaseHistoryAction {
+  CREATED
+  STATUS_CHANGED
+  ASSIGNED
+  REASSIGNED
+  PRIORITY_CHANGED
+  MESSAGE_SENT
+  INTERNAL_NOTE_ADDED
+  FOLLOW_UP_SCHEDULED
+  FOLLOW_UP_REMINDER_DUE
+}
+
+model SupportCase {
+  id              String             @id @default(uuid()) @db.Uuid
+  reference       String             @unique @default(cuid())
+  orderId         String?            @db.Uuid
+  customerId      String?            @db.Uuid
+  procurerId      String?            @db.Uuid
+  category        String             @db.VarChar(64)
+  subject         String             @db.VarChar(160)
+  priority        SupportCasePriority @default(NORMAL)
+  status          SupportCaseStatus  @default(OPEN)
+  assignedAdminId String?            @db.Uuid
+  resolutionDetails String?          @db.VarChar(2000)
+  resolvedAt      DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  customer        User?              @relation("SupportCaseCustomer", fields: [customerId], references: [id], onDelete: Restrict)
+  procurer        User?              @relation("SupportCaseProcurer", fields: [procurerId], references: [id], onDelete: Restrict)
+  assignedAdmin   User?              @relation("SupportCaseAssignee", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  order           ProcurementOrder?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  messages        SupportCaseMessage[]
+  history         SupportCaseHistory[]
+  followUps       SupportCaseFollowUp[]
+
+  @@index([customerId, status, createdAt])
+  @@index([procurerId, status, createdAt])
+  @@index([assignedAdminId, status, createdAt])
+  @@index([orderId])
+  @@map("support_cases")
+}
+
+model SupportCaseMessage {
+  id         String                      @id @default(uuid()) @db.Uuid
+  caseId     String                      @db.Uuid
+  actorId    String                      @db.Uuid
+  actorRole  SupportActorRole
+  visibility SupportCaseMessageVisibility
+  body       String                      @db.VarChar(5000)
+  createdAt  DateTime                    @default(now())
+  supportCase SupportCase                @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actor      User                        @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([caseId, createdAt, id])
+  @@map("support_case_messages")
+}
+
+model SupportCaseHistory {
+  id         String                   @id @default(uuid()) @db.Uuid
+  caseId     String                   @db.Uuid
+  actorId    String?                  @db.Uuid
+  actorRole  SupportActorRole
+  action     SupportCaseHistoryAction
+  fromStatus SupportCaseStatus?
+  toStatus   SupportCaseStatus?
+  details    Json?
+  createdAt  DateTime                 @default(now())
+  supportCase SupportCase             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actor      User?                    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([caseId, createdAt, id])
+  @@index([actorId, createdAt])
+  @@map("support_case_history")
+}
+
+model SupportCaseFollowUp {
+  id          String      @id @default(uuid()) @db.Uuid
+  caseId      String      @db.Uuid
+  createdById String      @db.Uuid
+  actorRole   SupportActorRole
+  dueAt       DateTime
+  remindedAt  DateTime?
+  cancelledAt DateTime?
+  createdAt   DateTime    @default(now())
+  supportCase SupportCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  createdBy   User        @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([remindedAt, cancelledAt, dueAt])
+  @@index([caseId, dueAt])
+  @@map("support_case_follow_ups")
+}
