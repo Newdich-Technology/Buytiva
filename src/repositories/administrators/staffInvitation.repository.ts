@@ -8,12 +8,19 @@ export class PrismaStaffInvitationRepository implements StaffInvitationRepositor
 
   async issueStaffInvitation(input: Parameters<StaffInvitationRepository['issueStaffInvitation']>[0]): Promise<void> {
     const kind = input.role === 'ADMIN' ? InvitationKind.ADMIN : InvitationKind.SUPER_ADMIN;
-    await this.prisma.$transaction(async (tx) => {
-      await tx.accountInvitation.updateMany({ where: { emailNormalized: input.emailNormalized, kind, consumedAt: null, revokedAt: null }, data: { revokedAt: new Date() } });
-      await tx.accountInvitation.create({ data: { id: input.id, kind, emailNormalized: input.emailNormalized, displayName: input.displayName, tokenHash: input.tokenHash, permissionCodes: [...input.permissionCodes], issuedById: input.issuerId, expiresAt: input.expiresAt } });
-      await tx.outboxEvent.create({ data: { id: input.outbox.id, eventType: AUTH_EMAIL_OUTBOX_TYPES[3], aggregateType: 'STAFF_INVITATION', aggregateId: input.id, dedupeKey: input.outbox.dedupeKey, payload: { encryptedMessage: input.outbox.payload } } });
-      await tx.auditLog.create({ data: { actorId: input.issuerId, action: 'STAFF_INVITATION_ISSUED', resourceType: 'ACCOUNT_INVITATION', resourceId: input.id, metadata: { role: input.role, permissionCodes: [...input.permissionCodes], reason: input.reason } } });
-    });
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        await this.prisma.$transaction(async (tx) => {
+          await tx.accountInvitation.updateMany({ where: { emailNormalized: input.emailNormalized, kind, consumedAt: null, revokedAt: null }, data: { revokedAt: new Date() } });
+          await tx.accountInvitation.create({ data: { id: input.id, kind, emailNormalized: input.emailNormalized, displayName: input.displayName, tokenHash: input.tokenHash, permissionCodes: [...input.permissionCodes], issuedById: input.issuerId, expiresAt: input.expiresAt } });
+          await tx.outboxEvent.create({ data: { id: input.outbox.id, eventType: AUTH_EMAIL_OUTBOX_TYPES[3], aggregateType: 'STAFF_INVITATION', aggregateId: input.id, dedupeKey: input.outbox.dedupeKey, payload: { encryptedMessage: input.outbox.payload } } });
+          await tx.auditLog.create({ data: { actorId: input.issuerId, action: 'STAFF_INVITATION_ISSUED', resourceType: 'ACCOUNT_INVITATION', resourceId: input.id, metadata: { role: input.role, permissionCodes: [...input.permissionCodes], reason: input.reason } } });
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+        return;
+      } catch (error) {
+        if (!isSerializableTransactionConflict(error) || attempt >= 2) throw error;
+      }
+    }
   }
 
   async previewStaffInvitation(tokenHash: string, now: Date) {
@@ -133,4 +140,8 @@ export class PrismaStaffInvitationRepository implements StaffInvitationRepositor
 
 function isInvitationRaceError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && (error.code === 'P2002' || error.code === 'P2034');
+}
+
+function isSerializableTransactionConflict(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2034';
 }
