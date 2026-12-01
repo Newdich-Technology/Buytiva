@@ -40,8 +40,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final user = _session?['user'] as Map<String, dynamic>? ?? {};
     final roles = (user['roles'] as List<dynamic>? ?? []).cast<String>();
-    final permissions =
-        (user['permissions'] as List<dynamic>? ?? []).cast<String>();
+    final permissions = (user['permissions'] as List<dynamic>? ?? [])
+        .cast<String>();
     final currentRole =
         user['currentRole'] as String? ??
         (roles.isEmpty ? 'CUSTOMER' : roles.first);
@@ -99,10 +99,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           if (currentRole == 'ADMIN' && canReadApplications)
             FilledButton(
-              onPressed: () => Navigator.pushNamed(
-                context,
-                '/admin/procurer-applications',
-              ),
+              onPressed: () =>
+                  Navigator.pushNamed(context, '/admin/procurer-applications'),
               child: const Text('Review procurer applications'),
             ),
           if (currentRole == 'ADMIN' && !canReadApplications)
@@ -121,10 +119,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           if (currentRole == 'SUPER_ADMIN' && canReviewApplications)
             FilledButton(
-              onPressed: () => Navigator.pushNamed(
-                context,
-                '/admin/procurer-applications',
-              ),
+              onPressed: () =>
+                  Navigator.pushNamed(context, '/admin/procurer-applications'),
               child: const Text('Review procurer applications'),
             ),
           if (currentRole == 'SUPER_ADMIN')
