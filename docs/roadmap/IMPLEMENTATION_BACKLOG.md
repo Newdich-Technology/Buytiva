@@ -79,7 +79,7 @@ This backlog is the source of truth for scope, dependencies, evidence, and block
 - **Implementation checklist:** Verify transaction boundaries and allowed transitions; add integrated web/mobile order actions and timeline; keep payment-dependent transitions blocked until verified.
 - **Tests and security:** Quote expiry/staleness, duplicate submission, owner/assignee checks, concurrent acceptance/completion, cancellations, unverified payment and disputes.
 - **Acceptance:** The lifecycle is transaction-safe; procurers cannot unilaterally confirm final completion; no order proceeds on unverified payment.
-- **Status / evidence:** Partial. PR #3 reports selected quotation/order APIs and PostgreSQL journey tests; parity report says clients are not integrated and providers are empty.
+- **Status / evidence:** Partial. PR #3 reports selected quotation/order APIs and PostgreSQL journey tests; this slice prevents cancellation while a payment attempt may still settle. Client parity remains incomplete, and payment/refund reconciliation is not implemented.
 - **PR / blockers:** Depends on WP-03 through WP-06 and WP-09 before payment-gated transitions.
 
 ## WP-08 — Verified customer reviews and reputation · [#11](https://github.com/Newdich-Technology/Buytiva/issues/11)
