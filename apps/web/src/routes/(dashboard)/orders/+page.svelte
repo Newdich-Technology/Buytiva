@@ -1,8 +1,7 @@
-<svelte:head>
-  <title>Page | Buytiva</title>
-</svelte:head>
+<script lang="ts">
+	import OrderListPage from '../../../lib/components/orders/OrderListPage.svelte';
 
-<main>
-  <h1>Page</h1>
-  <p>This route is present in the architecture map; its backend-backed workflow is pending implementation.</p>
-</main>
+	let { data } = $props();
+</script>
+
+<OrderListPage {data} />
