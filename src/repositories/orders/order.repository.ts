@@ -46,12 +46,14 @@ export class PrismaOrderRepository implements OrderRepository {
   async transition(actor: string, role: 'CUSTOMER' | 'PROCURER', id: string, rule: TransitionRule) {
     try {
       return await this.prisma.$transaction(async (tx) => {
-        const current = await tx.procurementOrder.findFirst({ where: { id, request: owner(actor, role) }, include: { quotation: true, payment: true } });
+        const current = await tx.procurementOrder.findFirst({ where: { id, request: owner(actor, role) }, include: {
+          quotation: true, payment: true, paymentAttempts: { select: { id: true } }
+        } });
         if (!current) throw missing();
         if (!rule.sources.includes(current.status)) throw conflictError('Order transition is not allowed.');
         if (rule.requiresVerifiedPayment && (!current.payment || current.payment.reversedAt || current.payment.verifiedAt > new Date() ||
           current.payment.currency !== current.quotation.currency || current.payment.amountMinor !== current.quotation.totalMinor)) throw conflictError('A matching verified payment is required.');
-        if (rule.target === 'CANCELLED' && current.payment) throw conflictError('A payment record requires reconciliation before cancellation.');
+        if (rule.target === 'CANCELLED' && (current.payment || current.paymentAttempts.length > 0)) throw conflictError('Payment activity must be reconciled before cancellation.');
         const changed = await tx.procurementOrder.updateMany({ where: { id, status: current.status, request: owner(actor, role) }, data: { status: rule.target } });
         if (!changed.count) throw conflictError('Order state changed; retry.');
         await tx.procurementOrderHistory.create({ data: { orderId: id, actorId: actor, fromStatus: current.status, toStatus: rule.target } });

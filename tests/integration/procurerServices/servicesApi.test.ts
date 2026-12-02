@@ -39,6 +39,7 @@ const secret = 'test-secret-long-enough-for-authentication';
     await prisma.orderReview.deleteMany({ where: { order: { request: { customerId: { in: users } } } } });
     await prisma.procurementOrderHistory.deleteMany({ where: { order: { request: { customerId: { in: users } } } } });
     await prisma.verifiedOrderPayment.deleteMany({ where: { order: { request: { customerId: { in: users } } } } });
+    await prisma.paymentAttempt.deleteMany({ where: { order: { request: { customerId: { in: users } } } } });
     await prisma.procurementOrder.deleteMany({ where: { request: { customerId: { in: users } } } });
     await prisma.quotation.deleteMany({ where: { request: { customerId: { in: users } } } });
     await prisma.shoppingRequest.deleteMany({ where: { customerId: { in: users } } });
@@ -173,6 +174,9 @@ const secret = 'test-secret-long-enough-for-authentication';
     expect((await app.inject({ method: 'GET', url: workUrl, headers: other.headers })).statusCode).toBe(404);
     expect((await app.inject({ method: 'POST', url: `${workUrl}/start`, headers: procurer.headers })).statusCode).toBe(409);
     expect((await app.inject({ method: 'POST', url: `${orderUrl}/confirm-completion`, headers: customer.headers })).statusCode).toBe(409);
+    await prisma.paymentAttempt.create({ data: { orderId, provider: 'PAYSTACK', providerReference: `buytiva_${randomUUID()}`, currency: 'NGN', amountMinor: 4650000n, status: 'PENDING', authorizationUrl: 'https://checkout.paystack.com/test-flow' } });
+    expect((await app.inject({ method: 'POST', url: `${orderUrl}/cancel`, headers: customer.headers })).statusCode).toBe(409);
+    expect((await prisma.procurementOrder.findUniqueOrThrow({ where: { id: orderId } })).status).toBe('AWAITING_PAYMENT');
     const reviewUrl = `${orderUrl}/review`;
     expect((await app.inject({ method: 'POST', url: reviewUrl, headers: customer.headers, payload: { rating: 5 } })).statusCode).toBe(409);
     // Isolated database fixture only: no public endpoint can claim a payment was verified.
