@@ -11,6 +11,7 @@ const authClientErrorMessages = {
   'staffLoadFailed': 'Staff information could not be loaded.',
   'staffInviteFailed': 'The staff invitation could not be sent.',
   'staffActionFailed': 'The staff action could not be completed.',
+  'staffPermissionUpdateFailed': 'Staff permissions could not be updated.',
   'verificationResent': 'If verification is pending, a new email has been sent.',
   'passwordMismatch': 'Passwords do not match.',
 };
@@ -53,6 +54,7 @@ const staffApiPaths = {
   'inviteSuperAdmin': '/super-admin/staff/invite-super-admin',
   'staff': '/super-admin/staff',
   'permissions': '/super-admin/permissions',
+  'updatePermissions': '/super-admin/staff/{id}/permissions',
   'suspend': '/super-admin/staff/{id}/suspend',
   'revoke': '/super-admin/staff/{id}/revoke',
 };
