@@ -16,11 +16,32 @@ test('landing renders the real marketing shell and preserves the viewport', asyn
 test('mobile navigation opens, exposes links, and closes with Escape', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/');
-	const toggle = page.getByRole('button', { name: 'Open navigation' });
+	const toggle = page.locator('.menu-toggle');
+	await expect(toggle).toHaveAccessibleName('Open navigation');
+	await expect(page.locator('.theme-toggle')).toHaveAttribute('data-theme-ready', 'true');
 	await toggle.click();
-	await expect(page.getByRole('link', { name: 'How it works' }).first()).toBeVisible();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'How it works' })).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
+});
+
+test('mobile navigation cleans up when the viewport expands to desktop', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	const toggle = page.locator('.menu-toggle');
+	await expect(toggle).toHaveAccessibleName('Open navigation');
+	await expect(page.locator('.theme-toggle')).toHaveAttribute('data-theme-ready', 'true');
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'How it works' })).toBeVisible();
+	await expect(page.locator('.menu-backdrop')).toBeVisible();
+
+	await page.setViewportSize({ width: 1024, height: 900 });
+
+	await expect(page.locator('.menu-backdrop')).toHaveCount(0);
+	await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+	await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
 });
 
 test('journey marks stay compact and use a static fallback when motion is reduced', async ({ page }) => {
