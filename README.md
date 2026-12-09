@@ -7,6 +7,80 @@ The Ansofra structure is preserved as the complete file map. A path being presen
 
 The delivery plan is maintained in the [master roadmap](docs/roadmap/MASTER_ROADMAP.md), [implementation backlog](docs/roadmap/IMPLEMENTATION_BACKLOG.md), [dependency matrix](docs/roadmap/DEPENDENCY_MATRIX.md), [release gates](docs/roadmap/RELEASE_GATES.md), and [backend/frontend parity matrix](docs/roadmap/FRONTEND_BACKEND_MATRIX.md). The machine-readable work-package checklist is `docs/roadmap/feature-checklist.json`.
 
+## Frontend testing demos (no backend required)
+
+Backend development is on hold for this delivery. The web and Android demo
+workspaces use fictional, resettable data for **Customer, Procurer, Admin and
+Super Admin**. They do not authenticate with the API or modify real records.
+This is a UI testing build, not a production release or a claim that every
+roadmap capability is complete.
+
+### Demo accounts
+
+| Role | Demo email |
+|---|---|
+| Customer | `customer@demo.buytiva.test` |
+| Procurer | `procurer@demo.buytiva.test` |
+| Admin | `admin@demo.buytiva.test` |
+| Super Admin | `superadmin@demo.buytiva.test` |
+
+All four use the public, **demo-only** password `BuytivaDemo2026!`.
+These are synthetic local accounts, not production credentials.
+
+### Try the web
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @buytiva/web demo
+```
+
+Open **http://localhost:5173/demo**. Select a role to fill the credentials and
+sign in. The existing marketing website remains at `/`. With an ordinary
+`dev`, `build` or `preview` invocation, `/demo` returns 404 unless the server is
+explicitly started with `BUYTIVA_DEMO_MODE=true`. Do not enable it on a live
+production service.
+
+Explore shopping lists and items, procurer discovery, non-payable quotation
+previews, order details/timelines, messages, support cases, notifications,
+profiles/addresses, procurer coverage and availability, application reviews,
+staff controls and the local audit trail. Menus differ by role. Sample edits
+are in memory and reset on reload, sign-out or **Reset sample data**. Demo
+sign-in is scoped to the current browser tab. Do not enter real personal data.
+
+Financial previews never represent an actual payment, account balance,
+refund, payout or verification. Checkout and withdrawals are unavailable.
+Demo role menus are presentation only, not a replacement for live server
+authorization.
+
+### Download the Android demo APK
+
+In GitHub, open **Actions → Android demo APK → a successful run → Artifacts**.
+Download the demo APK artifact ZIP, extract it, and install the `.apk` on an
+Android device (or use `adb install -r path/to/app-debug.apk`). It is a
+debug-signed, explicitly labelled offline demo, not a Play Store release.
+No payment-provider or backend credentials are needed.
+
+The workflow runs on this feature branch and relevant pull requests; after
+the workflow is on the default branch it can also be started with **Run
+workflow**. Artifact retention is limited, so rerun the workflow if expired.
+See [mobile demo instructions](apps/mobile/README.md) for the exact build
+command and device notes. No PR is automatically merged or production
+deployment performed.
+
+### Frontend demo checks
+
+```sh
+pnpm --filter @buytiva/web check
+pnpm --dir apps/web exec playwright test --config playwright.demo.config.ts --workers=2
+pnpm --filter @buytiva/web build
+```
+
+The browser suite checks role workflows, disabled-by-default demo access,
+absence of real API authentication, escaped sample messages, public pages,
+theme/large text and layout widths from 320 to 1440 pixels. GitHub's
+**Frontend demo checks** workflow uploads screenshots and failure traces.
+These checks do not establish production/backend readiness.
+
 ## Current verified behavior
 
 - Fastify serves GET /api/v1/health and returns a successful status response.

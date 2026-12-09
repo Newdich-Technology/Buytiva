@@ -21,6 +21,9 @@
 		menuOpen = false;
 		if (restoreFocus) requestAnimationFrame(() => menuToggle?.focus());
 	}
+	function handleResize() {
+		if (window.matchMedia('(min-width: 821px)').matches && menuOpen) closeMenu();
+	}
 	function handleKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape' && menuOpen) closeMenu(true);
 		if (event.key !== 'Tab' || !menuOpen) return;
@@ -53,7 +56,7 @@
 </script>
 
 
-<svelte:window onscroll={updateScrollState} onkeydown={handleKeydown} />
+<svelte:window onscroll={updateScrollState} onkeydown={handleKeydown} onresize={handleResize} />
 <header class:marketing={isMarketing} class:compact={isScrolled} class:menu-active={menuOpen} class="site-header">
 	<div class="header-inner">
 		<a class="brand" href="/" aria-label="Buytiva home"><img class="logo-light" src="/brand/buytiva-logo-light.svg" alt="Buytiva" width="288" height="72" /><img class="logo-dark" src="/brand/buytiva-logo-dark.svg" alt="" width="288" height="72" /></a>

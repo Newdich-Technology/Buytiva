@@ -1,0 +1,44 @@
+name: Frontend demo checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['apps/web/**', '.github/workflows/frontend-demo.yml', 'pnpm-lock.yaml']
+  push:
+    branches: [main, oyinlola-tech-buytiva-roadmap-implementation]
+    paths: ['apps/web/**', '.github/workflows/frontend-demo.yml', 'pnpm-lock.yaml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.24.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @buytiva/web check
+      - run: pnpm --dir apps/web exec playwright install --with-deps chromium
+      - name: Test offline role demos and responsive layouts
+        run: pnpm --dir apps/web exec playwright test --config playwright.demo.config.ts --workers=2
+      - run: pnpm --filter @buytiva/web build
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buytiva-web-demo-evidence
+          path: apps/web/test-results/
+          retention-days: 14
+          if-no-files-found: warn

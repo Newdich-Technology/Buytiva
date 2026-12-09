@@ -2,6 +2,25 @@
 
 This backlog is the source of truth for scope, dependencies, evidence, and blockers for all 23 roadmap work packages. Status is a conservative planning snapshot dated 2026-11-30. PR #3 is open and unmerged; its reported work is marked in progress, never as merged or release-ready. WP-01 through WP-22 have corresponding GitHub issues linked below.
 
+## Frontend-only demo delivery — 2026-12-09
+
+Backend development is paused at the owner's request. This delivery advances
+WP-18, WP-19, WP-20 and WP-21 with explicitly opt-in, offline role demos and an
+Android demo APK artifact workflow, without changing API or database behavior.
+See the root README for demo credentials and startup/download instructions.
+
+The web `/demo` workspace has customer list/item editing, sample discovery and
+non-payable quotes, order detail/timeline views, local messages and support,
+notifications, profiles/addresses, procurer coverage/availability, operations
+application reviews, and Super Admin staff/audit previews. Responsive browser
+checks cover role screens and public pages; no live payment or balance is
+fabricated. Flutter's `DEMO_MODE` build is likewise isolated from live login.
+
+Production integration and the broader work packages below remain **partial**.
+Mock activity is not evidence that backend authorization, financial policies,
+provider verification, device distribution or all production workflows are done.
+No merge or production deployment is part of this delivery.
+
 ## WP-00 — Repository instructions and master delivery system
 
 - **Priority / dependencies:** P0 / none.
