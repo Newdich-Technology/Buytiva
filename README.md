@@ -59,6 +59,8 @@ Download the demo APK artifact ZIP, extract it, and install the `.apk` on an
 Android device (or use `adb install -r path/to/app-debug.apk`). It is a
 debug-signed, explicitly labelled offline demo, not a Play Store release.
 No payment-provider or backend credentials are needed.
+If Android reports a signing conflict with an older debug build, uninstall
+that demo first (this clears its local data), then install the new APK.
 
 The workflow runs on this feature branch and relevant pull requests; after
 the workflow is on the default branch it can also be started with **Run
