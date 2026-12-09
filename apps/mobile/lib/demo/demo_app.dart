@@ -45,6 +45,7 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
   final email = TextEditingController();
   final password = TextEditingController();
   String? error;
+  DemoRole? selectedRole;
 
   @override
   void dispose() {
@@ -57,6 +58,16 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
     if (!widget.store.signInDemoUser(email.text, password.text)) {
       setState(() => error = 'Invalid demo credentials. See the demo README.');
     }
+  }
+
+  void selectDemoRole(DemoRole? role) {
+    if (role == null) return;
+    setState(() {
+      selectedRole = role;
+      email.text = '${role.name}@demo.buytiva.test';
+      password.text = DemoStore.password;
+      error = null;
+    });
   }
 
   @override
@@ -78,6 +89,18 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
               'Fictitious accounts and data only. No network, real accounts or payments. Changes are temporary.',
             ),
             const SizedBox(height: 24),
+            DropdownButtonFormField<DemoRole>(
+              initialValue: selectedRole,
+              decoration: const InputDecoration(
+                labelText: 'Choose a demo role',
+              ),
+              items: [
+                for (final role in DemoRole.values)
+                  DropdownMenuItem(value: role, child: Text(role.label)),
+              ],
+              onChanged: selectDemoRole,
+            ),
+            const SizedBox(height: 12),
             TextField(
               controller: email,
               keyboardType: TextInputType.emailAddress,

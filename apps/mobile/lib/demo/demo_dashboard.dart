@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'demo_common.dart';
 import 'demo_conversation.dart';
+import 'demo_coverage.dart';
+import 'demo_notifications.dart';
 import 'demo_orders.dart';
+import 'demo_profile.dart';
 import 'demo_shopping_lists.dart';
 import 'demo_store.dart';
 
@@ -103,6 +106,38 @@ class DemoDashboard extends StatelessWidget {
           ),
           if (role == DemoRole.admin || role == DemoRole.superadmin)
             DemoAdminControls(store: store),
+          if (role == DemoRole.procurer)
+            ListTile(
+              leading: const Icon(Icons.map_outlined),
+              title: const Text('Coverage & availability'),
+              subtitle: const Text('Manage sample service areas'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  openDemoScreen(context, DemoCoverageScreen(store: store)),
+            ),
+          if (role != DemoRole.superadmin)
+            ListTile(
+              leading: const Icon(Icons.notifications_outlined),
+              title: const Text('Notifications'),
+              subtitle: const Text('Sample updates'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openDemoScreen(
+                context,
+                DemoNotificationsScreen(store: store, role: role),
+              ),
+            ),
+          ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: Text(
+              role == DemoRole.customer ? 'Profile & address' : 'Profile',
+            ),
+            subtitle: const Text('Fictional local details'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openDemoScreen(
+              context,
+              DemoProfileScreen(store: store, role: role),
+            ),
+          ),
           const ListTile(
             leading: Icon(Icons.lock_outline),
             title: Text('Payments and financial actions unavailable'),

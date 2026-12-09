@@ -21,7 +21,12 @@ Signing out retains local changes until reset or process exit.
 
 The password for each fictitious demo account is `BuytivaDemo2026!`. These are
 not production credentials. Role controls and status changes are simulated
-only; pricing, payments, refunds and payouts are unavailable.
+only; pricing, payments, refunds and payouts are unavailable. The login role
+selector fills these fictional credentials for convenience. Each role has a
+local profile; the customer can edit a sample delivery address. Customer,
+procurer and admin have sample notifications; procurers can edit sample
+coverage and availability. None of these changes affect real accounts or
+service availability.
 
 ## Download and install the debug APK
 
@@ -41,4 +46,4 @@ The workflow uses Flutter 3.38.9 and Java 17 with the PR #33 Android scaffold.
 To build locally with that toolchain:
 `flutter build apk --debug --dart-define=DEMO_MODE=true`.
 To validate: `flutter analyze --no-fatal-infos`, `flutter test`, and
-`flutter test --dart-define=DEMO_MODE=true test/demo_test.dart`.
+`flutter test --dart-define=DEMO_MODE=true test/demo_test.dart test/demo_navigation_test.dart test/demo_account_test.dart`.

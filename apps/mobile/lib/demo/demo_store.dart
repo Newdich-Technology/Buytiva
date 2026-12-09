@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'demo_account_data.dart';
+
 enum DemoRole { customer, procurer, admin, superadmin }
 
 extension DemoRoleLabel on DemoRole {
@@ -39,6 +41,10 @@ class DemoStore extends ChangeNotifier {
   late List<String> supportMessages;
   late String applicationStatus;
   late bool staffAccessEnabled;
+  late Map<DemoRole, DemoProfile> profiles;
+  late Map<DemoRole, List<DemoNotification>> notifications;
+  late List<DemoServiceArea> serviceAreas;
+  late bool procurerAvailable;
 
   bool signInDemoUser(String email, String enteredPassword) {
     if (enteredPassword != password) return false;
@@ -83,6 +89,48 @@ class DemoStore extends ChangeNotifier {
     supportMessages = ['Support: Welcome to the simulated help desk.'];
     applicationStatus = 'Awaiting review';
     staffAccessEnabled = true;
+    profiles = createDemoProfiles();
+    notifications = createDemoNotifications();
+    serviceAreas = [
+      DemoServiceArea('Ikeja, Lagos', active: true),
+      DemoServiceArea('Yaba, Lagos', active: false),
+    ];
+    procurerAvailable = true;
+    notifyListeners();
+  }
+
+  void updateDemoProfileName(DemoRole profileRole, String name) {
+    profiles[profileRole]!.name = name.trim();
+    notifyListeners();
+  }
+
+  void updateDemoProfilePhone(DemoRole profileRole, String phone) {
+    profiles[profileRole]!.phone = phone.trim();
+    notifyListeners();
+  }
+
+  void updateDemoCustomerAddress(String address) {
+    profiles[DemoRole.customer]!.address = address.trim();
+    notifyListeners();
+  }
+
+  void markDemoNotificationRead(DemoNotification notification) {
+    notification.read = true;
+    notifyListeners();
+  }
+
+  void setDemoProcurerAvailability(bool available) {
+    procurerAvailable = available;
+    notifyListeners();
+  }
+
+  void setDemoServiceAreaActive(DemoServiceArea area, bool active) {
+    area.active = active;
+    notifyListeners();
+  }
+
+  void addDemoServiceArea(String name) {
+    serviceAreas.add(DemoServiceArea(name.trim(), active: true));
     notifyListeners();
   }
 
