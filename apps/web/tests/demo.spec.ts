@@ -138,7 +138,7 @@ test('public navigation recovers when an open mobile menu is resized to desktop'
 	await page.goto('/');
 	await expect(page.locator('.theme-toggle')).toHaveAttribute('data-theme-ready', 'true');
 	await page.getByRole('button', { name: 'Open navigation' }).click();
-	await expect(page.getByRole('button', { name: 'Close navigation' })).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.locator('button[aria-controls="main-navigation"]')).toHaveAttribute('aria-expanded', 'true');
 	await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
