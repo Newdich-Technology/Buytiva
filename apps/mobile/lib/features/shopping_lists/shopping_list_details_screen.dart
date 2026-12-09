@@ -11,11 +11,13 @@ class ShoppingListDetailsScreen extends StatefulWidget {
     required this.listId,
     this.repository,
     this.tokenLoader,
+    this.initialList,
   });
 
   final String listId;
   final ShoppingListRepository? repository;
   final Future<String?> Function()? tokenLoader;
+  final Map<String, dynamic>? initialList;
 
   @override
   State<ShoppingListDetailsScreen> createState() =>
@@ -32,6 +34,7 @@ class _ShoppingListDetailsScreenState extends State<ShoppingListDetailsScreen> {
   void initState() {
     super.initState();
     _repository = widget.repository ?? ShoppingListRepository();
+    _list = widget.initialList;
     _load();
   }
 
@@ -55,7 +58,9 @@ class _ShoppingListDetailsScreenState extends State<ShoppingListDetailsScreen> {
       final result = await _repository.get(await _accessToken(), widget.listId);
       if (mounted) setState(() => _list = result);
     } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
+      if (mounted) setState(() => _error = _list == null
+          ? error.toString()
+          : 'Showing the saved list. Could not refresh: $error');
     }
     if (mounted) setState(() => _busy = false);
   }

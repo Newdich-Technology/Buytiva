@@ -1,0 +1,18 @@
+model Message {
+  id               String             @id @default(uuid()) @db.Uuid
+  conversationId   String             @db.Uuid
+  conversation     Conversation       @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId         String             @db.Uuid
+  sender           User               @relation("MessageSender", fields: [senderId], references: [id], onDelete: Restrict)
+  clientMessageId  String             @db.Uuid
+  content          String?            @db.VarChar(4000)
+  replyToId        String?            @db.Uuid
+  replyTo          Message?           @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies          Message[]          @relation("MessageReplies")
+  attachments      MessageAttachment[]
+  createdAt        DateTime           @default(now())
+
+  @@unique([senderId, clientMessageId])
+  @@index([conversationId, createdAt, id])
+  @@map("messages")
+}

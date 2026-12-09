@@ -9,17 +9,17 @@ export default defineConfig({
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 	webServer: [
 		{
-			command: 'node tests/addressApiMock.mjs',
-			url: 'http://127.0.0.1:4174/__test/health',
+			command: 'pnpm exec tsx tests/fixtures/apiServer.ts',
+			url: 'http://127.0.0.1:4174/health',
 			reuseExistingServer: !process.env.CI,
 			timeout: 60_000
 		},
 		{
 			command: 'pnpm dev --host 127.0.0.1 --port 4173',
 			url: 'http://127.0.0.1:4173',
+			env: { API_BASE_URL: 'http://127.0.0.1:4174' },
 			reuseExistingServer: !process.env.CI,
-			timeout: 60_000,
-			env: { API_BASE_URL: 'http://127.0.0.1:4174' }
+			timeout: 60_000
 		}
 	]
 });

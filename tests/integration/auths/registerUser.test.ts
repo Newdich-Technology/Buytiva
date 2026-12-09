@@ -152,6 +152,7 @@ async function clearAuthenticationRecords(prisma: PrismaClient) {
   await prisma.procurerApplicationStatusHistory.deleteMany();
   await prisma.procurerApplicationVerificationToken.deleteMany();
   await prisma.userPermissionGrant.deleteMany();
+  await prisma.procurerPricingPolicy.deleteMany();
   await prisma.procurerProfile.deleteMany();
   await prisma.staffProfile.deleteMany();
   await prisma.roleAssignment.deleteMany();

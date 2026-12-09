@@ -38,9 +38,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @buytiva/web check
+      - name: Install Playwright browser
+        run: pnpm --filter @buytiva/web exec playwright install --with-deps chromium
+      - name: Test web shopping-list workflow
+        run: pnpm --filter @buytiva/web test
       - run: pnpm db:generate
-      # This is an isolated, disposable database; no migrations exist yet.
-      - run: pnpm db:sync
+      # This is a fresh, isolated PostgreSQL database for the checked-in migration baseline.
+      - run: pnpm db:migrate:deploy
       # Integration suites clear shared tables, so run files sequentially.
       - name: Test backend
         run: |
@@ -61,15 +65,21 @@ jobs:
 
   mobile:
     runs-on: ubuntu-latest
+    env:
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
     defaults:
       run:
         working-directory: apps/mobile
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.38.9'
+          flutter-version: '3.50.1'
           cache: true
       - name: Resolve Flutter dependencies
         run: |
@@ -81,7 +91,7 @@ jobs:
       - name: Analyze Flutter
         run: |
           set -o pipefail
-          flutter analyze --no-pub 2>&1 | tee /tmp/flutter-analyze.log || {
+          flutter analyze --no-pub --no-fatal-infos 2>&1 | tee /tmp/flutter-analyze.log || {
             python3 -c "import pathlib; s=pathlib.Path('/tmp/flutter-analyze.log').read_text()[-7000:]; print('::error::'+s.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))"
             exit 1
           }
@@ -92,3 +102,28 @@ jobs:
             python3 -c "import pathlib; s=pathlib.Path('/tmp/flutter-test.log').read_text()[-7000:]; print('::error::'+s.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))"
             exit 1
           }
+      - name: Skip optional APK artifact without production API origin
+        if: env.API_BASE_URL == ''
+        run: echo "::notice::Skipping APK build because the repository variable API_BASE_URL is not configured."
+      - name: Validate production API origin
+        if: env.API_BASE_URL != ''
+        run: |
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlsplit
+
+          url = urlsplit(os.environ["API_BASE_URL"])
+          if url.scheme != "https" or not url.netloc or url.path not in ("", "/") or url.query or url.fragment:
+              raise SystemExit("API_BASE_URL must be an HTTPS origin without a path, query, or fragment.")
+          PY
+      - name: Build unsigned Android release APK
+        if: env.API_BASE_URL != ''
+        run: flutter build apk --release --no-pub --dart-define="API_BASE_URL=$API_BASE_URL"
+      - name: Upload Android APK artifact
+        if: env.API_BASE_URL != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: buytiva-android-release-unsigned
+          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

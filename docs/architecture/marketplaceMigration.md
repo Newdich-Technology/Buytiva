@@ -16,6 +16,6 @@ The existing health endpoint is GET /api/v1/health. The version prefix and path 
 
 ## Current verification
 
-The Ansofra blueprint paths were restored and retained. Comment-only scaffold text was removed from source files; empty test placeholders are explicit Vitest TODO cases and do not count as functional coverage. The source length check currently scans 862 source files with a 250-line maximum.
+The Ansofra blueprint paths were restored and retained. Comment-only scaffold text was removed from source files; empty test placeholders are explicit Vitest TODO cases and do not count as functional coverage. The source length check enforces a 250-line maximum on authored files and excludes SQL migrations.
 
 No procurement application, role-management endpoint, payments, staged releases, support messaging, or moderated file workflow is claimed as implemented. Production financial transfers remain disabled.

@@ -8,6 +8,7 @@ export interface AccessTokenClaims {
   readonly exp: number;
   readonly auth_time: number;
   readonly amr: readonly string[];
+  readonly purpose?: 'socket';
 }
 
 export function signAccessToken(claims: AccessTokenClaims, secret: string): string {

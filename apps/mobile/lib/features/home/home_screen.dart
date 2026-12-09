@@ -139,6 +139,12 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: const Icon(Icons.shopping_basket_outlined),
               label: const Text('Shopping lists'),
             ),
+          if (roles.contains('CUSTOMER') || roles.contains('PROCURER'))
+            OutlinedButton.icon(
+              onPressed: () => Navigator.pushNamed(context, '/messages'),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: const Text('Messages'),
+            ),
           OutlinedButton.icon(
             onPressed: () => Navigator.pushNamed(context, '/security'),
             icon: const Icon(Icons.security),

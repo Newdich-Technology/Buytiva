@@ -11,6 +11,7 @@ import '../features/addresses/addresses_screen.dart';
 import '../features/auth/auth_landing_screen.dart';
 import '../features/auth/security_settings_screen.dart';
 import '../features/admin/admin_administrators_screen.dart';
+import '../features/chat/conversations_screen.dart';
 import '../features/admin/procurer_applications_screen.dart';
 import '../features/shopping_lists/create_shopping_list_screen.dart';
 import '../features/shopping_lists/shopping_list_details_screen.dart';
@@ -23,6 +24,7 @@ class BuytivaAppRouter {
     homeRoute: (_) => const AuthLandingScreen(),
     '/login': (_) => const LoginScreen(),
     '/addresses': (_) => const AddressesScreen(),
+    '/messages': (_) => const ConversationsScreen(),
     '/home': (_) => const HomeScreen(),
     '/register': (_) => const RegisterScreen(),
     '/procurer-application': (_) => const ProcurerApplicationScreen(),
