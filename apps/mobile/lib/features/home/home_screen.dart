@@ -16,7 +16,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Map<String, dynamic>? _session;
 
   @override
-  void initState() { super.initState(); _loadSession(); }
+  void initState() {
+    super.initState();
+    _loadSession();
+  }
 
   Future<void> _loadSession() async {
     final session = await _store.read();
@@ -25,30 +28,124 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _signOut() async {
     final accessToken = _session?['accessToken'] as String?;
-    if (accessToken != null) await AuthRepository(store: _store).signOut(accessToken);
-    if (mounted) Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
+    if (accessToken != null) {
+      await AuthRepository(store: _store).signOut(accessToken);
+    }
+    if (mounted) {
+      Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final user = _session?['user'] as Map<String, dynamic>? ?? {};
     final roles = (user['roles'] as List<dynamic>? ?? []).cast<String>();
-    final permissions = (user['permissions'] as List<dynamic>? ?? []).cast<String>();
-    final currentRole = user['currentRole'] as String? ?? (roles.isEmpty ? 'CUSTOMER' : roles.first);
-    final canReviewApplications = roles.contains('SUPER_ADMIN') || permissions.contains('procurerApplication.review');
-    final canReadApplications = canReviewApplications || permissions.contains('procurerApplication.read');
-    return Scaffold(appBar: AppBar(title: const Text('Buytiva'), actions: [PopupMenuButton<ThemeMode>(tooltip: 'Choose theme', icon: const Icon(Icons.brightness_6_outlined), onSelected: BuytivaThemeModeController.set, itemBuilder: (context) => const [PopupMenuItem(value: ThemeMode.system, child: Text('System theme')), PopupMenuItem(value: ThemeMode.light, child: Text('Light theme')), PopupMenuItem(value: ThemeMode.dark, child: Text('Dark theme'))]), IconButton(onPressed: _signOut, icon: const Icon(Icons.logout), tooltip: 'Sign out')]), body: ListView(padding: const EdgeInsets.all(24), children: [
-      Text('Welcome ${user['displayName'] ?? user['email'] ?? ''}', style: Theme.of(context).textTheme.headlineSmall),
-      Text('Active role: $currentRole'),
-      if (currentRole == 'PROCURER') const ListTile(title: Text('Procurer workspace'), subtitle: Text('Application and invitation flows are connected. Profile, service-area and order screens are not yet connected; payouts are disabled.')),
-      if (currentRole == 'CUSTOMER') const ListTile(title: Text('Customer workspace'), subtitle: Text('Account security and delivery addresses are available. Other shopping workflows are not yet connected in the app.')),
-      if (currentRole == 'ADMIN' && canReadApplications) FilledButton(onPressed: () => Navigator.pushNamed(context, '/admin/procurer-applications'), child: const Text('Review procurer applications')),
-      if (currentRole == 'ADMIN' && !canReadApplications) const ListTile(title: Text('Administration workspace'), subtitle: Text('Your account does not have permission to view procurer applications.')),
-      if (currentRole == 'SUPER_ADMIN') const ListTile(title: Text('Super Administrator'), subtitle: Text('Staff invitations and access controls are available. Mobile permission editing and audit-log views are not implemented.')),
-      if (currentRole == 'SUPER_ADMIN') FilledButton(onPressed: () => Navigator.pushNamed(context, '/admin/procurer-applications'), child: const Text('Review procurer applications')),
-      if (currentRole == 'SUPER_ADMIN') FilledButton(onPressed: () => Navigator.pushNamed(context, '/admin/staff'), child: const Text('Manage staff')),
-      if (roles.contains('CUSTOMER')) OutlinedButton(onPressed: () => Navigator.pushNamed(context, '/addresses'), child: const Text('Delivery addresses')),
-      OutlinedButton.icon(onPressed: () => Navigator.pushNamed(context, '/security'), icon: const Icon(Icons.security), label: const Text('Security settings')),
-    ]));
+    final permissions = (user['permissions'] as List<dynamic>? ?? [])
+        .cast<String>();
+    final currentRole =
+        user['currentRole'] as String? ??
+        (roles.isEmpty ? 'CUSTOMER' : roles.first);
+    final canReviewApplications =
+        roles.contains('SUPER_ADMIN') ||
+        permissions.contains('procurerApplication.review');
+    final canReadApplications =
+        canReviewApplications ||
+        permissions.contains('procurerApplication.read');
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Buytiva'),
+        actions: [
+          PopupMenuButton<ThemeMode>(
+            tooltip: 'Choose theme',
+            icon: const Icon(Icons.brightness_6_outlined),
+            onSelected: BuytivaThemeModeController.set,
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: ThemeMode.system,
+                child: Text('System theme'),
+              ),
+              PopupMenuItem(value: ThemeMode.light, child: Text('Light theme')),
+              PopupMenuItem(value: ThemeMode.dark, child: Text('Dark theme')),
+            ],
+          ),
+          IconButton(
+            onPressed: _signOut,
+            icon: const Icon(Icons.logout),
+            tooltip: 'Sign out',
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          Text(
+            'Welcome ${user['displayName'] ?? user['email'] ?? ''}',
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          Text('Active role: $currentRole'),
+          if (currentRole == 'PROCURER')
+            const ListTile(
+              title: Text('Procurer workspace'),
+              subtitle: Text(
+                'Application and invitation flows are connected. Profile, service-area and order screens are not yet connected; payouts are disabled.',
+              ),
+            ),
+          if (currentRole == 'CUSTOMER')
+            const ListTile(
+              title: Text('Customer workspace'),
+              subtitle: Text(
+                'Manage shopping lists, delivery addresses, and account security.',
+              ),
+            ),
+          if (currentRole == 'ADMIN' && canReadApplications)
+            FilledButton(
+              onPressed: () =>
+                  Navigator.pushNamed(context, '/admin/procurer-applications'),
+              child: const Text('Review procurer applications'),
+            ),
+          if (currentRole == 'ADMIN' && !canReadApplications)
+            const ListTile(
+              title: Text('Administration workspace'),
+              subtitle: Text(
+                'Your account does not have permission to view procurer applications.',
+              ),
+            ),
+          if (currentRole == 'SUPER_ADMIN')
+            const ListTile(
+              title: Text('Super Administrator'),
+              subtitle: Text(
+                'Staff invitations and access controls are available. Mobile permission editing and audit-log views are not implemented.',
+              ),
+            ),
+          if (currentRole == 'SUPER_ADMIN' && canReviewApplications)
+            FilledButton(
+              onPressed: () =>
+                  Navigator.pushNamed(context, '/admin/procurer-applications'),
+              child: const Text('Review procurer applications'),
+            ),
+          if (currentRole == 'SUPER_ADMIN')
+            FilledButton(
+              onPressed: () => Navigator.pushNamed(context, '/admin/staff'),
+              child: const Text('Manage staff'),
+            ),
+          if (roles.contains('CUSTOMER'))
+            OutlinedButton(
+              onPressed: () => Navigator.pushNamed(context, '/addresses'),
+              child: const Text('Delivery addresses'),
+            ),
+          if (currentRole == 'CUSTOMER')
+            FilledButton.icon(
+              onPressed: () => Navigator.pushNamed(context, '/shopping-lists'),
+              icon: const Icon(Icons.shopping_basket_outlined),
+              label: const Text('Shopping lists'),
+            ),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.pushNamed(context, '/security'),
+            icon: const Icon(Icons.security),
+            label: const Text('Security settings'),
+          ),
+        ],
+      ),
+    );
   }
 }

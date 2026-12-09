@@ -26,7 +26,7 @@ The repository's Ansofra modular-monolith remains authoritative: Fastify/TypeScr
 | WP-03 | P1 | Procurer applications and account activation | Partial; end-to-end activation needs verification |
 | WP-04 | P1 | Customer addresses and procurer coverage | Partial; customer address web slice is in stacked PR #26; procurer coverage consumer remains |
 | WP-05 | P1 | Pricing engine and procurer discovery | Partial; policy decision and clients remain |
-| WP-06 | P1 | Complete shopping-list experience | Partial; both platform workflows incomplete |
+| WP-06 | P1 | Complete shopping-list experience | Partial; Flutter customer workflow implemented and tested; web consumer remains incomplete |
 | WP-07 | P0 | Quotations and order management | Partial; read-only authenticated web order list is in [stacked PR #39](https://github.com/Newdich-Technology/Buytiva/pull/39); payment gate and broader lifecycle remain |
 | WP-08 | P1 | Verified customer reviews and reputation | Partial; public visibility blocked by policy |
 | WP-09 | P0 | Paystack sandbox and financial ledger | Not ready; sandbox integration and ledger evidence needed |
