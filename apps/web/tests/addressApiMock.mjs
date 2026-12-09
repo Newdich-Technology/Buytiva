@@ -13,9 +13,30 @@ let failAddressList = false;
 let orders = [];
 let failOrderList = false;
 let orderListDelayMs = 0;
+const auditLogRecords = [
+	{
+		action: 'STAFF_PERMISSIONS_CHANGED',
+		resourceType: 'USER',
+		resourceId: 'staff-42',
+		actorId: 'admin-7',
+		createdAt: '2026-11-30T12:15:00.000Z',
+		metadata: { secret: 'private-audit-metadata' }
+	},
+	{
+		action: 'PROCURER_APPLICATION_APPROVED',
+		resourceType: 'PROCURER_APPLICATION',
+		resourceId: null,
+		actorId: null,
+		createdAt: '2026-11-29T09:00:00.000Z'
+	}
+];
 
 /** @param {import('node:http').IncomingMessage} request */
 function getRequestRole(request) {
+	if (request.headers.authorization === 'Bearer super-admin-test-token'
+		|| request.headers.authorization === 'Bearer super-admin-empty-test-token'
+		|| request.headers.authorization === 'Bearer super-admin-mfa-required-token') return 'SUPER_ADMIN';
+	if (request.headers.authorization === 'Bearer admin-test-token') return 'ADMIN';
 	if (request.headers.authorization === 'Bearer procurer-order-test-token') return 'PROCURER';
 	if (request.headers.authorization === 'Bearer customer-order-test-token') return 'CUSTOMER';
 	if (request.headers.authorization === 'Bearer admin-order-test-token') return 'ADMIN';
@@ -55,7 +76,7 @@ async function handleAddressApiRequest(request, response) {
 		const settings = await readRequestBody(request);
 		addresses = [];
 		preferredAddressId = null;
-		if ('role' in settings) currentRole = settings.role;
+		currentRole = settings.role ?? 'CUSTOMER';
 		failAddressList = settings.failAddressList ?? false;
 		orders = settings.orders ?? [];
 		failOrderList = settings.failOrderList ?? false;
@@ -65,15 +86,25 @@ async function handleAddressApiRequest(request, response) {
 	if (requestUrl.pathname === '/api/v1/me') {
 		const role = getRequestRole(request);
 		return sendJson(response, 200, {
-			id: 'customer-test-user',
-			email: 'customer@example.test',
-			displayName: 'Test Customer',
+			id: role === 'SUPER_ADMIN' ? 'super-admin-test-user' : 'customer-test-user',
+			email: role === 'SUPER_ADMIN' ? 'super-admin@example.test' : 'customer@example.test',
+			displayName: role === 'SUPER_ADMIN' ? 'Test Super Admin' : 'Test Customer',
 			roles: [role],
 			currentRole: role
 		});
 	}
 	const authorization = request.headers.authorization;
 	const requestRole = getRequestRole(request);
+	if (requestUrl.pathname === '/api/v1/super-admin/audit-logs') {
+		if (authorization === 'Bearer super-admin-mfa-required-token') {
+			return sendJson(response, 403, { message: 'Recent multi-factor authentication is required.' });
+		}
+		if (authorization === 'Bearer super-admin-empty-test-token') return sendJson(response, 200, []);
+		if (authorization !== 'Bearer super-admin-test-token') {
+			return sendJson(response, 403, { message: 'A super administrator account is required.' });
+		}
+		return sendJson(response, 200, auditLogRecords);
+	}
 	if (!['Bearer customer-test-token', 'Bearer customer-order-test-token', 'Bearer procurer-order-test-token', 'Bearer admin-order-test-token'].includes(authorization ?? '')) {
 		return sendJson(response, 403, { message: 'An authenticated account is required.' });
 	}
