@@ -1,0 +1,1 @@
+export type { PaymentCheckoutResult } from '../../models/payments/paymentAttempt.model.js';

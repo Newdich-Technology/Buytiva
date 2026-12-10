@@ -11,6 +11,7 @@ const authClientErrorMessages = {
   'staffLoadFailed': 'Staff information could not be loaded.',
   'staffInviteFailed': 'The staff invitation could not be sent.',
   'staffActionFailed': 'The staff action could not be completed.',
+  'staffPermissionUpdateFailed': 'Staff permissions could not be updated.',
   'verificationResent': 'If verification is pending, a new email has been sent.',
   'passwordMismatch': 'Passwords do not match.',
 };
@@ -40,11 +41,20 @@ const identityApiPaths = {
   'previewInvitation': '$invitationApiPath/preview',
   'acceptInvitation': '$invitationApiPath/accept',
 };
+const applicationReviewApiPaths = {
+  'applications': '/admin/procurer-applications',
+  'application': '/admin/procurer-applications/{id}',
+  'recordChecks': '/admin/procurer-applications/{id}/identity-checks',
+  'requestInformation': '/admin/procurer-applications/{id}/request-information',
+  'approve': '/admin/procurer-applications/{id}/approve',
+  'reject': '/admin/procurer-applications/{id}/reject',
+};
 const staffApiPaths = {
   'inviteAdmin': '/super-admin/staff/invite-admin',
   'inviteSuperAdmin': '/super-admin/staff/invite-super-admin',
   'staff': '/super-admin/staff',
   'permissions': '/super-admin/permissions',
+  'updatePermissions': '/super-admin/staff/{id}/permissions',
   'suspend': '/super-admin/staff/{id}/suspend',
   'revoke': '/super-admin/staff/{id}/revoke',
 };

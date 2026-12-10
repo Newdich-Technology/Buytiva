@@ -59,6 +59,22 @@ class AuthRepository {
 
   Future<Map<String, dynamic>> getStaffPermissions(String accessToken) => _api.get(staffApiPaths['permissions']!, token: accessToken);
 
+  Future<void> updateStaffPermissions(
+    String accessToken,
+    String userId, {
+    required List<String> permissionCodes,
+    required String reason,
+  }) async {
+    final path = staffApiPaths['updatePermissions']!.replaceFirst(
+      '{id}',
+      Uri.encodeComponent(userId),
+    );
+    await _api.patch(path, {
+      'permissionCodes': permissionCodes,
+      'reason': reason,
+    }, token: accessToken);
+  }
+
   Future<void> inviteStaff(String accessToken, {required String email, required String displayName, required String reason, required String role, String? permissionProfile}) async {
     final path = staffApiPaths[role == 'SUPER_ADMIN' ? 'inviteSuperAdmin' : 'inviteAdmin']!;
     await _api.post(path, {

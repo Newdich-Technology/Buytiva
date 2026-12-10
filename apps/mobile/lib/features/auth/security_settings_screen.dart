@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import 'auth_repository.dart';
@@ -84,7 +85,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
         const SizedBox(height: 18), const Text('Active sessions', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         if (_sessions.isEmpty) const ListTile(title: Text('No active sessions returned.')),
         for (final value in _sessions)
-          ListTile(title: Text(value['deviceLabel'] as String? ?? 'Unnamed device'), subtitle: Text('Expires ${value['expiresAt']}'), trailing: IconButton(tooltip: 'Revoke session', onPressed: _busy ? null : () => _revoke(value['id'] as String), icon: const Icon(Icons.close))),
+          ListTile(title: Text(value['deviceLabel'] as String? ?? 'Unnamed device'), subtitle: Text('Expires ${value['expiresAt']}'), trailing: IconButton(tooltip: 'Revoke session', onPressed: _busy ? null : () => _revoke(value['id'] as String), icon: const PhosphorIcon(PhosphorIcons.regular.x))),
         OutlinedButton(onPressed: _busy ? null : _load, child: const Text('Refresh sessions')),
         const SizedBox(height: 12), FilledButton.tonal(onPressed: _busy ? null : _logoutAll, child: const Text('Sign out on all devices')),
       ],

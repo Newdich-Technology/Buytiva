@@ -3,7 +3,8 @@ import { AUTH_ROUTES } from '../lib/constants/auth.js';
 import { clearAuthSession, getAuthSession, requestAuthApi, setAuthSession } from '../lib/auth/server.js';
 import type { AuthSession } from '../lib/auth/server.js';
 
-export const load: LayoutServerLoad = async ({ cookies, fetch }) => {
+export const load: LayoutServerLoad = async ({ cookies, fetch, url }) => {
+	if (url.pathname === '/demo') return { user: null, roles: [] as string[] };
 	const session = getAuthSession(cookies);
 	if (!session) return { user: null, roles: [] as string[] };
 	let activeSession: AuthSession = session;

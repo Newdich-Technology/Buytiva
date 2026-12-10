@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/design_system/design_tokens.g.dart';
 import '../../core/design_system/motion_preferences.dart';
@@ -165,7 +166,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                                 child: Padding(
                                   padding: const EdgeInsets.all(5),
                                   child: ExcludeSemantics(
-                                    child: Icon([Icons.list_alt, Icons.search, Icons.folder_outlined][index], size: 28, color: Theme.of(context).colorScheme.primary),
+                                    child: PhosphorIcon([
+                                      PhosphorIcons.regular.clipboardText,
+                                      PhosphorIcons.regular.magnifyingGlass,
+                                      PhosphorIcons.regular.packageCheck,
+                                    ][index], size: 28, color: Theme.of(context).colorScheme.primary),
                                   ),
                                 ),
                               ),

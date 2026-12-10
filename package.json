@@ -9,17 +9,19 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check:file-length": "tsx scripts/checkFileLength.ts",
     "design:tokens": "tsx scripts/generateFrontendTokens.ts",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",
+    "db:migrate:deploy": "prisma migrate deploy",
     "db:sync": "prisma db push",
     "db:seed:super-admin": "tsx prisma/seeds/bootstrapSuperAdmin.ts"
   },
   "dependencies": {
+    "@fastify/multipart": "^10.1.9",
     "@fastify/rate-limit": "^11.3.0",
     "@fastify/swagger": "^9.9.5",
     "@fastify/swagger-ui": "^6.1.5",
@@ -32,6 +34,7 @@
     "otpauth": "^9.6.0",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
+    "socket.io": "^4.8.4",
     "typebox": "^1.4.7"
   },
   "devDependencies": {
@@ -40,6 +43,7 @@
     "@types/pg": "^8.23.1",
     "dotenv": "^18.0.10",
     "prisma": "^7.10.1",
+    "socket.io-client": "^4.8.4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"

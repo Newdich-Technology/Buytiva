@@ -3,7 +3,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 type TokenManifest = {
   themes: Record<string, Record<string, string>>;
   primitives: Record<string, Record<string, string> | string>;
-  typography: Record<string, string>;
+  typography: {
+    displayFamily: string;
+    bodyFamily: string;
+    monoFamily: string;
+  };
   spacing: Record<string, number>;
   radius: Record<string, number>;
   motion: Record<string, number | string>;
@@ -33,7 +37,7 @@ function buildCssTokens(tokens: TokenManifest): string {
     const name = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`).replace(/-ms$/, '');
     return `--motion-${name}:${typeof value === 'number' ? `${value}ms` : value};`;
   }).join('');
-  const fonts = `--font-display:'${tokens.typography.displayFamily}';--font-body:'${tokens.typography.bodyFamily}';`;
+  const fonts = `--font-display:'${tokens.typography.displayFamily}',sans-serif;--font-body:'${tokens.typography.bodyFamily}',sans-serif;--font-mono:'${tokens.typography.monoFamily}',monospace;`;
   return `${blocks.join('')}\n:root{${primitives}${spacing}${radius}${motion}${fonts}}\n`;
 }
 

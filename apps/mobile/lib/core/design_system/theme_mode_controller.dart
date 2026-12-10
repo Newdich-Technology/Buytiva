@@ -6,14 +6,15 @@ class BuytivaThemeModeController {
 
   static const _storage = FlutterSecureStorage();
   static const _storageKey = 'buytiva_theme_mode';
-  static final ValueNotifier<ThemeMode> mode = ValueNotifier(ThemeMode.system);
+  static final ValueNotifier<ThemeMode> mode = ValueNotifier(ThemeMode.light);
 
   static Future<void> load() async {
     final value = await _storage.read(key: _storageKey);
     mode.value = switch (value) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
     };
   }
 

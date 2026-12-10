@@ -4,17 +4,17 @@
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#F2E8D8" />
+		<meta name="theme-color" content="#F8FAFC" />
 		<script>
 			try {
 				const savedTheme = localStorage.getItem('buytiva-theme');
 				const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-				document.documentElement.dataset.theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme;
+				document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'system' && systemTheme === 'dark' ? 'dark' : 'light';
 			} catch {
 				document.documentElement.dataset.theme = 'light';
 			}
 			const dark = document.documentElement.dataset.theme === 'dark';
-			const themeColor = location.pathname === '/' ? (dark ? '#172721' : '#F2E8D8') : (dark ? '#101827' : '#FBF8F1');
+			const themeColor = dark ? '#080F1C' : '#F8FAFC';
 			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
 			document.documentElement.classList.add('js-enabled');
 		</script>

@@ -19,10 +19,24 @@ describe('frontend error contract', () => {
 		}
 	});
 
+	it('has usable titles and recovery actions for every catalog entry', () => {
+		for (const state of Object.values(ERROR_CATALOG)) {
+			expect(state.title.trim()).not.toBe('');
+			expect(state.body.trim()).not.toBe('');
+			expect(state.primaryAction.trim()).not.toBe('');
+		}
+	});
+
 	it('uses stable backend codes before generic HTTP status fallbacks', () => {
 		expect(resolveBuytivaError('EMAIL_NOT_VERIFIED', 401).id).toBe('email_verification_required');
 		expect(resolveBuytivaError('MFA_REQUIRED', 401).id).toBe('mfa_required');
 		expect(resolveBuytivaError('RATE_LIMITED', 429).id).toBe('rate_limited');
+	});
+
+	it('maps payment failures to specific recovery states', () => {
+		expect(resolveBuytivaError('PAYMENT_UNAVAILABLE', 503).id).toBe('service_unavailable');
+		expect(resolveBuytivaError('PAYMENT_PROVIDER_FAILURE', 502).id).toBe('bad_gateway');
+		expect(resolveBuytivaError('PAYMENT_AMOUNT_MISMATCH', 409).id).toBe('payment_failed');
 	});
 
 	it('renders the backend serialized error with the matching frontend state', async () => {

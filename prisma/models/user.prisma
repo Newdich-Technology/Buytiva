@@ -42,6 +42,12 @@ model User {
   acceptedInvitations      AccountInvitation[]        @relation("InvitationAcceptor")
   procurerProfile          ProcurerProfile?
   passwordResetTokens     PasswordResetToken[]
+  reviewReports           ReviewReport[]
+  orderHistory            ProcurementOrderHistory[]
+  shoppingRequests        ShoppingRequest[]          @relation("CustomerShoppingRequests")
+  shoppingLists           ShoppingList[]
+  sentMessages            Message[]                 @relation("MessageSender")
+  customerAddresses       CustomerAddress[]
   staffProfile            StaffProfile?
 
   @@index([status, createdAt])

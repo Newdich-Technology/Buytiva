@@ -24,11 +24,14 @@ describe('theme preference storage', () => {
 		expect(storage.getItem(COOKIE_PREFERENCES_STORAGE_KEY)).not.toBeNull();
 	});
 
-	it('uses the system only when no explicit preference is set', () => {
+	it('defaults to light and follows the system only after that choice is saved', () => {
 		const storage = createMemoryStorage();
 		expect(readThemePreference(storage)).toBeNull();
 		expect(resolveThemePreference('system', true)).toBe('dark');
+		saveThemePreference(storage, 'system');
+		expect(readThemePreference(storage)).toBe('system');
+		expect(resolveThemePreference(readThemePreference(storage) ?? 'light', true)).toBe('dark');
 		saveThemePreference(storage, 'light');
-		expect(resolveThemePreference(readThemePreference(storage) ?? 'system', true)).toBe('light');
+		expect(resolveThemePreference(readThemePreference(storage) ?? 'light', true)).toBe('light');
 	});
 });

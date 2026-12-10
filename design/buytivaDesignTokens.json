@@ -1,306 +1,210 @@
 {
-  "$schema": "Buytiva UI Tokens v1 - custom semantic mapping, proposed design baseline",
+  "$schema": "Buytiva UI Tokens v1 - premium procurement marketplace",
   "brand": {
     "name": "Buytiva",
     "operator": "Newdich",
-    "direction": "ink and cobalt editorial market world: paper light, confident blue, small coral and market-gold accents; deep blue night with warm lit storefronts"
+    "direction": "Premium procurement marketplace with confident blue, controlled yellow accents, clear typography, and layered navy dark surfaces"
   },
   "primitives": {
     "blue": {
-      "50": "#EFF4FF",
-      "100": "#DCE7FF",
-      "300": "#92BAFF",
-      "500": "#3475FF",
-      "600": "#2457E7",
-      "700": "#1C45B5"
+      "50": "#F1F7FF",
+      "100": "#E3F0FF",
+      "200": "#C7E1FF",
+      "300": "#9FC8F8",
+      "400": "#72A5E0",
+      "500": "#4783C6",
+      "600": "#0058A3",
+      "700": "#004887",
+      "800": "#00305E",
+      "900": "#001B38"
+    },
+    "yellow": {
+      "50": "#FFFAE5",
+      "100": "#FFF3BD",
+      "200": "#FFE78A",
+      "300": "#FFDA52",
+      "400": "#FFD329",
+      "500": "#F5BE16",
+      "600": "#D99E08",
+      "700": "#AA7705",
+      "800": "#765104",
+      "900": "#422D03"
+    },
+    "neutral": {
+      "0": "#FFFFFF",
+      "50": "#F8FAFC",
+      "100": "#F1F5F9",
+      "200": "#E2E8F0",
+      "300": "#CBD5E1",
+      "400": "#94A3B8",
+      "500": "#64748B",
+      "600": "#475569",
+      "700": "#334155",
+      "800": "#1E293B",
+      "900": "#0F172A"
     },
     "navy": {
-      "800": "#1A2A48",
-      "900": "#111D38",
-      "950": "#0D1429"
-    },
-    "coral": {
-      "100": "#FFE3DD",
-      "400": "#FF8A7A",
-      "500": "#FF675B"
-    },
-    "orange": {
-      "100": "#FFF0D8",
-      "400": "#FFBD66",
-      "500": "#FF9E42"
-    },
-    "lime": {
-      "100": "#F0FFD4",
-      "400": "#B5EB5A"
-    },
-    "lilac": {
-      "100": "#EEE7FF",
-      "400": "#B399FF"
-    },
-    "cream": {
-      "50": "#FFFCF6",
-      "100": "#FFF5E9"
+      "800": "#14243A",
+      "900": "#0F1B2D",
+      "950": "#080F1C"
     },
     "white": "#FFFFFF",
-    "black": "#0A1020",
-    "neon_pink": {
-      "100": "#37021a",
-      "200": "#6e0434",
-      "300": "#a5064e",
-      "400": "#dc0868",
-      "500": "#f72585",
-      "600": "#f9529d",
-      "700": "#fa7db5",
-      "800": "#fca8ce",
-      "900": "#fdd4e6"
-    },
-    "raspberry_plum": {
-      "100": "#24051f",
-      "200": "#48093f",
-      "300": "#6c0e5e",
-      "400": "#90137e",
-      "500": "#b5179e",
-      "600": "#e326c7",
-      "700": "#ea5dd5",
-      "800": "#f193e3",
-      "900": "#f8c9f1"
-    },
-    "indigo_bloom": {
-      "100": "#170225",
-      "200": "#2e034a",
-      "300": "#45056f",
-      "400": "#5c0794",
-      "500": "#7209b7",
-      "600": "#980df4",
-      "700": "#b14af6",
-      "800": "#cb86f9",
-      "900": "#e5c3fc"
-    },
-    "ultrasonic_blue": {
-      "100": "#110223",
-      "200": "#230445",
-      "300": "#340768",
-      "400": "#45098a",
-      "500": "#560bad",
-      "600": "#750fea",
-      "700": "#9747f3",
-      "800": "#ba84f7",
-      "900": "#dcc2fb"
-    },
-    "true_azure": {
-      "100": "#0e0221",
-      "200": "#1c0543",
-      "300": "#2b0764",
-      "400": "#390986",
-      "500": "#480ca8",
-      "600": "#6210e5",
-      "700": "#8745f2",
-      "800": "#af83f6",
-      "900": "#d7c1fb"
-    },
-    "vivid_royal": {
-      "100": "#0b0220",
-      "200": "#170541",
-      "300": "#220761",
-      "400": "#2e0a81",
-      "500": "#3a0ca3",
-      "600": "#4f11e0",
-      "700": "#7743f1",
-      "800": "#a582f6",
-      "900": "#d2c0fa"
-    },
-    "bright_indigo": {
-      "100": "#0c0b28",
-      "200": "#191650",
-      "300": "#252178",
-      "400": "#322ca0",
-      "500": "#3f37c9",
-      "600": "#655fd3",
-      "700": "#8b87de",
-      "800": "#b2afe9",
-      "900": "#d8d7f4"
-    },
-    "electric_sapphire": {
-      "100": "#050f38",
-      "200": "#0a1d70",
-      "300": "#102ca8",
-      "400": "#153ae0",
-      "500": "#4361ee",
-      "600": "#6a83f1",
-      "700": "#8fa2f5",
-      "800": "#b4c1f8",
-      "900": "#dae0fc"
-    },
-    "blue_energy": {
-      "100": "#051d39",
-      "200": "#0a3b72",
-      "300": "#0f58ac",
-      "400": "#1475e5",
-      "500": "#4895ef",
-      "600": "#6dabf2",
-      "700": "#91c0f5",
-      "800": "#b6d5f9",
-      "900": "#daeafc"
-    },
-    "sky_aqua": {
-      "100": "#052e3a",
-      "200": "#095c75",
-      "300": "#0e8aaf",
-      "400": "#13b8ea",
-      "500": "#4cc9f0",
-      "600": "#70d5f3",
-      "700": "#93dff6",
-      "800": "#b7eaf9",
-      "900": "#dbf4fc"
-    }
+    "black": "#0F172A"
   },
   "themes": {
     "light": {
-      "background.canvas": "#FBF8F1",
-      "background.surface": "#FFFDF9",
-      "background.subtle": "#F1EDE4",
+      "background.canvas": "#F8FAFC",
+      "background.surface": "#FFFFFF",
+      "background.subtle": "#F1F5F9",
       "background.raised": "#FFFFFF",
-      "text.primary": "#1D2635",
-      "text.secondary": "#556070",
-      "text.muted": "#687486",
+      "text.primary": "#0F172A",
+      "text.secondary": "#475569",
+      "text.muted": "#64748B",
       "text.inverse": "#FFFFFF",
-      "border.default": "#DCE2E7",
-      "border.strong": "#AAB7C5",
-      "action.primary": "#C64D32",
+      "border.default": "#E2E8F0",
+      "border.strong": "#CBD5E1",
+      "action.primary": "#0058A3",
       "action.onPrimary": "#FFFFFF",
-      "action.primaryHover": "#A83C27",
-      "action.secondary": "#4C6D57",
+      "action.primaryHover": "#004887",
+      "action.secondary": "#004887",
       "action.onSecondary": "#FFFFFF",
-      "focus.ring": "#2745B8",
-      "overlay.scrim": "#101827CC",
-      "accent.coral": "#EB6A58",
-      "accent.orange": "#EAA33E",
-      "accent.lime": "#C1D767",
-      "accent.lilac": "#798DC8",
+      "action.accent": "#FFD329",
+      "action.onAccent": "#001B38",
+      "focus.ring": "#0058A3",
+      "overlay.scrim": "#0F172A99",
+      "accent.coral": "#0058A3",
+      "accent.orange": "#FFD329",
+      "accent.lime": "#E3F0FF",
+      "accent.lilac": "#4783C6",
       "illustration.skin": "#B96F51",
-      "status.success.foreground": "#146B50",
-      "status.success.surface": "#E2F8ED",
-      "status.warning.foreground": "#805000",
-      "status.warning.surface": "#FFF1CD",
-      "status.error.foreground": "#AD2737",
-      "status.error.surface": "#FCE8EB",
-      "status.info.foreground": "#4C6D57",
-      "status.info.surface": "#E7EEE5",
-      "finance.goods": "#4C6D57",
-      "finance.earnings": "#3D7650",
-      "finance.pending": "#805000",
-      "skeleton.base": "#E6E9E8",
-      "skeleton.shimmer": "#F7F7F1",
-      "footer.top": "#263C31",
-      "footer.bottom": "#F1EDE4",
-      "surface.hero": "#F4EEE3",
-      "surface.hero-deep": "#E6DDCE",
-      "illustration.heroSky": "#F2E8D8",
-      "illustration.heroGround": "#DFE4D6",
-      "illustration.heroInk": "#26342A",
-      "illustration.route": "#4C6D57",
-      "illustration.warmLight": "#E2AF5A",
-      "illustration.paper": "#FBF8F1"
+      "status.success.foreground": "#15803D",
+      "status.success.surface": "#DCFCE7",
+      "status.warning.foreground": "#B45309",
+      "status.warning.surface": "#FEF3C7",
+      "status.error.foreground": "#DC2626",
+      "status.error.surface": "#FEE2E2",
+      "status.info.foreground": "#2563EB",
+      "status.info.surface": "#DBEAFE",
+      "finance.goods": "#0058A3",
+      "finance.earnings": "#15803D",
+      "finance.pending": "#B45309",
+      "skeleton.base": "#E2E8F0",
+      "skeleton.shimmer": "#F1F5F9",
+      "footer.top": "#001B38",
+      "footer.bottom": "#F1F5F9",
+      "surface.hero": "#F1F7FF",
+      "surface.hero-deep": "#E3F0FF",
+      "illustration.heroSky": "#E3F0FF",
+      "illustration.heroGround": "#F1F5F9",
+      "illustration.heroInk": "#001B38",
+      "illustration.route": "#0058A3",
+      "illustration.warmLight": "#FFD329",
+      "illustration.paper": "#FFFFFF"
     },
     "dark": {
-      "background.canvas": "#101827",
-      "background.surface": "#192438",
-      "background.subtle": "#20362F",
-      "background.raised": "#283851",
-      "text.primary": "#F7F1E9",
-      "text.secondary": "#D2DAE5",
-      "text.muted": "#A9B5C5",
-      "text.inverse": "#101827",
-      "border.default": "#34445D",
-      "border.strong": "#63748C",
-      "action.primary": "#E9987C",
-      "action.onPrimary": "#241A16",
-      "action.primaryHover": "#F2B29A",
-      "action.secondary": "#A8C19C",
-      "action.onSecondary": "#17251D",
-      "focus.ring": "#FFD36A",
-      "overlay.scrim": "#08101EE8",
-      "accent.coral": "#FF9B87",
-      "accent.orange": "#F2B75F",
-      "accent.lime": "#CADF7B",
-      "accent.lilac": "#A9B9EF",
+      "background.canvas": "#080F1C",
+      "background.surface": "#0F1B2D",
+      "background.subtle": "#14243A",
+      "background.raised": "#1A2B42",
+      "text.primary": "#F1F5F9",
+      "text.secondary": "#CBD5E1",
+      "text.muted": "#94A3B8",
+      "text.inverse": "#080F1C",
+      "border.default": "#24364D",
+      "border.strong": "#344A64",
+      "action.primary": "#4783C6",
+      "action.onPrimary": "#080F1C",
+      "action.primaryHover": "#72A5E0",
+      "action.secondary": "#9FC8F8",
+      "action.onSecondary": "#080F1C",
+      "action.accent": "#FFD329",
+      "action.onAccent": "#001B38",
+      "focus.ring": "#72A5E0",
+      "overlay.scrim": "#080F1CCC",
+      "accent.coral": "#72A5E0",
+      "accent.orange": "#FFD329",
+      "accent.lime": "#14243A",
+      "accent.lilac": "#9FC8F8",
       "illustration.skin": "#D59675",
-      "status.success.foreground": "#8EE2BD",
-      "status.success.surface": "#182B2A",
-      "status.warning.foreground": "#FFD28A",
-      "status.warning.surface": "#30291F",
-      "status.error.foreground": "#FFA6B0",
-      "status.error.surface": "#321F2A",
-      "status.info.foreground": "#A8C19C",
-      "status.info.surface": "#20362F",
-      "finance.goods": "#A8C19C",
-      "finance.earnings": "#9CD1A6",
-      "finance.pending": "#FFD28A",
-      "skeleton.base": "#26354D",
-      "skeleton.shimmer": "#34445D",
-      "footer.top": "#101B17",
-      "footer.bottom": "#182821",
-      "surface.hero": "#20362F",
-      "surface.hero-deep": "#29463B",
-      "illustration.heroSky": "#172721",
-      "illustration.heroGround": "#263D32",
-      "illustration.heroInk": "#F1E7D7",
-      "illustration.route": "#C4A96A",
-      "illustration.warmLight": "#E7BF73",
-      "illustration.paper": "#F5EEDD"
+      "status.success.foreground": "#86EFAC",
+      "status.success.surface": "#123321",
+      "status.warning.foreground": "#FCD34D",
+      "status.warning.surface": "#35270E",
+      "status.error.foreground": "#FCA5A5",
+      "status.error.surface": "#3B1922",
+      "status.info.foreground": "#93C5FD",
+      "status.info.surface": "#152D4A",
+      "finance.goods": "#9FC8F8",
+      "finance.earnings": "#86EFAC",
+      "finance.pending": "#FCD34D",
+      "skeleton.base": "#14243A",
+      "skeleton.shimmer": "#1A2B42",
+      "footer.top": "#0F1B2D",
+      "footer.bottom": "#080F1C",
+      "surface.hero": "#0F1B2D",
+      "surface.hero-deep": "#14243A",
+      "illustration.heroSky": "#14243A",
+      "illustration.heroGround": "#1A2B42",
+      "illustration.heroInk": "#F1F5F9",
+      "illustration.route": "#72A5E0",
+      "illustration.warmLight": "#FFD329",
+      "illustration.paper": "#F1F5F9"
     }
   },
   "typography": {
-    "displayFamily": "Fraunces",
-    "bodyFamily": "Manrope",
+    "displayFamily": "Manrope",
+    "bodyFamily": "Inter",
+    "monoFamily": "IBM Plex Mono",
     "heroDesktop": {
-      "min": 76,
-      "max": 156,
-      "weight": 700,
-      "lineHeight": 0.89
+      "min": 48,
+      "max": 56,
+      "weight": 800,
+      "lineHeight": 1.08
     },
     "heroMobile": {
-      "min": 48,
-      "max": 78,
-      "weight": 700,
-      "lineHeight": 0.96
+      "min": 32,
+      "max": 40,
+      "weight": 800,
+      "lineHeight": 1.2
     },
     "pageTitleDesktop": {
       "fontSize": 36,
       "weight": 700,
-      "lineHeight": 1.12
+      "lineHeight": 1.2
     },
     "pageTitleMobile": {
       "fontSize": 28,
       "weight": 700,
-      "lineHeight": 1.14
+      "lineHeight": 1.25
     },
     "sectionTitle": {
-      "fontSize": 28,
-      "weight": 700
+      "fontSize": 24,
+      "weight": 700,
+      "lineHeight": 1.3
     },
     "cardTitle": {
       "fontSize": 20,
-      "weight": 650
+      "weight": 700,
+      "lineHeight": 1.35
     },
     "bodyLarge": {
-      "fontSize": 18,
+      "fontSize": 16,
+      "weight": 400,
+      "lineHeight": 1.6
+    },
+    "body": {
+      "fontSize": 14,
       "weight": 400,
       "lineHeight": 1.55
     },
-    "body": {
-      "fontSize": 16,
+    "small": {
+      "fontSize": 13,
       "weight": 400,
       "lineHeight": 1.5
     },
-    "small": {
-      "fontSize": 14,
-      "weight": 450,
-      "lineHeight": 1.45
-    },
     "caption": {
       "fontSize": 12,
-      "weight": 450,
+      "weight": 400,
       "lineHeight": 1.4
     },
     "amount": {
@@ -326,26 +230,26 @@
   },
   "radius": {
     "xs": 6,
-    "sm": 10,
-    "md": 14,
-    "lg": 18,
-    "xl": 24,
-    "2xl": 32,
-    "pill": 9999
+    "sm": 8,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "2xl": 16,
+    "pill": 999
   },
   "components": {
     "button": {
-      "height": 52,
+      "height": 48,
       "radius": "md",
       "targetMin": 48
     },
     "input": {
-      "height": 56,
+      "height": 48,
       "radius": "md"
     },
     "card": {
       "radius": "lg",
-      "padding": 20
+      "padding": 24
     },
     "modal": {
       "radius": "xl"
@@ -354,8 +258,8 @@
       "radius": "xl"
     },
     "iconButton": {
-      "targetMin": 48,
-      "visualSize": 24
+      "targetMin": 44,
+      "visualSize": 20
     },
     "nav": {
       "desktopHeight": 72,
@@ -367,20 +271,20 @@
     "focusOutlinePx": 3
   },
   "motion": {
-    "instantMs": 100,
-    "tapMs": 160,
-    "fastMs": 220,
-    "normalMs": 300,
-    "successMs": 420,
-    "illustrationMs": 750,
-    "entranceStaggerMs": 90,
+    "instantMs": 120,
+    "tapMs": 120,
+    "fastMs": 160,
+    "normalMs": 200,
+    "successMs": 220,
+    "illustrationMs": 220,
+    "entranceStaggerMs": 0,
     "easingStandard": "cubic-bezier(0.2,0.8,0.2,1)",
     "easingExit": "cubic-bezier(0.4,0,1,1)",
-    "reducedMotion": "static state / opacity-only where safe, no loop or parallax"
+    "reducedMotion": "Disable decorative motion and use immediate state changes"
   },
   "breakpoints": {
-    "compactMax": 599,
-    "mediumMin": 600,
+    "compactMax": 767,
+    "mediumMin": 768,
     "mediumMax": 1023,
     "desktopMin": 1024,
     "wideMin": 1440
@@ -388,17 +292,22 @@
   "content": {
     "publicMaxWidth": 1280,
     "dashboardMaxWidth": 1560,
-    "mobileGutter": 20,
+    "mobileGutter": 16,
     "desktopGutter": 32,
-    "heroViewportMaxWidth": 1600
+    "heroViewportMaxWidth": 1440
   },
   "designRules": [
-    "Single canonical source translated to Flutter ThemeData/ThemeExtensions and CSS variables",
+    "One semantic token source generates equivalent CSS and Flutter colors",
     "Primitives not referenced directly in business screens; use semantic tokens",
-    "Accent colors are illustrative and require contrast checks before used as text",
+    "Light is the default; explicit light, dark and system choices persist",
+    "Use Manrope headings, Inter body and IBM Plex Mono identifiers",
+    "Use Phosphor exclusively, with filled active navigation and accessible control labels",
+    "Legacy accent aliases remain for compatibility, not as additional brand colors",
+    "Never represent demo financial previews as verified real transactions",
     "Never invert logo/illustrations for dark mode",
     "Typography and spacing adapt to OS text scaling",
     "Icons and images have reserved dimensions to prevent layout shift",
+    "Use visible labels, keyboard focus, readable status labels and reduced motion",
     "No hardcoded backend commission or delivery prices in tokens"
   ]
 }
