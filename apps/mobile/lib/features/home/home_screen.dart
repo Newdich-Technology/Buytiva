@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const BuytivaThemeModeMenu(),
           IconButton(
             onPressed: _signOut,
-            icon: const PhosphorIcon(PhosphorIcons.regular.signOut),
+            icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
             tooltip: 'Sign out',
           ),
         ],
@@ -125,18 +125,18 @@ class _HomeScreenState extends State<HomeScreen> {
           if (currentRole == 'CUSTOMER')
             FilledButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/shopping-lists'),
-              icon: const PhosphorIcon(PhosphorIcons.regular.shoppingCart),
+              icon: const PhosphorIcon(PhosphorIconsRegular.shoppingCart),
               label: const Text('Shopping lists'),
             ),
           if (roles.contains('CUSTOMER') || roles.contains('PROCURER'))
             OutlinedButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/messages'),
-              icon: const PhosphorIcon(PhosphorIcons.regular.chatCircle),
+              icon: const PhosphorIcon(PhosphorIconsRegular.chatCircle),
               label: const Text('Messages'),
             ),
           OutlinedButton.icon(
             onPressed: () => Navigator.pushNamed(context, '/security'),
-            icon: const PhosphorIcon(PhosphorIcons.regular.shieldCheck),
+            icon: const PhosphorIcon(PhosphorIconsRegular.shieldCheck),
             label: const Text('Security settings'),
           ),
         ],

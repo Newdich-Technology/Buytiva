@@ -28,7 +28,7 @@ class DemoShoppingListsScreen extends StatelessWidget {
           const DemoNotice(),
           FilledButton.icon(
             onPressed: () => createDemoList(context),
-            icon: const PhosphorIcon(PhosphorIcons.regular.plus),
+            icon: const PhosphorIcon(PhosphorIconsRegular.plus),
             label: const Text('New list'),
           ),
           for (final list in store.shoppingLists)
@@ -36,7 +36,7 @@ class DemoShoppingListsScreen extends StatelessWidget {
               child: ListTile(
                 title: Text(list.title),
                 subtitle: Text('${list.items.length} items · local draft'),
-                trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+                trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -109,7 +109,7 @@ class DemoShoppingListDetailScreen extends StatelessWidget {
               title: Text(list.items[index]),
               trailing: IconButton(
                 tooltip: 'Remove ${list.items[index]}',
-                icon: const PhosphorIcon(PhosphorIcons.regular.trash),
+                icon: const PhosphorIcon(PhosphorIconsRegular.trash),
                 onPressed: () => store.removeShoppingListItem(list, index),
               ),
             ),

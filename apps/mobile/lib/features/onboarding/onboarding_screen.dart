@@ -167,9 +167,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                                   padding: const EdgeInsets.all(5),
                                   child: ExcludeSemantics(
                                     child: PhosphorIcon([
-                                      PhosphorIcons.regular.clipboardText,
-                                      PhosphorIcons.regular.magnifyingGlass,
-                                      PhosphorIcons.regular.packageCheck,
+                                      PhosphorIconsRegular.clipboardText,
+                                      PhosphorIconsRegular.magnifyingGlass,
+                                      PhosphorIconsRegular.packageCheck,
                                     ][index], size: 28, color: Theme.of(context).colorScheme.primary),
                                   ),
                                 ),

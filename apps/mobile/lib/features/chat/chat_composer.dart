@@ -150,7 +150,7 @@ class _ChatComposerState extends State<ChatComposer> {
           ),
           trailing: IconButton(
             onPressed: widget.onReplyCancelled,
-            icon: const PhosphorIcon(PhosphorIcons.regular.x),
+            icon: const PhosphorIcon(PhosphorIconsRegular.x),
             tooltip: 'Cancel reply',
           ),
         ),
@@ -161,7 +161,7 @@ class _ChatComposerState extends State<ChatComposer> {
             children: [
               IconButton(
                 onPressed: _sending ? null : _sendImage,
-                icon: const PhosphorIcon(PhosphorIcons.regular.image),
+                icon: const PhosphorIcon(PhosphorIconsRegular.image),
                 tooltip: 'Attach image',
               ),
               Expanded(
@@ -179,7 +179,7 @@ class _ChatComposerState extends State<ChatComposer> {
               ),
               IconButton(
                 onPressed: _sending ? null : _sendText,
-                icon: const PhosphorIcon(PhosphorIcons.regular.paperPlaneRight),
+                icon: const PhosphorIcon(PhosphorIconsRegular.paperPlaneRight),
                 tooltip: 'Send message',
               ),
             ],

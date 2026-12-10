@@ -82,7 +82,7 @@ class _ProcurerApplicationsScreenState
         IconButton(
           onPressed: _busy ? null : _loadApplications,
           tooltip: 'Refresh applications',
-          icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
+          icon: const PhosphorIcon(PhosphorIconsRegular.arrowsClockwise),
         ),
       ],
     ),
@@ -128,7 +128,7 @@ class _ProcurerApplicationsScreenState
               subtitle: Text(
                 '${application['publicReference']} · ${application['status']}',
               ),
-              trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+              trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
               onTap: _busy
                   ? null
                   : () => Navigator.push<void>(

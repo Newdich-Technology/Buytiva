@@ -107,7 +107,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
     appBar: AppBar(title: const Text('Shopping lists')),
     floatingActionButton: FloatingActionButton.extended(
       onPressed: _busy ? null : _create,
-      icon: const PhosphorIcon(PhosphorIcons.regular.plus),
+      icon: const PhosphorIcon(PhosphorIconsRegular.plus),
       label: const Text('New list'),
     ),
     body: RefreshIndicator(
@@ -141,7 +141,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
                 children: [
                   ExcludeSemantics(
                     child: PhosphorIcon(
-                      PhosphorIcons.duotone.shoppingCart,
+                      PhosphorIconsDuotone.shoppingCart,
                       size: 48,
                     ),
                   ),
@@ -158,7 +158,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
                 subtitle: Text(
                   '${list['status']} · ${(list['items'] as List<dynamic>? ?? []).length} items',
                 ),
-                trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+                trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
                 onTap: _busy ? null : () => _open(list),
               ),
             ),

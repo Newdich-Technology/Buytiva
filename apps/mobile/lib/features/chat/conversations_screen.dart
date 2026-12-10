@@ -155,7 +155,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                                 '${request['status']} · ${_formatDate(request['createdAt'])}',
                               ),
                               trailing: const PhosphorIcon(
-                                PhosphorIcons.regular.chatCircle,
+                                PhosphorIconsRegular.chatCircle,
                               ),
                               onTap: () => _start(request['id'] as String),
                             ),
@@ -192,7 +192,7 @@ class _ConversationTile extends StatelessWidget {
         ),
         title: Text(name),
         subtitle: Text(preview, maxLines: 1, overflow: TextOverflow.ellipsis),
-        trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+        trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
         onTap: onTap,
       ),
     );
@@ -211,7 +211,7 @@ class _ErrorCard extends StatelessWidget {
       title: Text(message),
       trailing: IconButton(
         onPressed: onRetry,
-        icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
+        icon: const PhosphorIcon(PhosphorIconsRegular.arrowsClockwise),
         tooltip: 'Retry',
       ),
     ),
