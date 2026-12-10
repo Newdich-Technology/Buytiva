@@ -12,7 +12,7 @@ export function saveThemePreference(storage: ThemeStorage, mode: ThemeMode): voi
 	storage.setItem(THEME_PREFERENCE_STORAGE_KEY, mode);
 }
 
-export function resolveThemePreference(mode: ThemeMode, systemPrefersDark: boolean): ThemePreference {
+export function resolveThemePreference(mode: ThemeMode, systemPrefersDark: boolean): 'light' | 'dark' {
 	if (mode !== 'system') return mode;
 	return systemPrefersDark ? 'dark' : 'light';
 }

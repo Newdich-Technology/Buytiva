@@ -51,7 +51,7 @@ class DemoCoverageScreen extends StatelessWidget {
             ),
           FilledButton.icon(
             onPressed: () => addDemoServiceArea(context),
-            icon: const PhosphorIcon(PhosphorIcons.regular.plus),
+            icon: const PhosphorIcon(PhosphorIconsRegular.plus),
             label: const Text('Add sample area'),
           ),
         ],
