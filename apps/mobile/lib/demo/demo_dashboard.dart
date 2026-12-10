@@ -53,7 +53,7 @@ class DemoDashboard extends StatelessWidget {
           IconButton(
             tooltip: 'Sign out of demo',
             onPressed: store.signOutDemoUser,
-            icon: const PhosphorIcon(PhosphorIcons.regular.signOut),
+            icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
           ),
         ],
       ),
@@ -71,37 +71,37 @@ class DemoDashboard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ListTile(
-            leading: const PhosphorIcon(PhosphorIcons.regular.package),
+            leading: const PhosphorIcon(PhosphorIconsRegular.package),
             title: const Text('Orders'),
             subtitle: Text('${store.orders.length} simulated orders'),
-            trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+            trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
             onTap: () =>
                 openDemoScreen(context, DemoOrdersScreen(store: store)),
           ),
           if (role == DemoRole.customer)
             ListTile(
-              leading: const PhosphorIcon(PhosphorIcons.regular.shoppingCart),
+              leading: const PhosphorIcon(PhosphorIconsRegular.shoppingCart),
               title: const Text('Shopping lists'),
               subtitle: Text('${store.shoppingLists.length} local lists'),
-              trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+              trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
               onTap: () => openDemoScreen(
                 context,
                 DemoShoppingListsScreen(store: store),
               ),
             ),
           ListTile(
-            leading: const PhosphorIcon(PhosphorIcons.regular.chatCircleDots),
+            leading: const PhosphorIcon(PhosphorIconsRegular.chatCircleDots),
             title: const Text('Messages'),
             subtitle: const Text('Local sample conversation'),
-            trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+            trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
             onTap: () =>
                 openDemoScreen(context, DemoConversationScreen(store: store)),
           ),
           ListTile(
-            leading: const PhosphorIcon(PhosphorIcons.regular.headset),
+            leading: const PhosphorIcon(PhosphorIconsRegular.headset),
             title: const Text('Support'),
             subtitle: const Text('Local sample help desk'),
-            trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+            trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
             onTap: () => openDemoScreen(
               context,
               DemoConversationScreen(store: store, support: true),
@@ -111,38 +111,38 @@ class DemoDashboard extends StatelessWidget {
             DemoAdminControls(store: store),
           if (role == DemoRole.procurer)
             ListTile(
-              leading: const PhosphorIcon(PhosphorIcons.regular.mapTrifold),
+              leading: const PhosphorIcon(PhosphorIconsRegular.mapTrifold),
               title: const Text('Coverage & availability'),
               subtitle: const Text('Manage sample service areas'),
-              trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+              trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
               onTap: () =>
                   openDemoScreen(context, DemoCoverageScreen(store: store)),
             ),
           if (role != DemoRole.superadmin)
             ListTile(
-              leading: const PhosphorIcon(PhosphorIcons.regular.bell),
+              leading: const PhosphorIcon(PhosphorIconsRegular.bell),
               title: const Text('Notifications'),
               subtitle: const Text('Sample updates'),
-              trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+              trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
               onTap: () => openDemoScreen(
                 context,
                 DemoNotificationsScreen(store: store, role: role),
               ),
             ),
           ListTile(
-            leading: const PhosphorIcon(PhosphorIcons.regular.userCircle),
+            leading: const PhosphorIcon(PhosphorIconsRegular.userCircle),
             title: Text(
               role == DemoRole.customer ? 'Profile & address' : 'Profile',
             ),
             subtitle: const Text('Fictional local details'),
-            trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+            trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
             onTap: () => openDemoScreen(
               context,
               DemoProfileScreen(store: store, role: role),
             ),
           ),
           const ListTile(
-            leading: PhosphorIcon(PhosphorIcons.regular.lock),
+            leading: PhosphorIcon(PhosphorIconsRegular.lock),
             title: Text('Payments and financial actions unavailable'),
             subtitle: Text(
               'No payment, refund, payout or pricing policy is simulated.',
@@ -150,7 +150,7 @@ class DemoDashboard extends StatelessWidget {
           ),
           OutlinedButton.icon(
             onPressed: () => confirmDemoReset(context),
-            icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
+            icon: const PhosphorIcon(PhosphorIconsRegular.arrowsClockwise),
             label: const Text('Reset demo data'),
           ),
         ],

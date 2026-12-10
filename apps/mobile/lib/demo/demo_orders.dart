@@ -22,7 +22,7 @@ class DemoOrdersScreen extends StatelessWidget {
               child: ListTile(
                 title: Text(order.title),
                 subtitle: Text('${order.reference} · ${order.status}'),
-                trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+                trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -75,7 +75,7 @@ class DemoOrderDetailScreen extends StatelessWidget {
                 selected: status == order.status,
                 trailing: status == order.status
                     ? const PhosphorIcon(
-                        PhosphorIcons.fill.checkCircle,
+                        PhosphorIconsFill.checkCircle,
                         semanticLabel: 'Current status',
                       )
                     : null,

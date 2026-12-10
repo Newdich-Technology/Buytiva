@@ -80,7 +80,7 @@ class ShoppingListDetailsContent extends StatelessWidget {
             if (isDraft) ...[
               OutlinedButton.icon(
                 onPressed: busy ? null : onAddItem,
-                icon: const PhosphorIcon(PhosphorIcons.regular.plus),
+                icon: const PhosphorIcon(PhosphorIconsRegular.plus),
                 label: const Text('Add item'),
               ),
               FilledButton(

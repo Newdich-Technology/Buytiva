@@ -203,7 +203,7 @@ class _AdminAdministratorsScreenState extends State<AdminAdministratorsScreen> {
         IconButton(
           onPressed: _busy ? null : _load,
           tooltip: 'Refresh staff',
-          icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
+          icon: const PhosphorIcon(PhosphorIconsRegular.arrowsClockwise),
         ),
       ],
     ),
