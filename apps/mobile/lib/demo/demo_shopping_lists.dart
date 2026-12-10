@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'demo_common.dart';
 import 'demo_store.dart';
@@ -27,7 +28,7 @@ class DemoShoppingListsScreen extends StatelessWidget {
           const DemoNotice(),
           FilledButton.icon(
             onPressed: () => createDemoList(context),
-            icon: const Icon(Icons.add),
+            icon: const PhosphorIcon(PhosphorIcons.regular.plus),
             label: const Text('New list'),
           ),
           for (final list in store.shoppingLists)
@@ -35,7 +36,7 @@ class DemoShoppingListsScreen extends StatelessWidget {
               child: ListTile(
                 title: Text(list.title),
                 subtitle: Text('${list.items.length} items · local draft'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -108,7 +109,7 @@ class DemoShoppingListDetailScreen extends StatelessWidget {
               title: Text(list.items[index]),
               trailing: IconButton(
                 tooltip: 'Remove ${list.items[index]}',
-                icon: const Icon(Icons.delete_outline),
+                icon: const PhosphorIcon(PhosphorIcons.regular.trash),
                 onPressed: () => store.removeShoppingListItem(list, index),
               ),
             ),

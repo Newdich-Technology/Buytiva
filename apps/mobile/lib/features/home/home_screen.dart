@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import '../auth/auth_repository.dart';
-import '../../core/design_system/theme_mode_controller.dart';
+import '../../core/design_system/theme_mode_menu.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -55,22 +56,10 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Buytiva'),
         actions: [
-          PopupMenuButton<ThemeMode>(
-            tooltip: 'Choose theme',
-            icon: const Icon(Icons.brightness_6_outlined),
-            onSelected: BuytivaThemeModeController.set,
-            itemBuilder: (context) => const [
-              PopupMenuItem(
-                value: ThemeMode.system,
-                child: Text('System theme'),
-              ),
-              PopupMenuItem(value: ThemeMode.light, child: Text('Light theme')),
-              PopupMenuItem(value: ThemeMode.dark, child: Text('Dark theme')),
-            ],
-          ),
+          const BuytivaThemeModeMenu(),
           IconButton(
             onPressed: _signOut,
-            icon: const Icon(Icons.logout),
+            icon: const PhosphorIcon(PhosphorIcons.regular.signOut),
             tooltip: 'Sign out',
           ),
         ],
@@ -136,18 +125,18 @@ class _HomeScreenState extends State<HomeScreen> {
           if (currentRole == 'CUSTOMER')
             FilledButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/shopping-lists'),
-              icon: const Icon(Icons.shopping_basket_outlined),
+              icon: const PhosphorIcon(PhosphorIcons.regular.shoppingCart),
               label: const Text('Shopping lists'),
             ),
           if (roles.contains('CUSTOMER') || roles.contains('PROCURER'))
             OutlinedButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/messages'),
-              icon: const Icon(Icons.chat_bubble_outline),
+              icon: const PhosphorIcon(PhosphorIcons.regular.chatCircle),
               label: const Text('Messages'),
             ),
           OutlinedButton.icon(
             onPressed: () => Navigator.pushNamed(context, '/security'),
-            icon: const Icon(Icons.security),
+            icon: const PhosphorIcon(PhosphorIcons.regular.shieldCheck),
             label: const Text('Security settings'),
           ),
         ],

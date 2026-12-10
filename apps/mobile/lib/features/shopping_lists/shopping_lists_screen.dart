@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import 'shopping_list_cache_store.dart';
@@ -106,7 +107,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
     appBar: AppBar(title: const Text('Shopping lists')),
     floatingActionButton: FloatingActionButton.extended(
       onPressed: _busy ? null : _create,
-      icon: const Icon(Icons.add),
+      icon: const PhosphorIcon(PhosphorIcons.regular.plus),
       label: const Text('New list'),
     ),
     body: RefreshIndicator(
@@ -139,7 +140,10 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
               child: Column(
                 children: [
                   ExcludeSemantics(
-                    child: Icon(Icons.shopping_basket_outlined, size: 48),
+                    child: PhosphorIcon(
+                      PhosphorIcons.duotone.shoppingCart,
+                      size: 48,
+                    ),
                   ),
                   SizedBox(height: 12),
                   Text('No shopping lists yet'),
@@ -154,7 +158,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
                 subtitle: Text(
                   '${list['status']} · ${(list['items'] as List<dynamic>? ?? []).length} items',
                 ),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
                 onTap: _busy ? null : () => _open(list),
               ),
             ),

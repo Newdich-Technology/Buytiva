@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'shopping_list_price.dart';
 
@@ -79,7 +80,7 @@ class ShoppingListDetailsContent extends StatelessWidget {
             if (isDraft) ...[
               OutlinedButton.icon(
                 onPressed: busy ? null : onAddItem,
-                icon: const Icon(Icons.add),
+                icon: const PhosphorIcon(PhosphorIcons.regular.plus),
                 label: const Text('Add item'),
               ),
               FilledButton(

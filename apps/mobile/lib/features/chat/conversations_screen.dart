@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import 'chat_provider.dart';
@@ -153,7 +154,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                               subtitle: Text(
                                 '${request['status']} · ${_formatDate(request['createdAt'])}',
                               ),
-                              trailing: const Icon(Icons.chat_outlined),
+                              trailing: const PhosphorIcon(
+                                PhosphorIcons.regular.chatCircle,
+                              ),
                               onTap: () => _start(request['id'] as String),
                             ),
                           ),
@@ -189,7 +192,7 @@ class _ConversationTile extends StatelessWidget {
         ),
         title: Text(name),
         subtitle: Text(preview, maxLines: 1, overflow: TextOverflow.ellipsis),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
         onTap: onTap,
       ),
     );
@@ -208,7 +211,7 @@ class _ErrorCard extends StatelessWidget {
       title: Text(message),
       trailing: IconButton(
         onPressed: onRetry,
-        icon: const Icon(Icons.refresh),
+        icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
         tooltip: 'Retry',
       ),
     ),

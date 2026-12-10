@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
+import '../core/design_system/theme_mode_controller.dart';
+import '../core/design_system/theme_mode_menu.dart';
 import 'demo_dashboard.dart';
 import 'demo_store.dart';
 
@@ -21,16 +23,22 @@ class _DemoAppState extends State<DemoApp> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Buytiva Demo',
-    theme: buildBuytivaTheme(),
-    home: ListenableBuilder(
-      listenable: store,
-      builder: (context, _) => store.role == null
-          ? DemoLoginScreen(store: store)
-          : DemoDashboard(store: store),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      ValueListenableBuilder<ThemeMode>(
+        valueListenable: BuytivaThemeModeController.mode,
+        builder: (context, themeMode, _) => MaterialApp(
+          title: 'Buytiva Demo',
+          theme: buildBuytivaTheme(),
+          darkTheme: buildBuytivaDarkTheme(),
+          themeMode: themeMode,
+          home: ListenableBuilder(
+            listenable: store,
+            builder: (context, _) => store.role == null
+                ? DemoLoginScreen(store: store)
+                : DemoDashboard(store: store),
+          ),
+        ),
+      );
 }
 
 class DemoLoginScreen extends StatefulWidget {
@@ -72,7 +80,10 @@ class _DemoLoginScreenState extends State<DemoLoginScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Buytiva · DEMO')),
+    appBar: AppBar(
+      title: const Text('Buytiva · DEMO'),
+      actions: const [BuytivaThemeModeMenu()],
+    ),
     body: Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),

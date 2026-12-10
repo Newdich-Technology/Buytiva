@@ -1,4 +1,21 @@
 <script lang="ts">
+	import {
+		BellIcon,
+		ChartLineUpIcon,
+		ChatCircleDotsIcon,
+		ClipboardTextIcon,
+		HeadsetIcon,
+		ListIcon,
+		MapPinIcon,
+		MagnifyingGlassIcon,
+		PackageIcon,
+		ShieldCheckIcon,
+		ShoppingCartIcon,
+		UserCircleIcon,
+		UsersIcon,
+		WalletIcon,
+		XIcon
+	} from 'phosphor-svelte';
 	import ThemeToggle from '../components/design/ThemeToggle.svelte';
 	import { createDemoData, demoNavigation } from './fixtures';
 	import DemoOverview from './DemoOverview.svelte';
@@ -20,6 +37,22 @@
 	let content: HTMLElement;
 	let toggle: HTMLButtonElement;
 	let links = $derived(demoNavigation[account.role]);
+	const navigationIcons = {
+		overview: ChartLineUpIcon,
+		lists: ShoppingCartIcon,
+		discovery: MagnifyingGlassIcon,
+		quotations: ClipboardTextIcon,
+		orders: PackageIcon,
+		messages: ChatCircleDotsIcon,
+		support: HeadsetIcon,
+		coverage: MapPinIcon,
+		applications: ShieldCheckIcon,
+		staff: UsersIcon,
+		audit: ClipboardTextIcon,
+		profile: UserCircleIcon,
+		notifications: BellIcon,
+		earnings: WalletIcon
+	};
 	function changed(message: string) { notice = message; }
 	function navigate(next: DemoSection) {
 		if (!links.some((link) => link.id === next)) return;
@@ -34,12 +67,22 @@
 <div class="demo-shell">
 	<header class="demo-mobile-header">
 		<a href="/demo" class="demo-wordmark">buytiva<span>.</span></a>
-		<button bind:this={toggle} aria-expanded={menuOpen} aria-controls="demo-navigation" onclick={() => menuOpen = !menuOpen}>{menuOpen ? 'Close menu' : 'Menu'}</button>
+		<button bind:this={toggle} aria-label={menuOpen ? 'Close demo navigation' : 'Open demo navigation'} aria-expanded={menuOpen} aria-controls="demo-navigation" onclick={() => menuOpen = !menuOpen}>
+			{#if menuOpen}<XIcon size={20} aria-hidden="true" />{:else}<ListIcon size={20} aria-hidden="true" />{/if}
+			<span class="sr-only">{menuOpen ? 'Close menu' : 'Menu'}</span>
+		</button>
 	</header>
 	<aside class="demo-sidebar" class:open={menuOpen}>
 		<a class="demo-wordmark" href="/demo">buytiva<span>.</span></a><p class="demo-eyebrow">{account.title} workspace</p>
 		<nav id="demo-navigation" aria-label="Demo workspace">
-			{#each links as link}<button aria-current={section === link.id ? 'page' : undefined} onclick={() => navigate(link.id)}>{link.label}{#if link.id === 'notifications'}<span aria-hidden="true">{workspace.notifications.filter((note) => !note.read).length}</span>{/if}</button>{/each}
+			{#each links as link}
+				{@const Icon = navigationIcons[link.id]}
+				<button aria-current={section === link.id ? 'page' : undefined} onclick={() => navigate(link.id)}>
+					<Icon size={20} weight={section === link.id ? 'fill' : 'regular'} aria-hidden="true" />
+					<span class="nav-label">{link.label}</span>
+					{#if link.id === 'notifications'}<span class="nav-count" aria-label={`${workspace.notifications.filter((note) => !note.read).length} unread`}>{workspace.notifications.filter((note) => !note.read).length}</span>{/if}
+				</button>
+			{/each}
 		</nav>
 		<div class="demo-sidebar-footer"><ThemeToggle /><button onclick={onlogout}>Switch account / sign out</button><a href="/">Back to website</a></div>
 	</aside>

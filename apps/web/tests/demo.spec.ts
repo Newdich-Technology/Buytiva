@@ -8,7 +8,7 @@ async function login(page: Page, role = 'Customer') {
 }
 
 async function navigate(page: Page, section: string) {
-	const toggle = page.getByRole('button', { name: 'Menu', exact: true });
+	const toggle = page.getByRole('button', { name: 'Open demo navigation', exact: true });
 	if (await toggle.isVisible()) await toggle.click();
 	await page.getByRole('navigation', { name: 'Demo workspace' }).getByRole('button', { name: section, exact: true }).click();
 }

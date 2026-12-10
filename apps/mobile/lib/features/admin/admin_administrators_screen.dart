@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import '../../core/network/api_error.dart';
@@ -202,7 +203,7 @@ class _AdminAdministratorsScreenState extends State<AdminAdministratorsScreen> {
         IconButton(
           onPressed: _busy ? null : _load,
           tooltip: 'Refresh staff',
-          icon: const Icon(Icons.refresh),
+          icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
         ),
       ],
     ),

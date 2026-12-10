@@ -42,7 +42,7 @@ Android may reject an update over a demo signed with a different debug key.
 Do not remove an existing app unless you understand that its local data may be
 lost.
 
-The workflow uses Flutter 3.38.9 and Java 17 with the PR #33 Android scaffold.
+The workflow uses Flutter 3.50.1 and Java 17 with the Android scaffold.
 To build locally with that toolchain:
 `flutter build apk --debug --dart-define=DEMO_MODE=true`.
 To validate: `flutter analyze --no-fatal-infos`, `flutter test`, and

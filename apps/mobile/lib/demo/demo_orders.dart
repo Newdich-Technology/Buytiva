@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'demo_common.dart';
 import 'demo_store.dart';
@@ -21,7 +22,7 @@ class DemoOrdersScreen extends StatelessWidget {
               child: ListTile(
                 title: Text(order.title),
                 subtitle: Text('${order.reference} · ${order.status}'),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -73,7 +74,10 @@ class DemoOrderDetailScreen extends StatelessWidget {
                 title: Text(status),
                 selected: status == order.status,
                 trailing: status == order.status
-                    ? const Icon(Icons.check, semanticLabel: 'Current status')
+                    ? const PhosphorIcon(
+                        PhosphorIcons.fill.checkCircle,
+                        semanticLabel: 'Current status',
+                      )
                     : null,
                 onTap: () => store.setOrderStatus(order, status),
               ),

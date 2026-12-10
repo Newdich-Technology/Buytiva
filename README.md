@@ -86,8 +86,9 @@ These checks do not establish production/backend readiness.
 ## Current verified behavior
 
 - Fastify serves GET /api/v1/health and returns a successful status response.
-- The web app renders the procurement landing page with BUYTIVA branding.
-- The Flutter app renders the procurement entry screen with the existing green Material 3 theme.
+- The web and Flutter apps use the shared Buytiva blue/yellow design tokens and support persisted light, dark and system appearance preferences.
+- The offline web and Android demo provide fictional sample workspaces for customer, procurer, admin and super-admin roles; demo edits do not affect backend data.
+- The Flutter app retains the authenticated procurement workflows; no backend behavior was changed as part of the frontend demo work.
 - Customer shopping lists persist through the authenticated API on web and mobile. Messaging persists text, replies, timestamps and attachment metadata in PostgreSQL, uses short-lived Socket.IO tickets for live updates, and keeps a bounded client cache (web localStorage; mobile secure storage).
 - Message images are stored on the API host filesystem and are inaccessible after 14 days; a scheduled cleanup removes expired files while retaining message metadata.
 - A generated Prisma baseline migration creates the current schema on fresh databases. `pnpm db:migrate:deploy` is used for clean deployments and CI.
@@ -124,7 +125,7 @@ cd apps/mobile
 flutter pub get
 ```
 
-Pass `--dart-define=API_BASE_URL=https://<your-api-origin>` to `flutter run` or `flutter build apk`. Android CI always runs Flutter analysis and tests. The APK artifact is optional: CI skips its build and upload when the repository variable `API_BASE_URL` is unset, and rejects it if configured with a non-HTTPS URL or a path/query/fragment. Configure the public HTTPS API origin to produce the artifact; no placeholder URL or nonfunctional APK is generated. The uploaded release APK is unsigned; production signing is not configured.
+Pass `--dart-define=API_BASE_URL=https://<your-api-origin>` to run the authenticated application against a deployed API. Android CI always runs Flutter analysis and tests; its API-connected release APK is optional and is skipped when the repository variable `API_BASE_URL` is unset. The separate **Android demo APK** workflow builds an offline, debug-signed APK without backend credentials; see the download steps above and [mobile demo instructions](apps/mobile/README.md). Production signing is not configured.
 
 ## Messaging media storage
 

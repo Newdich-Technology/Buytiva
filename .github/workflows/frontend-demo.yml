@@ -5,7 +5,7 @@ on:
   pull_request:
     paths: ['apps/web/**', '.github/workflows/frontend-demo.yml', 'pnpm-lock.yaml']
   push:
-    branches: [main, oyinlola-tech-buytiva-roadmap-implementation]
+    branches: [main, oyinlola-tech-buytiva-roadmap-implementation, frontend/design-system-demo-release]
     paths: ['apps/web/**', '.github/workflows/frontend-demo.yml', 'pnpm-lock.yaml']
 
 permissions:

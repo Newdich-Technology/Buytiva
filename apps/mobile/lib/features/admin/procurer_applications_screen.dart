@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import '../../core/network/api_error.dart';
@@ -81,7 +82,7 @@ class _ProcurerApplicationsScreenState
         IconButton(
           onPressed: _busy ? null : _loadApplications,
           tooltip: 'Refresh applications',
-          icon: const Icon(Icons.refresh),
+          icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
         ),
       ],
     ),
@@ -127,7 +128,7 @@ class _ProcurerApplicationsScreenState
               subtitle: Text(
                 '${application['publicReference']} · ${application['status']}',
               ),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
               onTap: _busy
                   ? null
                   : () => Navigator.push<void>(

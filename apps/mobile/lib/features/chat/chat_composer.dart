@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../core/network/api_error.dart';
 import 'chat_repository.dart';
@@ -149,7 +150,7 @@ class _ChatComposerState extends State<ChatComposer> {
           ),
           trailing: IconButton(
             onPressed: widget.onReplyCancelled,
-            icon: const Icon(Icons.close),
+            icon: const PhosphorIcon(PhosphorIcons.regular.x),
             tooltip: 'Cancel reply',
           ),
         ),
@@ -160,7 +161,7 @@ class _ChatComposerState extends State<ChatComposer> {
             children: [
               IconButton(
                 onPressed: _sending ? null : _sendImage,
-                icon: const Icon(Icons.image_outlined),
+                icon: const PhosphorIcon(PhosphorIcons.regular.image),
                 tooltip: 'Attach image',
               ),
               Expanded(
@@ -178,7 +179,7 @@ class _ChatComposerState extends State<ChatComposer> {
               ),
               IconButton(
                 onPressed: _sending ? null : _sendText,
-                icon: const Icon(Icons.send),
+                icon: const PhosphorIcon(PhosphorIcons.regular.paperPlaneRight),
                 tooltip: 'Send message',
               ),
             ],
