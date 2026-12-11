@@ -72,12 +72,12 @@ test('global skip link reaches page content', async ({ page }) => {
 test('theme color follows the selected mode', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('.theme-toggle')).toHaveAttribute('data-theme-ready', 'true');
-	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F2E8D8');
+	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F8FAFC');
 	await page.locator('.theme-toggle').click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#172721');
+	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#080F1C');
 	await page.goto('/login');
-	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#101827');
+	await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#080F1C');
 });
 
 test('coverage route remains visible when motion is reduced', async ({ page }) => {
