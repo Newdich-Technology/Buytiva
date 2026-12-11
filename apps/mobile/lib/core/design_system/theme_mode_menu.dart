@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import 'theme_mode_controller.dart';
 
@@ -21,7 +21,7 @@ class BuytivaThemeModeMenu extends StatelessWidget {
       onSelected: (value) async {
         await BuytivaThemeModeController.set(value);
       },
-      icon: PhosphorIcon(icon, semanticLabel: 'Appearance'),
+      icon: Icon(icon, semanticLabel: 'Appearance'),
       itemBuilder: (context) => const [
         PopupMenuItem(
           value: ThemeMode.light,

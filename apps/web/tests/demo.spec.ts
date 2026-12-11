@@ -169,10 +169,10 @@ test('discovery filtering, non-payable quotes, dark theme and large text work on
 	await expect(page.getByRole('button', { name: 'Selected for preview' })).toBeVisible();
 	await navigate(page, 'Quotations');
 	await expect(page.getByRole('button', { name: 'Accept & pay unavailable' })).toBeDisabled();
-	await page.getByRole('button', { name: 'Menu', exact: true }).click();
+	await page.getByRole('button', { name: 'Open demo navigation', exact: true }).click();
 	await page.locator('.theme-toggle').click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-	await page.getByRole('button', { name: 'Close menu' }).click();
+	await page.getByRole('button', { name: 'Close demo navigation', exact: true }).click();
 	await page.addStyleTag({ content: 'html { font-size: 200%; }' });
 	const size = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: innerWidth }));
 	expect(size.document).toBeLessThanOrEqual(size.viewport);

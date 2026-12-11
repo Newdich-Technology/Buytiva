@@ -77,10 +77,10 @@
 		<nav id="demo-navigation" aria-label="Demo workspace">
 			{#each links as link}
 				{@const Icon = navigationIcons[link.id]}
-				<button aria-current={section === link.id ? 'page' : undefined} onclick={() => navigate(link.id)}>
+				<button aria-current={section === link.id ? 'page' : undefined} aria-description={link.id === 'notifications' ? `${workspace.notifications.filter((note) => !note.read).length} unread` : undefined} onclick={() => navigate(link.id)}>
 					<Icon size={20} weight={section === link.id ? 'fill' : 'regular'} aria-hidden="true" />
 					<span class="nav-label">{link.label}</span>
-					{#if link.id === 'notifications'}<span class="nav-count" aria-label={`${workspace.notifications.filter((note) => !note.read).length} unread`}>{workspace.notifications.filter((note) => !note.read).length}</span>{/if}
+					{#if link.id === 'notifications'}<span class="nav-count" aria-hidden="true">{workspace.notifications.filter((note) => !note.read).length}</span>{/if}
 				</button>
 			{/each}
 		</nav>

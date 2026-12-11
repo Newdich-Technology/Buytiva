@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import 'demo_common.dart';
 import 'demo_store.dart';
@@ -28,7 +28,7 @@ class DemoShoppingListsScreen extends StatelessWidget {
           const DemoNotice(),
           FilledButton.icon(
             onPressed: () => createDemoList(context),
-            icon: const PhosphorIcon(PhosphorIconsRegular.plus),
+            icon: const Icon(PhosphorIconsRegular.plus),
             label: const Text('New list'),
           ),
           for (final list in store.shoppingLists)
@@ -36,7 +36,7 @@ class DemoShoppingListsScreen extends StatelessWidget {
               child: ListTile(
                 title: Text(list.title),
                 subtitle: Text('${list.items.length} items · local draft'),
-                trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
+                trailing: const Icon(PhosphorIconsRegular.caretRight),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -109,7 +109,7 @@ class DemoShoppingListDetailScreen extends StatelessWidget {
               title: Text(list.items[index]),
               trailing: IconButton(
                 tooltip: 'Remove ${list.items[index]}',
-                icon: const PhosphorIcon(PhosphorIconsRegular.trash),
+                icon: const Icon(PhosphorIconsRegular.trash),
                 onPressed: () => store.removeShoppingListItem(list, index),
               ),
             ),

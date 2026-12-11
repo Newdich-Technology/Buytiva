@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import '../../core/network/api_error.dart';
 import 'chat_repository.dart';
@@ -150,7 +150,7 @@ class _ChatComposerState extends State<ChatComposer> {
           ),
           trailing: IconButton(
             onPressed: widget.onReplyCancelled,
-            icon: const PhosphorIcon(PhosphorIconsRegular.x),
+            icon: const Icon(PhosphorIconsRegular.x),
             tooltip: 'Cancel reply',
           ),
         ),
@@ -161,7 +161,7 @@ class _ChatComposerState extends State<ChatComposer> {
             children: [
               IconButton(
                 onPressed: _sending ? null : _sendImage,
-                icon: const PhosphorIcon(PhosphorIconsRegular.image),
+                icon: const Icon(PhosphorIconsRegular.image),
                 tooltip: 'Attach image',
               ),
               Expanded(
@@ -179,7 +179,7 @@ class _ChatComposerState extends State<ChatComposer> {
               ),
               IconButton(
                 onPressed: _sending ? null : _sendText,
-                icon: const PhosphorIcon(PhosphorIconsRegular.paperPlaneRight),
+                icon: const Icon(PhosphorIconsRegular.paperPlaneRight),
                 tooltip: 'Send message',
               ),
             ],

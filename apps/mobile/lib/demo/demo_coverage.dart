@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import 'demo_common.dart';
 import 'demo_store.dart';
@@ -51,7 +51,7 @@ class DemoCoverageScreen extends StatelessWidget {
             ),
           FilledButton.icon(
             onPressed: () => addDemoServiceArea(context),
-            icon: const PhosphorIcon(PhosphorIconsRegular.plus),
+            icon: const Icon(PhosphorIconsRegular.plus),
             label: const Text('Add sample area'),
           ),
         ],
