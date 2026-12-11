@@ -169,7 +169,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                                     child: PhosphorIcon([
                                       PhosphorIconsRegular.clipboardText,
                                       PhosphorIconsRegular.magnifyingGlass,
-                                      PhosphorIconsRegular.packageCheck,
+                                      PhosphorIconsRegular.checkCircle,
                                     ][index], size: 28, color: Theme.of(context).colorScheme.primary),
                                   ),
                                 ),
