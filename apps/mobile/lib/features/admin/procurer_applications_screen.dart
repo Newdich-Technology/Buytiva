@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import '../../core/network/api_error.dart';
@@ -82,7 +82,7 @@ class _ProcurerApplicationsScreenState
         IconButton(
           onPressed: _busy ? null : _loadApplications,
           tooltip: 'Refresh applications',
-          icon: const PhosphorIcon(PhosphorIcons.regular.arrowsClockwise),
+          icon: const Icon(PhosphorIconsRegular.arrowsClockwise),
         ),
       ],
     ),
@@ -128,7 +128,7 @@ class _ProcurerApplicationsScreenState
               subtitle: Text(
                 '${application['publicReference']} · ${application['status']}',
               ),
-              trailing: const PhosphorIcon(PhosphorIcons.regular.caretRight),
+              trailing: const Icon(PhosphorIconsRegular.caretRight),
               onTap: _busy
                   ? null
                   : () => Navigator.push<void>(

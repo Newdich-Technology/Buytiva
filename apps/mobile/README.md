@@ -42,7 +42,10 @@ Android may reject an update over a demo signed with a different debug key.
 Do not remove an existing app unless you understand that its local data may be
 lost.
 
-The workflow uses Flutter 3.50.1 and Java 17 with the Android scaffold.
+The workflow uses Flutter 3.50.1 and Java 17 with Gradle 9.3.1,
+Android Gradle Plugin 9.1.1 and Kotlin 2.4.10 in the Android scaffold.
+The app uses pinned Phosphor Flutter 2.1.0 fonts with local `IconData` constants
+because that package's icon classes are incompatible with Flutter 3.44 and later.
 To build locally with that toolchain:
 `flutter build apk --debug --dart-define=DEMO_MODE=true`.
 To validate: `flutter analyze --no-fatal-infos`, `flutter test`, and

@@ -44,6 +44,32 @@ const server = createServer(async (request, response) => {
 		return send(200, { reset: true });
 	}
 	if (!token) return send(401, { message: 'Sign in required.' });
+	if (url.pathname === '/api/v1/super-admin/audit-logs' && request.method === 'GET') {
+		if (!token.startsWith('super-admin-')) return send(403, { message: 'A super administrator account is required.' });
+		if (token === 'super-admin-mfa-required-token') {
+			return send(403, { message: 'Recent multi-factor authentication is required.' });
+		}
+		if (token === 'super-admin-empty-test-token') return send(200, []);
+		return send(200, [
+			{
+				id: 'audit-1',
+				action: 'STAFF_PERMISSIONS_CHANGED',
+				resourceType: 'STAFF',
+				resourceId: 'staff-42',
+				actorId: 'admin-7',
+				createdAt: '2026-12-01T10:00:00.000Z',
+				metadata: { note: 'private-audit-metadata' }
+			},
+			{
+				id: 'audit-2',
+				action: 'PROCURER_APPLICATION_APPROVED',
+				resourceType: 'PROCURER_APPLICATION',
+				resourceId: 'application-12',
+				actorId: 'admin-7',
+				createdAt: '2026-12-01T09:00:00.000Z'
+			}
+		]);
+	}
 	const role = token.startsWith('procurer-') ? 'PROCURER' : token.startsWith('admin-') ? 'ADMIN' : 'CUSTOMER';
 	const user = { id: token, email: `${token}@example.test`, displayName: 'Test customer', roles: [role], currentRole: role };
 	if (url.pathname === '/api/v1/me' && request.method === 'GET') {
