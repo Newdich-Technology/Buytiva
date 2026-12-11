@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import 'shopping_list_cache_store.dart';
@@ -107,7 +107,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
     appBar: AppBar(title: const Text('Shopping lists')),
     floatingActionButton: FloatingActionButton.extended(
       onPressed: _busy ? null : _create,
-      icon: const PhosphorIcon(PhosphorIconsRegular.plus),
+      icon: const Icon(PhosphorIconsRegular.plus),
       label: const Text('New list'),
     ),
     body: RefreshIndicator(
@@ -140,8 +140,8 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
               child: Column(
                 children: [
                   ExcludeSemantics(
-                    child: PhosphorIcon(
-                      PhosphorIconsDuotone.shoppingCart,
+                    child: Icon(
+                      PhosphorIconsRegular.shoppingCart,
                       size: 48,
                     ),
                   ),
@@ -158,7 +158,7 @@ class _ShoppingListsScreenState extends State<ShoppingListsScreen> {
                 subtitle: Text(
                   '${list['status']} · ${(list['items'] as List<dynamic>? ?? []).length} items',
                 ),
-                trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
+                trailing: const Icon(PhosphorIconsRegular.caretRight),
                 onTap: _busy ? null : () => _open(list),
               ),
             ),

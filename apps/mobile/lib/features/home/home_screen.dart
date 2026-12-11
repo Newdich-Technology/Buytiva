@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import '../../core/auth/secure_session_store.dart';
 import '../auth/auth_repository.dart';
@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const BuytivaThemeModeMenu(),
           IconButton(
             onPressed: _signOut,
-            icon: const PhosphorIcon(PhosphorIconsRegular.signOut),
+            icon: const Icon(PhosphorIconsRegular.signOut),
             tooltip: 'Sign out',
           ),
         ],
@@ -125,18 +125,18 @@ class _HomeScreenState extends State<HomeScreen> {
           if (currentRole == 'CUSTOMER')
             FilledButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/shopping-lists'),
-              icon: const PhosphorIcon(PhosphorIconsRegular.shoppingCart),
+              icon: const Icon(PhosphorIconsRegular.shoppingCart),
               label: const Text('Shopping lists'),
             ),
           if (roles.contains('CUSTOMER') || roles.contains('PROCURER'))
             OutlinedButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/messages'),
-              icon: const PhosphorIcon(PhosphorIconsRegular.chatCircle),
+              icon: const Icon(PhosphorIconsRegular.chatCircle),
               label: const Text('Messages'),
             ),
           OutlinedButton.icon(
             onPressed: () => Navigator.pushNamed(context, '/security'),
-            icon: const PhosphorIcon(PhosphorIconsRegular.shieldCheck),
+            icon: const Icon(PhosphorIconsRegular.shieldCheck),
             label: const Text('Security settings'),
           ),
         ],

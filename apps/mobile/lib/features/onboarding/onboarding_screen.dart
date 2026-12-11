@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import '../../core/design_system/design_tokens.g.dart';
 import '../../core/design_system/motion_preferences.dart';
@@ -166,7 +166,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                                 child: Padding(
                                   padding: const EdgeInsets.all(5),
                                   child: ExcludeSemantics(
-                                    child: PhosphorIcon([
+                                    child: Icon([
                                       PhosphorIconsRegular.clipboardText,
                                       PhosphorIconsRegular.magnifyingGlass,
                                       PhosphorIconsRegular.checkCircle,

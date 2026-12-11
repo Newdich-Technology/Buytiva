@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:buytiva_mobile/core/design_system/phosphor_icons.dart';
 
 import 'demo_common.dart';
 import 'demo_store.dart';
@@ -22,7 +22,7 @@ class DemoOrdersScreen extends StatelessWidget {
               child: ListTile(
                 title: Text(order.title),
                 subtitle: Text('${order.reference} · ${order.status}'),
-                trailing: const PhosphorIcon(PhosphorIconsRegular.caretRight),
+                trailing: const Icon(PhosphorIconsRegular.caretRight),
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
@@ -74,7 +74,7 @@ class DemoOrderDetailScreen extends StatelessWidget {
                 title: Text(status),
                 selected: status == order.status,
                 trailing: status == order.status
-                    ? const PhosphorIcon(
+                    ? const Icon(
                         PhosphorIconsFill.checkCircle,
                         semanticLabel: 'Current status',
                       )
